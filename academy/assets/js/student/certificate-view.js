@@ -171,47 +171,34 @@ async function loadCertificate() {
    LOAD SETTINGS
    ========================================================================== */
 
+       
 async function loadAcademySettings() {
     try {
         const snapshot = await getDoc(
             doc(db, "settings", "academy")
         );
 
-        if (!snapshot.exists()) {
-            return;
+        if (snapshot.exists()) {
+            const settings = snapshot.data();
+            academyName.textContent =
+                settings.academyName || "ISSA Academy";
         }
 
-        const settings = snapshot.data();
+        // Display instructor name instead of signature image
+        instructorName.textContent = "MOHAMMED ARSAD K";
+        instructorName.classList.remove("hidden");
 
-        academyName.textContent = settings.academyName || "ISSA Academy";
-
-        if (settings.certificateLogo) {
-            academyLogo.src = settings.certificateLogo;
+        if (signatureImage) {
+            signatureImage.classList.add("hidden");
         }
 
-        // Display the academy issuer's name instead of a signature image
-
-        instructorName.textContent = "Mohammed Arsad K";
-designation.textContent = "Founder & Instructor";
-
-if (settings.signatureImage) {
-    signatureImage.src = settings.signatureImage;
-}
-
-signatureImage.classList.remove("hidden");
-instructorName.classList.add("hidden");
-
-signatureImage.onerror = () => {
-    signatureImage.classList.add("hidden");
-    instructorName.classList.remove("hidden");
-};
-
-designation.textContent = "Founder & Instructor";
+        designation.textContent = "Founder & Instructor";
 
     } catch (error) {
         console.error("Error loading academy settings:", error);
     }
 }
+
 
 /* ==========================================================================
    BUTTONS
@@ -221,25 +208,28 @@ backBtn.addEventListener("click", () => {
     history.back();
 });
 
+
 printBtn.addEventListener("click", async () => {
     try {
         showLoader();
 
-        // Wait for all custom fonts to be fully loaded & rendered
         if (document.fonts) {
             await document.fonts.ready;
         }
 
-        const certificate = document.querySelector(".certificate-border");
+        const certificate = document.querySelector(
+            ".certificate-border"
+        );
 
         const canvas = await html2canvas(certificate, {
             scale: 4,
             useCORS: true,
-            backgroundColor: "#ffffff",
-            logging: false
+            backgroundColor: "#faf9f5",
+            logging: false,
+            imageTimeout: 15000
         });
 
-        const image = canvas.toDataURL("image/png");
+        const image = canvas.toDataURL("image/jpeg", 0.98);
 
         const { jsPDF } = window.jspdf;
 
@@ -250,17 +240,50 @@ printBtn.addEventListener("click", async () => {
             compress: true
         });
 
-        pdf.addImage(image, "PNG", 0, 0, 297, 210);
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
 
-        pdf.save(`${certificateNumber.textContent.trim() || "Certificate"}.pdf`);
+        const imageRatio = canvas.width / canvas.height;
+        const pageRatio = pageWidth / pageHeight;
+
+        let width = pageWidth;
+        let height = pageHeight;
+
+        if (imageRatio > pageRatio) {
+            height = pageWidth / imageRatio;
+        } else {
+            width = pageHeight * imageRatio;
+        }
+
+        const x = (pageWidth - width) / 2;
+        const y = (pageHeight - height) / 2;
+
+        pdf.addImage(
+            image,
+            "JPEG",
+            x,
+            y,
+            width,
+            height,
+            undefined,
+            "FAST"
+        );
+
+        pdf.save(
+            `${certificateNumber.textContent.trim() || "Certificate"}.pdf`
+        );
 
     } catch (error) {
         console.error("PDF generation failed:", error);
-        showToast("Failed to generate PDF. Please try again.", "error");
+        showToast(
+            "Failed to generate PDF. Please try again.",
+            "error"
+        );
     } finally {
         hideLoader();
     }
 });
+
 
 /* ==========================================================================
    LOADER & TOAST
@@ -290,4 +313,5 @@ function showToast(message, type = "success") {
     setTimeout(() => {
         toast.remove();
     }, 3000);
+
 }
