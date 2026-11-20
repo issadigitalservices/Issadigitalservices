@@ -129,10 +129,7 @@ async function loadCourse(studentId) {
 
     unlockedOrder = snapshot.size + 1;
 
-    // One-off override for Rayyan to access Module 6 first
-    if (studentId === "3BtITIJ57AXq9x7Pph7KOzReOGI2" && courseId === "microsoft-excel-mastery-basic-to-advanced") {
-        unlockedOrder = Math.max(unlockedOrder, 6);
-    }
+    
 
     hideLoader();
 
@@ -222,7 +219,13 @@ async function loadModules() {
 
     moduleSnapshot.docs.forEach(moduleDoc => {
         const module = moduleDoc.data();
-        const locked = module.order > unlockedOrder;
+
+const hasModule6Access =
+            auth.currentUser?.uid === "3BtITIJ57AXq9x7Pph7KOzReOGI2" &&
+            courseId === "microsoft-excel-mastery-basic-to-advanced" &&
+            Number(module.order) === 6;
+
+        const locked = module.order > unlockedOrder && !hasModule6Access;
         const moduleLessons = lessonsByModule[moduleDoc.id] || [];
         const exam = examsByModule[moduleDoc.id];
 
