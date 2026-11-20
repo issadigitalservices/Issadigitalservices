@@ -221,7 +221,7 @@ async function loadModules() {
         const module = moduleDoc.data();
 
 const hasModule6Access =
-            auth.currentUser?.uid === "3BtITIJ57AXq9x7Pph7KOzReOGI2" &&
+            auth.currentUser?.uid === "3BtITlJ57AXq9x7Pph7KOzRe0GI2" &&
             courseId === "microsoft-excel-mastery-basic-to-advanced" &&
             Number(module.order) === 6;
 
