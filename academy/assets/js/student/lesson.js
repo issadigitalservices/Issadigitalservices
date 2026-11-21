@@ -266,7 +266,16 @@ async function loadLesson() {
         completedLessonIds.add(docSnap.data().lessonId);
     });
 
-    if (currentIndex > 0) {
+    const canWatchAnyLesson = enrollmentSnapshot.docs.some(enrollmentDoc => {
+    const data = enrollmentDoc.data();
+
+    return data.approvalStatus === "Approved" &&
+        data.allowAllLessons === true &&
+        (!("expiresAt" in data) ||
+            data.expiresAt?.toMillis() > Date.now());
+});
+
+if (currentIndex > 0 && !canWatchAnyLesson) {
         const previousLessonId = lessons[currentIndex - 1].id;
         if (!completedLessonIds.has(previousLessonId)) {
             showToast("Please complete the previous lesson first.", "warning");

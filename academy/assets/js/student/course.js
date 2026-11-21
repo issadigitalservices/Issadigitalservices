@@ -134,7 +134,15 @@ async function loadCourse(studentId) {
     hideLoader();
 
     // Trigger UI builders simultaneously
-    loadModules();
+    const canWatchAnyLesson = enrollment.docs.some(enrollmentDoc => {
+    const data = enrollmentDoc.data();
+
+    return data.allowAllLessons === true &&
+        (!("expiresAt" in data) ||
+            data.expiresAt?.toMillis() > Date.now());
+});
+
+loadModules(canWatchAnyLesson);
     loadCertificateStatus(studentId);
 }
 
@@ -142,7 +150,7 @@ async function loadCourse(studentId) {
    LOAD MODULES (BULK FETCHED FOR INSTANT LOADING)
    ========================================================================== */
 
-async function loadModules() {
+async function loadModules(canWatchAnyLesson = false) {
     moduleList.innerHTML = "";
 
     // Step 1: Bulk fetch EVERYTHING for this course in only 4 queries max
@@ -234,7 +242,7 @@ const hasModule6Access =
         let lessonsHTML = "";
         let examHTML = "";
 
-        if (locked) {
+        if (locked && !canWatchAnyLesson) {
             moduleLessons.forEach(lesson => {
                 lessonsHTML += `
                     <a href="#" class="lesson-item locked">
@@ -250,7 +258,10 @@ const hasModule6Access =
                 </div>`;
         } else {
             moduleLessons.forEach((lesson, index) => {
-                const lessonLocked = index === 0 ? false : !completedLessons.has(moduleLessons[index - 1].id);
+                const lessonLocked =
+    !canWatchAnyLesson &&
+    index > 0 &&
+    !completedLessons.has(moduleLessons[index - 1].id);
 
                 lessonsHTML += `
                     <a href="${lessonLocked ? "#" : `lesson.html?id=${lesson.id}`}" class="lesson-item ${lessonLocked ? "locked" : ""}">
@@ -265,7 +276,7 @@ const hasModule6Access =
             const allLessonsCompleted = moduleLessons.length > 0 && moduleLessons.every(lesson => completedLessons.has(lesson.id));
 
             if (exam) {
-                if (passedExamIds.has(exam.id)) {
+                if (!locked && passedExamIds.has(exam.id)) {
                     const attempt = passedExamData[exam.id];
                     examHTML = `
                         <div class="assessment-card passed">
@@ -286,7 +297,7 @@ const hasModule6Access =
     Review Answers
 </a>
                         </div>`;
-                } else if (allLessonsCompleted) {
+                } else if (!locked && allLessonsCompleted) {
                     examHTML = `
                         <div class="assessment-card">
                             <div class="assessment-icon"><i class="fa-solid fa-file-circle-question"></i></div>
@@ -312,7 +323,7 @@ const hasModule6Access =
                 <div class="module-header">
                     <div class="module-title">
                         ${module.order}. ${module.title}
-                        ${locked ? '<span class="module-lock"><i class="fa-solid fa-lock"></i> Locked</span>' : ""}
+                        ${locked && !canWatchAnyLesson ? '<span class="module-lock"><i class="fa-solid fa-lock"></i> Locked</span>' : ""}
                     </div>
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>

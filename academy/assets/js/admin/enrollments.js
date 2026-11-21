@@ -201,6 +201,17 @@ function render() {
                             <i class="fa-solid fa-circle-check"></i>
                             Approved
                         </button>
+
+                        <label>
+    <input
+        type="checkbox"
+        class="lesson-access-toggle"
+        data-id="${item.id}"
+        ${item.allowAllLessons === true ? "checked" : ""}
+    >
+    Allow all lessons
+</label>
+
                     ` : `
                         <button class="btn-rejected" disabled>
                             <i class="fa-solid fa-circle-xmark"></i>
@@ -221,6 +232,38 @@ function render() {
    ========================================================================== */
 
 function bindEvents() {
+    table.querySelectorAll(".lesson-access-toggle").forEach(checkbox => {
+        checkbox.addEventListener("change", async () => {
+            const enrollment = enrollments.find(
+                item => item.id === checkbox.dataset.id
+            );
+
+            if (!enrollment) return;
+
+            const allowAllLessons = checkbox.checked;
+            checkbox.disabled = true;
+
+            try {
+                await updateDoc(doc(db, "enrollments", enrollment.id), {
+                    allowAllLessons
+                });
+
+                enrollment.allowAllLessons = allowAllLessons;
+                showToast(
+                    allowAllLessons
+                        ? "Any-order lesson access enabled."
+                        : "Any-order lesson access removed."
+                );
+            } catch (error) {
+                checkbox.checked = enrollment.allowAllLessons === true;
+                console.error(error);
+                showToast("Could not save lesson access.", "error");
+            } finally {
+                checkbox.disabled = false;
+            }
+        });
+    });
+
     document.querySelectorAll(".btn-approve").forEach(button => {
         button.addEventListener("click", () => approve(button.dataset.id));
     });
