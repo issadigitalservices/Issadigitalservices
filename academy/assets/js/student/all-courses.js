@@ -175,15 +175,17 @@ async function loadAllCourses(studentId) {
 
             } else {
 
-                actionButton = `
-                    <a
-                        href="enroll.html?courseId=${courseId}"
-                        class="btn btn-primary">
-                        Enroll Now
-                    </a>
-                `;
+    actionButton = `
+        <a
+            href="course-details.html?id=${encodeURIComponent(courseId)}"
+            class="btn btn-primary">
+            View Course Details
+            <i class="fa-solid fa-arrow-right"
+               style="margin-left: 8px;"></i>
+        </a>
+    `;
 
-            }
+}
 
             let card = createCourseCard(course, {
                 mode: "student"

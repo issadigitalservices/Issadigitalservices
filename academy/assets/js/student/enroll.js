@@ -41,6 +41,7 @@ const courseTitle = document.getElementById("courseTitle");
 const courseCategory = document.getElementById("courseCategory");
 const courseDescription = document.getElementById("courseDescription");
 const coursePrice = document.getElementById("coursePrice");
+const originalPrice = document.getElementById("originalPrice");
 
 const enrollmentStatus = document.getElementById("enrollmentStatus");
 const statusMessage = document.getElementById("statusMessage");
@@ -165,8 +166,16 @@ async function loadCourse() {
     course = snap.data();
 
     if (courseThumbnail) {
-        courseThumbnail.src = "../assets/images/courses/excel-masterclass.jpg";
-    }
+    courseThumbnail.src =
+        course.thumbnail || "../assets/images/Issa-Logo.png";
+
+    courseThumbnail.alt = course.title || "Course";
+
+    courseThumbnail.onerror = function () {
+        this.onerror = null;
+        this.src = "../assets/images/Issa-Logo.png";
+    };
+}
 
     if (courseTitle) {
         courseTitle.textContent = course.title;
@@ -180,9 +189,27 @@ async function loadCourse() {
         courseDescription.textContent = course.description || "";
     }
 
-    if (coursePrice) {
-        coursePrice.textContent = `${course.currency || "INR"} ${course.offerPrice || course.price || 0}`;
+    const currency = course.currency || "INR";
+const regularPrice = Number(course.price || 0);
+const sellingPrice = Number(
+    course.offerPrice || course.price || 0
+);
+
+if (coursePrice) {
+    coursePrice.textContent =
+        `${currency} ${sellingPrice}`;
+}
+
+if (originalPrice) {
+    if (regularPrice > sellingPrice) {
+        originalPrice.textContent =
+            `${currency} ${regularPrice}`;
+
+        originalPrice.style.display = "";
+    } else {
+        originalPrice.style.display = "none";
     }
+}
 }
 
 /* ==========================================================================
@@ -253,7 +280,7 @@ async function checkEnrollment() {
             if (isExpired) {
                 // ❌ Course Access Has Expired (1 year limit reached)
                 enrollmentStatus.textContent = "Access Expired";
-                statusMessage.textContent = `Your 1-year course access expired on ${expiresAtDate.toLocaleDateString()}.`;
+                statusMessage.textContent = `Your course access expired on ${expiresAtDate.toLocaleDateString()}.`;
                 instructionText.textContent = "Please contact support to renew your enrollment access.";
 
                 if (dashboardBtn) dashboardBtn.classList.add("hidden");

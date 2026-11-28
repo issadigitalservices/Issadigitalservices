@@ -237,6 +237,119 @@
 
         }
 
+/* Multiple Device Accounts */
+
+.clickable-card {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+}
+
+.clickable-card:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.10);
+}
+
+.clickable-card.active {
+    border: 2px solid #2563eb;
+    background: #eff6ff;
+}
+
+.view-accounts-text {
+    display: block;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.activity-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.activity-toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+#activityFilter {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    color: #334155;
+    cursor: pointer;
+}
+
+#resetActivityFilter {
+    padding: 11px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#activityResultCount {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.view-devices-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    background: #2563eb;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.view-devices-btn:hover {
+    background: #1d4ed8;
+}
+
+.device-details-row td {
+    background: #f8fafc;
+    padding: 20px;
+}
+
+.device-details-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.device-details-table th,
+.device-details-table td {
+    padding: 10px;
+    text-align: left;
+    font-size: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.device-details-table th {
+    background: #eaf0f7;
+}
+
+@media (max-width: 700px) {
+    .activity-toolbar input,
+    #activityFilter {
+        width: 100%;
+        max-width: none;
+    }
+}
+
     </style>
 
 </head>
@@ -303,57 +416,63 @@
 
         <section class="activity-summary">
 
-            <div class="summary-card">
+    <div class="summary-card">
 
-                <span>
-                    Total Logins
-                </span>
+        <span>Total Logins</span>
 
-                <strong id="totalLogins">
-                    0
-                </strong>
+        <strong id="totalLogins">0</strong>
 
-            </div>
+    </div>
 
+    <div class="summary-card">
 
-            <div class="summary-card">
+        <span>Students Tracked</span>
 
-                <span>
-                    Students Tracked
-                </span>
+        <strong id="studentsTracked">0</strong>
 
-                <strong id="studentsTracked">
-                    0
-                </strong>
+    </div>
 
-            </div>
+    <button type="button"
+            class="summary-card clickable-card"
+            id="multipleDeviceCard">
 
+        <span>Multiple Device Accounts</span>
 
-            <div class="summary-card">
+        <strong id="multipleDeviceAccounts">0</strong>
 
-                <span>
-                    Multiple Device Accounts
-                </span>
+        <small class="view-accounts-text">
+            View Accounts
+            <i class="fa-solid fa-arrow-right"></i>
+        </small>
 
-                <strong id="multipleDeviceAccounts">
-                    0
-                </strong>
+    </button>
 
-            </div>
-
-        </section>
+</section>
 
 
         <!-- Search -->
 
         <section class="activity-toolbar">
 
-            <input
-                type="search"
-                id="activitySearch"
-                placeholder="Search by student email or name...">
+    <input
+        type="search"
+        id="activitySearch"
+        placeholder="Search by student email or name...">
 
-        </section>
+    <select id="activityFilter">
+        <option value="all">All Login Activity</option>
+        <option value="single">Single Device Accounts</option>
+        <option value="multiple">Multiple Device Accounts</option>
+    </select>
+
+    <button type="button" id="resetActivityFilter">
+        <i class="fa-solid fa-rotate-left"></i>
+        Reset
+    </button>
+
+    <span id="activityResultCount"></span>
+
+</section>
 
 
         <!-- Activity Table -->
@@ -362,7 +481,7 @@
 
             <table class="activity-table">
 
-                <thead>
+                <thead id="activityTableHead">
 
                     <tr>
 

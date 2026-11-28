@@ -21,7 +21,9 @@ import {
     where,
     orderBy,
     doc,
-    updateDoc,
+        updateDoc,
+    getDoc,
+    writeBatch,
     serverTimestamp,
     Timestamp
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
@@ -55,6 +57,28 @@ let selectedEnrollmentId = null;
 
 let enrollments = [];
 let filtered = [];
+
+/* ==========================================================
+   MS WORD BONUS CONFIGURATION
+   ========================================================== */
+
+const WORD_COURSE_ID = "ms-word-basic-to-advanced";
+
+const WORD_BONUS_COURSES = new Set([
+
+    "microsoft-excel-mastery-basic-to-advanced",
+
+    "career-development-mastery"
+
+]);
+
+const grantWordBonusBtn =
+    document.getElementById("grantWordBonusBtn");
+
+const wordBonusInfo =
+    document.getElementById("wordBonusInfo");
+
+let bonusProcessing = false;
 
 /* ==========================================================================
    AUTH
@@ -157,8 +181,7 @@ function render() {
 
     emptyState.classList.add("hidden");
 
-    filtered.forEach(item => {
-        table.innerHTML += `
+    table.innerHTML = filtered.map(item => `
         <tr>
             <td>
                 <div class="student-info">
@@ -168,10 +191,34 @@ function render() {
                 </div>
             </td>
             <td>
-                ${item.courseName}
-            </td>
+
+    ${item.courseName}
+
+    ${item.enrollmentType === "Free Bonus" ? `
+
+        <div style="
+            margin-top: 5px;
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 600;
+        ">
+
+            <i class="fa-solid fa-gift"></i>
+
+            Free Bonus Course
+
+        </div>
+
+    ` : ""}
+
+</td>
             <td>
-                ${item.currency || "₹"} ${item.coursePrice || item.price || 999}
+                ${item.enrollmentType === "Free Bonus"
+    ? `<span style="color:#15803d;font-weight:700;">
+           FREE (₹0)
+       </span>`
+    : `${item.currency || "₹"} ${item.coursePrice ?? item.price ?? 999}`
+}
             </td>
             <td>
                 ${formatDate(item.createdAt)}
@@ -220,9 +267,8 @@ function render() {
                     `}
                 </div>
             </td>
-        </tr>
-        `;
-    });
+                </tr>
+    `).join("");
 
     bindEvents();
 }
@@ -294,6 +340,13 @@ async function approve(id) {
 
     modalStudentName.textContent = enrollment.studentName;
     modalCourseName.textContent = enrollment.courseName;
+
+    if (wordBonusInfo) {
+
+    wordBonusInfo.hidden =
+        !WORD_BONUS_COURSES.has(enrollment.courseId);
+
+}
 
     const moduleAccessList = document.getElementById("moduleAccessList");
 
@@ -441,6 +494,491 @@ function showToast(message, type = "success") {
 }
 
 /* ==========================================================================
+   MS WORD AUTOMATIC BONUS ENROLLMENT
+   ========================================================================== */
+
+function isValidApprovedEnrollment(item) {
+
+    if (item.approvalStatus !== "Approved") {
+
+        return false;
+
+    }
+
+    // Preserve existing legacy access behavior
+    if (!("expiresAt" in item)) {
+
+        return true;
+
+    }
+
+    if (typeof item.expiresAt?.toMillis !== "function") {
+
+        return false;
+
+    }
+
+    return item.expiresAt.toMillis() > Date.now();
+
+}
+
+
+/* ==========================================================
+   GET BONUS EXPIRATION
+   ========================================================== */
+
+function getBonusExpiration(enrollment) {
+
+    if (
+        typeof enrollment.expiresAt?.toMillis === "function"
+    ) {
+
+        return enrollment.expiresAt;
+
+    }
+
+    // Legacy enrollment fallback
+    if (
+        !("expiresAt" in enrollment) &&
+        typeof enrollment.createdAt?.toDate === "function"
+    ) {
+
+        const expiry = enrollment.createdAt.toDate();
+
+        expiry.setFullYear(expiry.getFullYear() + 5);
+
+        return Timestamp.fromDate(expiry);
+
+    }
+
+    return null;
+
+}
+
+
+/* ==========================================================
+   PREPARE WORD BONUS
+   ========================================================== */
+
+async function prepareWordBonus(
+    batch,
+    sourceEnrollment,
+    expiresAt
+) {
+
+    if (
+        !WORD_BONUS_COURSES.has(
+            sourceEnrollment.courseId
+        )
+    ) {
+
+        return "not-eligible";
+
+    }
+
+    if (
+        !expiresAt ||
+        expiresAt.toMillis() <= Date.now()
+    ) {
+
+        return "expired";
+
+    }
+
+    const studentId = sourceEnrollment.studentId;
+
+    if (!studentId) {
+
+        throw new Error("Student ID missing.");
+
+    }
+
+    const wordSnapshot = await getDocs(
+
+        query(
+
+            collection(db, "enrollments"),
+
+            where("studentId", "==", studentId),
+
+            where("courseId", "==", WORD_COURSE_ID)
+
+        )
+
+    );
+
+    const wordEnrollments = wordSnapshot.docs.map(
+        item => ({
+
+            ...item.data(),
+
+            id: item.id
+
+        })
+    );
+
+
+    // Do not modify existing valid Word enrollments
+
+    const existingApproved = wordEnrollments.find(
+
+        item => isValidApprovedEnrollment(item)
+
+    );
+
+    if (existingApproved) {
+
+        return "already-enrolled";
+
+    }
+
+
+    // Do not overwrite ambiguous duplicate records
+
+    if (wordEnrollments.length > 1) {
+
+        return "manual-review";
+
+    }
+
+
+    // Verify that Word course exists
+
+    const wordCourseSnapshot = await getDoc(
+
+        doc(db, "courses", WORD_COURSE_ID)
+
+    );
+
+    if (!wordCourseSnapshot.exists()) {
+
+        throw new Error("MS Word course not found.");
+
+    }
+
+    const wordCourse = wordCourseSnapshot.data();
+
+
+    // Bonus enrollment data
+
+    const bonusData = {
+
+        studentId: studentId,
+
+        studentName: sourceEnrollment.studentName || "",
+
+        studentEmail: sourceEnrollment.studentEmail || "",
+
+        studentMobile: sourceEnrollment.studentMobile || "",
+
+        courseId: WORD_COURSE_ID,
+
+        courseName:
+            wordCourse.title ||
+            "MS Word (Basic to Advanced)",
+
+        coursePrice: 0,
+
+        price: 0,
+
+        currency: wordCourse.currency || "INR",
+
+        paymentMethod: "Free Bonus",
+
+        paymentStatus: "Not Required",
+
+        enrollmentType: "Free Bonus",
+
+        bonusFromCourseId: sourceEnrollment.courseId,
+
+        approvalStatus: "Approved",
+
+        accessGranted: true,
+
+        approvedBy: auth.currentUser.uid,
+
+        approvedAt: serverTimestamp(),
+
+        expiresAt: expiresAt,
+
+        allowedModules: []
+
+    };
+
+
+    // Reuse an existing pending or rejected enrollment
+
+    const existingRequest = wordEnrollments.find(
+
+        item =>
+
+            item.approvalStatus === "Pending" ||
+
+            item.approvalStatus === "Rejected"
+
+    );
+
+    if (existingRequest) {
+
+        batch.update(
+
+            doc(db, "enrollments", existingRequest.id),
+
+            bonusData
+
+        );
+
+        return "granted";
+
+    }
+
+
+    // Preserve expired Word records for manual review
+
+    if (wordEnrollments.length > 0) {
+
+        return "manual-review";
+
+    }
+
+
+    // Create a new bonus enrollment
+
+    const bonusRef = doc(
+
+        db,
+
+        "enrollments",
+
+        `word-bonus-${studentId}`
+
+    );
+
+    batch.set(
+
+        bonusRef,
+
+        {
+
+            ...bonusData,
+
+            progress: 0,
+
+            createdAt: serverTimestamp()
+
+        }
+
+    );
+
+    return "granted";
+
+}
+
+
+/* ==========================================================
+   GRANT BONUS TO EXISTING STUDENTS
+   ========================================================== */
+
+grantWordBonusBtn?.addEventListener("click", async () => {
+
+    if (bonusProcessing) return;
+
+    if (!confirm(
+
+        "Grant FREE MS Word access to all eligible " +
+
+        "Excel and Career Development students?\n\n" +
+
+        "Existing valid Word enrollments will not be changed."
+
+    )) {
+
+        return;
+
+    }
+
+    bonusProcessing = true;
+
+    grantWordBonusBtn.disabled = true;
+
+    showLoader();
+
+    let granted = 0;
+
+    let skipped = 0;
+
+    let review = 0;
+
+    let failed = 0;
+
+    try {
+
+        // Load latest enrollment records
+
+        await loadEnrollments();
+
+        const eligibleStudents = new Map();
+
+
+        // Find qualifying approved enrollments
+
+        enrollments.forEach(item => {
+
+            if (
+                !WORD_BONUS_COURSES.has(item.courseId) ||
+                !isValidApprovedEnrollment(item) ||
+                !item.studentId
+            ) {
+
+                return;
+
+            }
+
+            const expiresAt = getBonusExpiration(item);
+
+            if (
+                !expiresAt ||
+                expiresAt.toMillis() <= Date.now()
+            ) {
+
+                review++;
+
+                return;
+
+            }
+
+            const existing = eligibleStudents.get(
+                item.studentId
+            );
+
+            // Use the qualifying course with later expiry
+
+            if (
+                !existing ||
+                expiresAt.toMillis() >
+                existing.expiresAt.toMillis()
+            ) {
+
+                eligibleStudents.set(
+
+                    item.studentId,
+
+                    {
+
+                        enrollment: item,
+
+                        expiresAt: expiresAt
+
+                    }
+
+                );
+
+            }
+
+        });
+
+
+        // Process each eligible student separately
+
+        for (const item of eligibleStudents.values()) {
+
+            try {
+
+                const batch = writeBatch(db);
+
+                const result = await prepareWordBonus(
+
+                    batch,
+
+                    item.enrollment,
+
+                    item.expiresAt
+
+                );
+
+                if (result === "granted") {
+
+                    await batch.commit();
+
+                    granted++;
+
+                } else if (result === "manual-review") {
+
+                    review++;
+
+                    console.warn(
+
+                        "Word enrollment requires review:",
+
+                        item.enrollment.studentId
+
+                    );
+
+                } else {
+
+                    skipped++;
+
+                }
+
+            } catch (error) {
+
+                failed++;
+
+                console.error(
+
+                    "Bonus enrollment failed:",
+
+                    item.enrollment.studentId,
+
+                    error
+
+                );
+
+            }
+
+        }
+
+        await loadEnrollments();
+
+        alert(
+
+            "MS Word Bonus Processing Completed\n\n" +
+
+            `New bonus access granted: ${granted}\n` +
+
+            `Already enrolled / skipped: ${skipped}\n` +
+
+            `Manual review required: ${review}\n` +
+
+            `Failed: ${failed}`
+
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+
+            error.message || "Bonus processing failed.",
+
+            "error"
+
+        );
+
+    } finally {
+
+        bonusProcessing = false;
+
+        grantWordBonusBtn.disabled = false;
+
+        hideLoader();
+
+    }
+
+});
+
+/* ==========================================================================
    APPROVE MODAL EVENTS
    ========================================================================== */
 
@@ -450,44 +988,174 @@ cancelApprove.addEventListener("click", () => {
 });
 
 confirmApprove.addEventListener("click", async () => {
-    if (!selectedEnrollmentId) {
+
+    if (!selectedEnrollmentId || bonusProcessing) {
+
         return;
+
     }
 
+    const enrollmentId = selectedEnrollmentId;
+
+    const enrollment = enrollments.find(
+
+        item => item.id === enrollmentId
+
+    );
+
+    if (!enrollment) {
+
+        return;
+
+    }
+
+    bonusProcessing = true;
+
+    confirmApprove.disabled = true;
+
     approveModal.classList.add("hidden");
+
     showLoader();
 
     try {
-        // Calculate 1 Year Access Expiration Date from today
+
+        // Existing 5-year course access policy
+
         const fiveYearsFromNow = new Date();
-        fiveYearsFromNow.setFullYear(fiveYearsFromNow.getFullYear() + 5);
+
+        fiveYearsFromNow.setFullYear(
+
+            fiveYearsFromNow.getFullYear() + 5
+
+        );
+
+        const expiresAt = Timestamp.fromDate(
+
+            fiveYearsFromNow
+
+        );
+
+
+        // Preserve existing module access selections
 
         const selectedModules = Array.from(
-    document.querySelectorAll(".module-access-checkbox:checked")
-).map(checkbox => checkbox.value);
 
-await updateDoc(
-    doc(db, "enrollments", selectedEnrollmentId),
-    {
-        approvalStatus: "Approved",
-        paymentStatus: "Paid",
-        accessGranted: true,
-        approvedBy: auth.currentUser.uid,
-        approvedAt: serverTimestamp(),
-        expiresAt: Timestamp.fromDate(fiveYearsFromNow),
-        allowedModules: selectedModules
-    }
-);
+            document.querySelectorAll(
 
-        showToast("Enrollment Approved (5-Year Access Granted).");
+                ".module-access-checkbox:checked"
+
+            )
+
+        ).map(checkbox => checkbox.value);
+
+
+        // Approve main course and bonus together
+
+        const batch = writeBatch(db);
+
+        batch.update(
+
+            doc(db, "enrollments", enrollmentId),
+
+            {
+
+                approvalStatus: "Approved",
+
+                paymentStatus: "Paid",
+
+                accessGranted: true,
+
+                approvedBy: auth.currentUser.uid,
+
+                approvedAt: serverTimestamp(),
+
+                expiresAt: expiresAt,
+
+                allowedModules: selectedModules
+
+            }
+
+        );
+
+
+        // Automatically prepare Word bonus
+
+        const bonusResult = await prepareWordBonus(
+
+            batch,
+
+            enrollment,
+
+            expiresAt
+
+        );
+
+
+        // Save both changes together
+
+        await batch.commit();
+
+
+        // Display approval result
+
+        if (bonusResult === "granted") {
+
+            showToast(
+
+                "Enrollment Approved + FREE MS Word Access Granted!"
+
+            );
+
+        } else if (bonusResult === "already-enrolled") {
+
+            showToast(
+
+                "Enrollment Approved. Student already has Word access."
+
+            );
+
+        } else if (bonusResult === "manual-review") {
+
+            showToast(
+
+                "Enrollment Approved. Existing Word record requires review."
+
+            );
+
+        } else {
+
+            showToast(
+
+                "Enrollment Approved (5-Year Access Granted)."
+
+            );
+
+        }
 
         selectedEnrollmentId = null;
+
         await loadEnrollments();
 
     } catch (error) {
+
         console.error(error);
-        showToast(error.message, "error");
+
+        showToast(
+
+            error.message || "Unable to approve enrollment.",
+
+            "error"
+
+        );
+
+    } finally {
+
+        bonusProcessing = false;
+
+        confirmApprove.disabled = false;
+
+        hideLoader();
+
     }
 
-    hideLoader();
 });

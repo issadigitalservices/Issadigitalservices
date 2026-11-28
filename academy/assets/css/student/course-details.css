@@ -1,0 +1,2389 @@
+
+/* ==========================================================
+   ISSA ACADEMY
+   COMPACT MALAYALAM COURSE LANDING PAGE
+   ========================================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+
+    --hero-start: #0f172a;
+    --hero-end: #1e3a8a;
+
+    --accent: #93c5fd;
+
+    --text: #1e293b;
+    --muted: #64748b;
+    --background: #f1f5f9;
+    --border: #e2e8f0;
+    --white: #ffffff;
+
+}
+
+
+/* COURSE THEMES */
+
+body[data-theme="excel"] {
+
+    --primary: #15803d;
+    --primary-dark: #166534;
+    --primary-light: #f0fdf4;
+
+    --hero-start: #022c22;
+    --hero-end: #064e3b;
+
+    --accent: #86efac;
+
+}
+
+body[data-theme="word"] {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #eff6ff;
+
+    --hero-start: #0f172a;
+    --hero-end: #1e3a8a;
+
+    --accent: #93c5fd;
+
+}
+
+body[data-theme="career"] {
+
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #eef2ff;
+
+    --hero-start: #111827;
+    --hero-end: #312e81;
+
+    --accent: #c7d2fe;
+
+}
+
+
+/* RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family:
+        "Poppins",
+        "Noto Sans Malayalam",
+        sans-serif;
+
+    color: var(--text);
+    background: var(--background);
+
+    line-height: 1.8;
+    overflow-wrap: break-word;
+
+}
+
+a {
+
+    text-decoration: none;
+
+}
+
+button {
+
+    font: inherit;
+    cursor: pointer;
+
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+
+}
+
+.container {
+
+    width: calc(100% - 48px);
+    max-width: 1120px;
+    margin: 0 auto;
+
+}
+
+
+/* HEADER */
+
+.landing-header {
+
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+
+}
+
+.header-inner {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 74px;
+    gap: 15px;
+
+}
+
+.brand {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #0f172a;
+
+}
+
+.brand img {
+
+    width: 45px;
+    height: 45px;
+
+    object-fit: contain;
+
+}
+
+.brand strong {
+
+    display: block;
+    font-size: 18px;
+    line-height: 1.4;
+
+}
+
+.brand small {
+
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+
+}
+
+.back-button {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    color: var(--primary);
+    background: var(--primary-light);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    border-radius: 8px;
+
+}
+
+
+/* HERO SECTION */
+
+.hero-section {
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 48px 0;
+
+    background: linear-gradient(
+        135deg,
+        var(--hero-start),
+        var(--hero-end)
+    );
+
+    color: #ffffff;
+
+}
+
+.hero-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    top: -280px;
+    right: -100px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    pointer-events: none;
+
+}
+
+.hero-grid {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+
+    gap: 50px;
+
+}
+
+.hero-content {
+
+    min-width: 0;
+
+}
+
+.eyebrow {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+
+    color: var(--accent);
+
+    padding: 7px 13px;
+
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    margin-bottom: 18px;
+
+}
+
+.course-name {
+
+    color: var(--accent);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+
+}
+
+.hero-content h1 {
+
+    font-family:
+        "Noto Sans Malayalam",
+        "Poppins",
+        sans-serif;
+
+    font-size: clamp(30px, 3.6vw, 46px);
+
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    margin-bottom: 18px;
+
+}
+
+.hero-description {
+
+    font-size: 15px;
+
+    line-height: 2;
+
+    color: #e2e8f0;
+
+}
+
+.hero-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 24px;
+
+}
+
+.stat-item {
+
+    background: #ffffff0d;
+
+    border: 1px solid #ffffff25;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    padding: 13px 8px;
+
+}
+
+.stat-item strong {
+
+    display: block;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+.stat-item small {
+
+    display: block;
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+}
+
+.hero-highlight {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+
+    margin-top: 20px;
+
+}
+
+
+/* PURCHASE CARD */
+
+.purchase-card {
+
+    background: #ffffff;
+
+    color: var(--text);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 50px #00000030;
+
+}
+
+.thumbnail-wrapper {
+
+    background: #f8fafc;
+
+}
+
+.thumbnail-wrapper img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+
+}
+
+.purchase-content {
+
+    padding: 24px;
+
+}
+
+.offer-label {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+}
+
+.price-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 5px 0;
+
+}
+
+.price-row strong {
+
+    color: var(--primary);
+
+    font-size: 38px;
+
+    font-weight: 800;
+
+    line-height: 1.5;
+
+}
+
+.price-row del {
+
+    color: #94a3b8;
+
+    font-size: 16px;
+
+}
+
+.discount-badge {
+
+    background: #dcfce7;
+
+    color: #166534;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+}
+
+.payment-note {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 17px;
+
+}
+
+.primary-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+    padding: 14px 20px;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    transition: 0.2s ease;
+
+}
+
+.primary-button:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+.primary-button.is-disabled {
+
+    background: #64748b;
+
+    color: #ffffff;
+
+    pointer-events: none;
+
+    cursor: not-allowed;
+
+}
+
+.enrollment-note {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    text-align: center;
+
+    margin-top: 10px;
+
+}
+
+.purchase-trust {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    border-top: 1px solid var(--border);
+
+    margin-top: 15px;
+
+    padding-top: 13px;
+
+}
+
+.purchase-trust i {
+
+    color: var(--primary);
+
+}
+
+
+/* BENEFITS */
+
+.benefits-section {
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--border);
+
+    padding: 25px 0;
+
+}
+
+.benefits-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+}
+
+.benefit-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+.benefit-item > i {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 19px;
+
+}
+
+.benefit-item strong {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.benefit-item small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+
+/* MAIN CONTENT */
+
+.main-content {
+
+    display: grid;
+
+    gap: 20px;
+
+    padding-top: 28px;
+
+    padding-bottom: 35px;
+
+}
+
+.content-card {
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 28px;
+
+}
+
+.section-label {
+
+    color: var(--primary);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+
+}
+
+.content-card h2 {
+
+    font-family:
+        "Noto Sans Malayalam",
+        "Poppins",
+        sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    line-height: 1.6;
+
+    margin: 7px 0 18px;
+
+}
+
+
+/* LEARNING OUTCOMES */
+
+.outcomes-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+}
+
+.outcome-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background: var(--primary-light);
+
+    border-radius: 9px;
+
+    padding: 14px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+}
+
+.outcome-item i {
+
+    color: var(--primary);
+
+    flex-shrink: 0;
+
+}
+
+
+/* CURRICULUM */
+
+.curriculum-card {
+
+    padding: 0;
+
+    overflow: hidden;
+
+}
+
+summary {
+
+    list-style: none;
+
+    cursor: pointer;
+
+}
+
+summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.curriculum-main-summary {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px 28px;
+
+}
+
+.curriculum-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 11px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 21px;
+
+    flex-shrink: 0;
+
+}
+
+.curriculum-heading {
+
+    flex: 1;
+
+}
+
+.curriculum-heading h2 {
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 19px;
+
+    margin: 0;
+
+}
+
+.curriculum-heading p {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+}
+
+.accordion-arrow {
+
+    color: var(--muted);
+
+    margin-left: auto;
+
+    transition: transform 0.2s;
+
+}
+
+details[open] > summary > .accordion-arrow {
+
+    transform: rotate(180deg);
+
+}
+
+.curriculum-body {
+
+    border-top: 1px solid var(--border);
+
+    padding: 20px 28px;
+
+}
+
+.curriculum-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+}
+
+.curriculum-toolbar span {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+.expand-button {
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border: 0;
+
+    border-radius: 7px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    flex-shrink: 0;
+
+}
+
+.module-accordion,
+.faq-accordion {
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    margin-bottom: 10px;
+
+    overflow: hidden;
+
+}
+
+.module-accordion:last-child,
+.faq-accordion:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.module-accordion summary,
+.faq-accordion summary {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+.module-accordion summary:hover,
+.faq-accordion summary:hover {
+
+    background: #f8fafc;
+
+}
+
+.module-number {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 36px;
+
+    height: 36px;
+
+    flex-shrink: 0;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+}
+
+.module-heading {
+
+    flex: 1;
+
+}
+
+.module-heading small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+}
+
+.module-lessons {
+
+    padding: 5px 16px;
+
+    background: #f8fafc;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.curriculum-lesson {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 0;
+
+    font-size: 12px;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+.curriculum-lesson:last-child {
+
+    border-bottom: 0;
+
+}
+
+.curriculum-lesson span {
+
+    flex: 1;
+
+}
+
+.curriculum-lesson > i:first-child {
+
+    color: var(--primary);
+
+}
+
+.curriculum-lesson .fa-lock {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+}
+
+.curriculum-message {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    padding: 12px;
+
+}
+
+
+/* FAQ */
+
+.faq-accordion summary > span {
+
+    flex: 1;
+
+}
+
+.faq-answer {
+
+    padding: 0 16px 16px;
+
+    color: #475569;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+}
+
+
+/* FINAL CTA */
+
+.final-cta {
+
+    background: linear-gradient(
+        135deg,
+        var(--hero-start),
+        var(--hero-end)
+    );
+
+    border-radius: 16px;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 32px 25px;
+
+}
+
+.final-cta > span {
+
+    color: var(--accent);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+}
+
+.final-cta h2 {
+
+    font-family:
+        "Noto Sans Malayalam",
+        "Poppins",
+        sans-serif;
+
+    font-size: clamp(23px, 3vw, 33px);
+
+    line-height: 1.6;
+
+    font-weight: 800;
+
+    margin: 12px 0;
+
+}
+
+.final-cta p {
+
+    font-size: 14px;
+
+    color: #e2e8f0;
+
+    max-width: 650px;
+
+    margin: auto;
+
+}
+
+.final-price {
+
+    margin: 15px 0;
+
+}
+
+.final-price strong {
+
+    display: block;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    line-height: 1.5;
+
+}
+
+.final-price small {
+
+    color: var(--accent);
+
+    font-size: 11px;
+
+}
+
+.final-cta .primary-button {
+
+    background: #ffffff;
+
+    color: var(--primary-dark);
+
+    max-width: 330px;
+
+    margin: auto;
+
+}
+
+.final-cta .primary-button:hover {
+
+    background: var(--primary-light);
+
+}
+
+.final-cta .primary-button.is-disabled {
+
+    background: #64748b;
+
+    color: #ffffff;
+
+}
+
+
+/* FOOTER */
+
+.landing-footer {
+
+    text-align: center;
+
+    padding: 22px;
+
+    background: #ffffff;
+
+    border-top: 1px solid var(--border);
+
+}
+
+.landing-footer img {
+
+    display: block;
+
+    width: 36px;
+
+    height: 36px;
+
+    object-fit: contain;
+
+    margin: 0 auto 5px;
+
+}
+
+.landing-footer strong {
+
+    font-size: 14px;
+
+}
+
+.landing-footer p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-top: 5px;
+
+}
+
+
+/* LOADING & ERROR */
+
+.loading-state,
+.error-state {
+
+    min-height: 65vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    text-align: center;
+
+    padding: 25px;
+
+}
+
+.loading-state p,
+.error-state p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.error-state > i {
+
+    color: #dc2626;
+
+    font-size: 36px;
+
+}
+
+.spinner {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: 4px solid var(--primary-light);
+
+    border-top-color: var(--primary);
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* MOBILE BAR */
+
+.mobile-enrollment-bar {
+
+    display: none;
+
+}
+
+
+/* TABLET */
+
+@media (max-width: 950px) {
+
+    .hero-grid {
+
+        gap: 25px;
+
+    }
+
+    .benefits-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .outcomes-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    body {
+
+        padding-bottom: 85px;
+
+    }
+
+    .container {
+
+        width: calc(100% - 28px);
+
+    }
+
+    .header-inner {
+
+        min-height: 65px;
+
+    }
+
+    .brand img {
+
+        width: 36px;
+
+        height: 36px;
+
+    }
+
+    .brand strong {
+
+        font-size: 15px;
+
+    }
+
+    .brand small {
+
+        font-size: 8px;
+
+    }
+
+    .back-button {
+
+        padding: 8px 10px;
+
+        font-size: 10px;
+
+    }
+
+    .hero-section {
+
+        padding: 25px 0;
+
+    }
+
+    .hero-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+    }
+
+    .eyebrow {
+
+        margin-bottom: 12px;
+
+        font-size: 9px;
+
+    }
+
+    .course-name {
+
+        font-size: 13px;
+
+    }
+
+    .hero-content h1 {
+
+        font-size: 30px;
+
+        line-height: 1.5;
+
+        margin-bottom: 13px;
+
+    }
+
+    .hero-description {
+
+        font-size: 13px;
+
+    }
+
+    .hero-stats {
+
+        gap: 8px;
+
+        margin-top: 18px;
+
+    }
+
+    .stat-item {
+
+        padding: 10px 5px;
+
+    }
+
+    .stat-item strong {
+
+        font-size: 19px;
+
+    }
+
+    .stat-item small {
+
+        font-size: 9px;
+
+    }
+
+    .hero-highlight {
+
+        font-size: 11px;
+
+        margin-top: 14px;
+
+    }
+
+    .purchase-card {
+
+        border-radius: 13px;
+
+    }
+
+    .purchase-content {
+
+        padding: 19px;
+
+    }
+
+    .price-row strong {
+
+        font-size: 34px;
+
+    }
+
+    .benefits-section {
+
+        padding: 18px 0;
+
+    }
+
+    .benefits-grid {
+
+        gap: 17px 10px;
+
+    }
+
+    .benefit-item {
+
+        gap: 8px;
+
+    }
+
+    .benefit-item > i {
+
+        width: 34px;
+
+        height: 34px;
+
+        font-size: 15px;
+
+    }
+
+    .benefit-item strong {
+
+        font-size: 10px;
+
+    }
+
+    .benefit-item small {
+
+        font-size: 8px;
+
+    }
+
+    .main-content {
+
+        gap: 15px;
+
+        padding-top: 18px;
+
+        padding-bottom: 22px;
+
+    }
+
+    .content-card {
+
+        padding: 19px 15px;
+
+        border-radius: 12px;
+
+    }
+
+    .content-card h2 {
+
+        font-size: 19px;
+
+        margin-bottom: 15px;
+
+    }
+
+    .section-label {
+
+        font-size: 9px;
+
+    }
+
+    .outcomes-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+
+    }
+
+    .outcome-item {
+
+        padding: 11px 12px;
+
+        font-size: 12px;
+
+    }
+
+    .curriculum-card {
+
+        padding: 0;
+
+    }
+
+    .curriculum-main-summary {
+
+        padding: 17px 15px;
+
+        gap: 11px;
+
+    }
+
+    .curriculum-icon {
+
+        width: 40px;
+
+        height: 40px;
+
+        font-size: 17px;
+
+    }
+
+    .curriculum-heading h2 {
+
+        font-size: 16px;
+
+        margin: 0;
+
+    }
+
+    .curriculum-heading p {
+
+        font-size: 10px;
+
+    }
+
+    .curriculum-body {
+
+        padding: 15px;
+
+    }
+
+    .module-accordion summary,
+    .faq-accordion summary {
+
+        padding: 13px 11px;
+
+        font-size: 12px;
+
+    }
+
+    .module-number {
+
+        width: 30px;
+
+        height: 30px;
+
+        font-size: 11px;
+
+    }
+
+    .module-lessons {
+
+        padding: 4px 12px;
+
+    }
+
+    .curriculum-lesson {
+
+        font-size: 11px;
+
+    }
+
+    .faq-answer {
+
+        font-size: 12px;
+
+        padding: 0 12px 13px;
+
+    }
+
+    .final-cta {
+
+        padding: 25px 18px;
+
+    }
+
+    .final-cta h2 {
+
+        font-size: 24px;
+
+    }
+
+    .final-cta p {
+
+        font-size: 12px;
+
+    }
+
+    .mobile-enrollment-bar {
+
+        position: fixed;
+
+        bottom: 0;
+
+        left: 0;
+
+        right: 0;
+
+        z-index: 1000;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 18px;
+
+        background: #ffffff;
+
+        border-top: 1px solid var(--border);
+
+        box-shadow: 0 -5px 25px #00000015;
+
+        padding: 10px 15px;
+
+        padding-bottom: max(
+            10px,
+            env(safe-area-inset-bottom)
+        );
+
+    }
+
+    .mobile-price-area small {
+
+        display: block;
+
+        color: var(--muted);
+
+        font-size: 10px;
+
+    }
+
+    .mobile-price-area strong {
+
+        display: block;
+
+        color: var(--primary);
+
+        font-size: 22px;
+
+        font-weight: 700;
+
+    }
+
+    .mobile-enrollment-bar .primary-button {
+
+        flex: 1;
+
+        padding: 12px;
+
+        font-size: 13px;
+
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    .primary-button,
+    .accordion-arrow {
+
+        transition: none;
+
+    }
+
+}
+
+/* ==========================================================
+   ISSA ACADEMY - PREMIUM COMBO OFFER
+   ========================================================== */
+
+
+/* HERO COMBO OFFER */
+
+.hero-combo-offer {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 18px;
+    margin-top: 22px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(250, 204, 21, 0.15),
+        rgba(255, 255, 255, 0.07)
+    );
+
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    border-radius: 15px;
+
+}
+
+.combo-gift-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    background: #facc15;
+    color: #422006;
+
+    border-radius: 15px;
+
+    font-size: 27px;
+
+    box-shadow: 0 5px 20px rgba(250, 204, 21, 0.25);
+
+}
+
+.combo-hero-text {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.combo-hero-text small {
+
+    display: block;
+
+    color: #fde68a;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+
+    margin-bottom: 5px;
+
+}
+
+.combo-hero-text strong {
+
+    display: block;
+
+    color: #ffffff;
+
+    font-family: "Noto Sans Malayalam", sans-serif;
+
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.8;
+
+}
+
+.combo-hero-text p {
+
+    color: #fde68a;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    margin-top: 4px;
+
+}
+
+
+/* PURCHASE CARD BONUS */
+
+.purchase-bonus-offer {
+
+    position: relative;
+
+    margin: 18px 0;
+    padding: 14px;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #f0fdf4,
+        #ffffff
+    );
+
+}
+
+.bonus-ribbon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 7px 10px;
+    margin-bottom: 14px;
+
+    background: #166534;
+    color: #ffffff;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+}
+
+.bonus-course-row {
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+}
+
+.word-course-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 49px;
+    height: 49px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1e40af
+    );
+
+    color: #ffffff;
+
+    border-radius: 10px;
+
+    font-size: 26px;
+
+}
+
+.bonus-course-details {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.bonus-course-details strong {
+
+    display: block;
+
+    color: #0f172a;
+
+    font-size: 14px;
+    font-weight: 700;
+
+}
+
+.bonus-course-details small {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+}
+
+.bonus-course-price {
+
+    text-align: right;
+    flex-shrink: 0;
+
+}
+
+.bonus-course-price del {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+}
+
+.bonus-course-price strong {
+
+    display: block;
+
+    color: #15803d;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+.bonus-access-note {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    border-top: 1px dashed #bbf7d0;
+
+    margin-top: 12px;
+    padding-top: 10px;
+
+    color: #166534;
+
+    font-size: 10px;
+    font-weight: 600;
+
+}
+
+
+/* WORD ALTERNATIVE OFFERS */
+
+.word-alternative-offer {
+
+    border: 1px solid #bfdbfe;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #ffffff
+    );
+
+}
+
+.word-alternative-offer h2 {
+
+    color: #1e40af;
+
+}
+
+.alternative-description {
+
+    font-size: 14px;
+    color: #475569;
+    line-height: 2;
+
+    margin-bottom: 20px;
+
+}
+
+.alternative-course-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+.alternative-course-card {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 18px;
+
+    border: 1px solid;
+    border-radius: 12px;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+
+}
+
+.alternative-excel {
+
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+
+}
+
+.alternative-career {
+
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #4338ca;
+
+}
+
+.alternative-course-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px #0000000d;
+
+}
+
+.alternative-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    font-size: 23px;
+
+}
+
+.alternative-excel .alternative-icon {
+
+    background: #166534;
+    color: #ffffff;
+
+}
+
+.alternative-career .alternative-icon {
+
+    background: #4338ca;
+    color: #ffffff;
+
+}
+
+.alternative-course-info {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.alternative-course-info strong {
+
+    display: block;
+
+    font-size: 14px;
+    font-weight: 700;
+
+}
+
+.alternative-course-info small {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #64748b;
+
+}
+
+.alternative-course-info span {
+
+    display: inline-block;
+
+    margin-top: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    color: #15803d;
+
+}
+
+.standalone-word-note {
+
+    margin-top: 18px;
+
+    font-size: 12px;
+    color: #64748b;
+
+    text-align: center;
+
+}
+
+
+/* FINAL CTA COMBO OFFER */
+
+.final-combo-offer {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 20px auto 5px;
+    padding: 10px 18px;
+
+    background: #ffffff12;
+
+    border: 1px solid #fde68a70;
+    border-radius: 9px;
+
+    color: #fde68a;
+
+    font-size: 13px;
+
+}
+
+.final-combo-offer > i {
+
+    font-size: 19px;
+
+}
+
+.final-combo-offer strong {
+
+    display: inline-block;
+
+    background: #facc15;
+    color: #422006;
+
+    margin-left: 5px;
+    padding: 2px 9px;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+}
+
+
+/* MOBILE BONUS NOTE */
+
+.mobile-price-area .mobile-bonus-note {
+
+    display: block;
+
+    color: #15803d;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .hero-combo-offer {
+
+        padding: 13px;
+        gap: 11px;
+
+        margin-top: 18px;
+
+    }
+
+    .combo-gift-icon {
+
+        width: 43px;
+        height: 43px;
+
+        font-size: 21px;
+
+        border-radius: 10px;
+
+    }
+
+    .combo-hero-text strong {
+
+        font-size: 14px;
+
+    }
+
+    .combo-hero-text small {
+
+        font-size: 9px;
+
+    }
+
+    .combo-hero-text p {
+
+        font-size: 11px;
+
+    }
+
+    .purchase-bonus-offer {
+
+        padding: 12px;
+
+    }
+
+    .bonus-course-details strong {
+
+        font-size: 13px;
+
+    }
+
+    .bonus-course-price strong {
+
+        font-size: 21px;
+
+    }
+
+    .alternative-course-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .alternative-course-card {
+
+        padding: 14px;
+
+    }
+
+    .alternative-description {
+
+        font-size: 13px;
+
+    }
+
+    .final-combo-offer {
+
+        font-size: 11px;
+        padding: 10px;
+
+    }
+
+    .mobile-price-area .mobile-bonus-note {
+
+        font-size: 9px;
+
+    }
+
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 360px) {
+
+    .word-course-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 20px;
+
+    }
+
+    .bonus-course-row {
+
+        gap: 8px;
+
+    }
+
+    .bonus-course-details strong {
+
+        font-size: 12px;
+
+    }
+
+    .bonus-course-price strong {
+
+        font-size: 19px;
+
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .alternative-course-card {
+
+        transition: none;
+
+    }
+
+    .alternative-course-card:hover {
+
+        transform: none;
+
+    }
+
+}

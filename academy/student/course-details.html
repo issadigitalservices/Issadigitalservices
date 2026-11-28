@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 
 <head>
 
@@ -8,17 +9,12 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-          content="Course Details | ISSA Academy">
-
-    <meta name="theme-color"
-          content="#2563EB">
+    <meta name="theme-color" content="#2563eb">
 
     <title>Course Details | ISSA Academy</title>
 
     <link rel="icon"
-          href="../assets/images/Issa-Logo.png"
-          type="image/png">
+          href="../assets/images/Issa-Logo.png">
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -27,388 +23,662 @@
           href="https://fonts.gstatic.com"
           crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
     <link rel="stylesheet"
-          href="../assets/css/main.css">
-
-    <link rel="stylesheet"
-          href="../assets/css/layout/dashboard-layout.css">
-
-    <link rel="stylesheet"
-          href="../assets/css/pages/course-details/index.css">
+          href="../assets/css/student/course-details.css">
 
 </head>
 
 <body>
 
-<div class="dashboard">
+    <!-- HEADER -->
 
-    <!-- ========================= -->
-    <!-- Sidebar -->
-    <!-- ========================= -->
+    <header class="landing-header">
 
-    <aside
-        class="sidebar"
-        id="sidebar">
+        <div class="container header-inner">
 
-        <div class="logo-area">
+            <a href="all-courses.html" class="brand">
 
-            <img
-                src="../assets/images/Issa-Logo.png"
-                alt="ISSA Academy">
-
-            <h2>
-
-                ISSA Academy
-
-            </h2>
-
-        </div>
-
-        <nav>
-
-            <ul>
-
-                <li>
-
-                    <a href="dashboard.html">
-
-                        <i class="fa-solid fa-house"></i>
-
-                        Dashboard
-
-                    </a>
-
-                </li>
-
-                
-                    <a href="all-courses.html">
-                        <i class="fa-solid fa-compass"></i>
-                        Explore Courses
-                    </a>
-                </li>
-
-                <li class="active">
-
-                    <a href="course.html">
-
-                        <i class="fa-solid fa-book-open"></i>
-
-                        My Courses
-
-                    </a>
-
-                </li>
-
-                <li>
-
-                    <a href="certificate.html">
-
-                        <i class="fa-solid fa-award"></i>
-
-                        Certificates
-
-                    </a>
-
-                </li>
-
-                <li>
-
-                    <a href="profile.html">
-
-                        <i class="fa-solid fa-user"></i>
-
-                        Profile
-
-                    </a>
-
-                </li>
-
-                <li>
-
-                    <a
-                        href="#"
-                        id="logoutBtn">
-
-                        <i class="fa-solid fa-right-from-bracket"></i>
-
-                        Logout
-
-                    </a>
-
-                </li>
-
-            </ul>
-
-        </nav>
-
-    </aside>
-
-    <!-- ========================= -->
-    <!-- Content -->
-    <!-- ========================= -->
-
-    <main class="content">
-
-        <header class="top-bar">
-
-            <div class="top-left">
-
-                <button
-                    id="sidebarToggle"
-                    class="icon-btn">
-
-                    <i class="fa-solid fa-bars"></i>
-
-                </button>
+                <img src="../assets/images/Issa-Logo.png"
+                     alt="ISSA Academy">
 
                 <div>
 
-                    <h1>
+                    <strong>ISSA Academy</strong>
 
-                        Course Details
-
-                    </h1>
-
-                    <p>
-
-                        Continue your learning journey.
-
-                    </p>
+                    <small>Learn Today. Lead Tomorrow.</small>
 
                 </div>
 
-            </div>
+            </a>
 
-            <div class="top-actions">
+            <a href="all-courses.html" class="back-button">
 
-                <button
-                    id="notificationBtn"
-                    class="icon-btn notification-btn">
+                <i class="fa-solid fa-arrow-left"></i>
 
-                    <i class="fa-solid fa-bell"></i>
+                All Courses
 
-                    <span
-                        id="notificationCount"
-                        class="notification-count">
+            </a>
 
-                        0
+        </div>
+
+    </header>
+
+
+    <!-- LOADING -->
+
+    <div id="loadingState" class="loading-state">
+
+        <div class="spinner"></div>
+
+        <p>Loading course details...</p>
+
+    </div>
+
+
+    <!-- ERROR -->
+
+    <div id="errorState" class="error-state" hidden>
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+
+        <h2>Unable to load course</h2>
+
+        <p id="errorMessage"></p>
+
+        <a href="all-courses.html" class="primary-button">
+
+            Back to Courses
+
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="landingContent" hidden>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-section">
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        LEARN IN MALAYALAM
 
                     </span>
 
-                </button>
+                    <p id="courseName"
+                       class="course-name">
+                    </p>
 
-            </div>
+                    <h1 id="marketingHeadline"></h1>
 
-        </header>
+                    <p id="heroDescription"
+                       class="hero-description">
+                    </p>
 
-        <!-- ========================= -->
-        <!-- Course Header -->
-        <!-- ========================= -->
+<!-- COMBO OFFER -->
 
-        <section class="course-header">
+<div id="heroComboOffer" class="hero-combo-offer" hidden>
 
-            <img
+    <div class="combo-gift-icon">
+        <i class="fa-solid fa-gift"></i>
+    </div>
 
-                id="courseImage"
+    <div class="combo-hero-text">
 
-                src="../assets/images/course-placeholder.jpg"
+        <small>EXCLUSIVE COMBO OFFER</small>
 
-                alt="Course">
-
-            <div class="course-info">
-
-                <h2
-                    id="courseTitle">
-
-                    Loading Course...
-
-                </h2>
-
-                <p
-                    id="courseDescription">
-
-                    Please wait...
-
-                </p>
-
-                <div class="progress">
-
-                    <div
-                        id="courseProgressFill"
-                        class="progress-fill">
-
-                    </div>
-
-                </div>
-
-                <span
-                    id="courseProgressText">
-
-                    0% Completed
-
-                </span>
-
-            </div>
-
-            <button
-                id="resumeCourseBtn"
-                class="primary-btn">
-
-                <i class="fa-solid fa-play"></i>
-
-                Resume Learning
-
-            </button>
-
-        </section>
-
-        <!-- ========================= -->
-        <!-- Modules -->
-        <!-- ========================= -->
-
-        <section
-            id="moduleContainer"
-            class="module-container">
-
-                        <!-- Modules will be loaded here -->
-
-        </section>
-
-    </main>
-
-</div>
-
-<!-- ===================================================== -->
-<!-- Module Template -->
-<!-- ===================================================== -->
-
-<template id="moduleTemplate">
-
-    <article class="module-card">
-
-        <div class="module-header">
-
-            <div>
-
-                <h3 class="module-title">
-
-                </h3>
-
-                <span class="module-progress">
-
-                </span>
-
-            </div>
-
-            <button
-                class="module-toggle">
-
-                <i class="fa-solid fa-chevron-down"></i>
-
-            </button>
-
-        </div>
-
-        <div class="lesson-list">
-
-        </div>
-
-    </article>
-
-</template>
-
-<!-- ===================================================== -->
-<!-- Lesson Template -->
-<!-- ===================================================== -->
-
-<template id="lessonTemplate">
-
-    <a
-        class="lesson-item"
-        href="#">
-
-        <div class="lesson-left">
-
-            <i class="lesson-icon fa-solid fa-circle-play"></i>
-
-            <div>
-
-                <h4 class="lesson-title">
-
-                </h4>
-
-                <span class="lesson-duration">
-
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="lesson-right">
-
-            <span class="lesson-status">
-
-            </span>
-
-        </div>
-
-    </a>
-
-</template>
-
-<!-- ===================================================== -->
-<!-- Loader -->
-<!-- ===================================================== -->
-
-<div
-    id="pageLoader"
-    class="page-loader hidden">
-
-    <div class="loader-card">
-
-        <img
-            src="../assets/images/Issa-Logo.png"
-            alt="ISSA Academy">
-
-        <div class="loader-spinner">
-
-        </div>
+        <strong>
+            ഒരു കോഴ്‌സ് വാങ്ങൂ, രണ്ട് കോഴ്‌സുകൾ പഠിക്കൂ!
+        </strong>
 
         <p>
-
-            Loading Course...
-
+            ₹999 വിലയുള്ള Microsoft Word കോഴ്‌സ് സൗജന്യം!
         </p>
 
     </div>
 
 </div>
 
-<!-- ===================================================== -->
-<!-- Toast -->
-<!-- ===================================================== -->
+                    <div class="hero-stats">
 
-<div
-    id="toastContainer"
-    class="toast-container">
+                        <div class="stat-item">
+
+                            <strong id="moduleCount">0</strong>
+
+                            <small>Modules</small>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <strong id="lessonCount">0</strong>
+
+                            <small>Video Lessons</small>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <strong>5 Years</strong>
+
+                            <small>Course Access</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-highlight">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            നിങ്ങളുടെ സമയത്തിനനുസരിച്ച് പഠിക്കാം!
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COURSE PURCHASE CARD -->
+
+                <div class="purchase-card">
+
+                    <div class="thumbnail-wrapper">
+
+                        <img id="courseThumbnail"
+                             src="../assets/images/Issa-Logo.png"
+                             alt="Course thumbnail">
+
+                    </div>
+
+                    <div class="purchase-content">
+
+                        <p class="offer-label">
+
+                            ഇന്നുതന്നെ പഠനം ആരംഭിക്കൂ!
+
+                        </p>
+
+                        <div class="price-row">
+
+                            <strong id="offerPrice"></strong>
+
+                            <del id="originalPrice" hidden></del>
+
+                            <span id="discountBadge"
+                                  class="discount-badge"
+                                  hidden>
+                            </span>
+
+                        </div>
+
+                        <p class="payment-note">
+
+                            ഒറ്റത്തവണ ഫീസ് • 5 വർഷത്തെ ആക്സസ്
+
+                        </p>
+
+<!-- FREE WORD BONUS -->
+
+<div id="purchaseBonusOffer" class="purchase-bonus-offer" hidden>
+
+    <div class="bonus-ribbon">
+
+        <i class="fa-solid fa-gift"></i>
+
+        BONUS COURSE INCLUDED
+
+    </div>
+
+    <div class="bonus-course-row">
+
+        <div class="word-course-icon">
+
+            <i class="fa-solid fa-file-word"></i>
+
+        </div>
+
+        <div class="bonus-course-details">
+
+            <strong>Microsoft Word</strong>
+
+            <small>Basic to Advanced</small>
+
+            <small>Malayalam Video Classes</small>
+
+        </div>
+
+        <div class="bonus-course-price">
+
+            <del>₹999</del>
+
+            <strong>FREE</strong>
+
+        </div>
+
+    </div>
+
+    <div class="bonus-access-note">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        No Additional Payment Required
+
+    </div>
 
 </div>
 
-<!-- ===================================================== -->
-<!-- Scripts -->
-<!-- ===================================================== -->
+                        <a id="enrollButton"
+                           class="primary-button">
 
-<script
-    type="module"
-    src="../assets/js/pages/course-details.js">
-</script>
+                            Enroll Now
+
+                        </a>
+
+                        <p id="enrollmentNote"
+                           class="enrollment-note">
+                        </p>
+
+                        <div class="purchase-trust">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Secure Enrollment
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BENEFITS -->
+
+        <section class="benefits-section">
+
+            <div class="container">
+
+                <div class="benefits-grid">
+
+                    <div class="benefit-item">
+
+                        <i class="fa-solid fa-language"></i>
+
+                        <div>
+
+                            <strong>മലയാളത്തിൽ പഠിക്കാം</strong>
+
+                            <small>Easy to Understand</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="benefit-item">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <div>
+
+                            <strong>5 വർഷത്തെ ആക്സസ്</strong>
+
+                            <small>Learn at Your Own Pace</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="benefit-item">
+
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        <div>
+
+                            <strong>എവിടെയിരുന്നും പഠിക്കാം</strong>
+
+                            <small>Mobile & Desktop</small>
+
+                        </div>
+
+                    </div>
+
+                    <div id="certificateBenefit"
+                         class="benefit-item"
+                         hidden>
+
+                        <i class="fa-solid fa-award"></i>
+
+                        <div>
+
+                            <strong>കോഴ്‌സ് സർട്ടിഫിക്കറ്റ്</strong>
+
+                            <small>Subject to Eligibility</small>
+
+                        </div>
+
+                    </div>
+
+                    <div id="practicalBenefit"
+                         class="benefit-item">
+
+                        <i class="fa-solid fa-laptop-code"></i>
+
+                        <div>
+
+                            <strong>പ്രായോഗിക പരിശീലനം</strong>
+
+                            <small>Practical Learning</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="container main-content">
+
+            <!-- WORD ALTERNATIVE COMBO OFFERS -->
+
+<section id="wordAlternativeOffer"
+         class="content-card word-alternative-offer"
+         hidden>
+
+    <span class="section-label">
+
+        <i class="fa-solid fa-gift"></i>
+
+        SMART COMBO OFFER
+
+    </span>
+
+    <h2>Microsoft Word സൗജന്യമായി പഠിക്കാം!</h2>
+
+    <p class="alternative-description">
+
+        താഴെ കൊടുത്തിരിക്കുന്ന ഏതെങ്കിലും ഒരു കോഴ്‌സിൽ
+        ജോയിൻ ചെയ്യൂ. Microsoft Word കോഴ്‌സ്
+        പൂർണ്ണമായും സൗജന്യമായി നേടൂ!
+
+    </p>
+
+    <div class="alternative-course-grid">
+
+        <a href="course-details.html?id=microsoft-excel-mastery-basic-to-advanced"
+           class="alternative-course-card alternative-excel">
+
+            <div class="alternative-icon">
+
+                <i class="fa-solid fa-file-excel"></i>
+
+            </div>
+
+            <div class="alternative-course-info">
+
+                <strong>Microsoft Excel Mastery</strong>
+
+                <small>Basic to Advanced</small>
+
+                <span>+ FREE Microsoft Word</span>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+        <a href="course-details.html?id=career-development-mastery"
+           class="alternative-course-card alternative-career">
+
+            <div class="alternative-icon">
+
+                <i class="fa-solid fa-briefcase"></i>
+
+            </div>
+
+            <div class="alternative-course-info">
+
+                <strong>Career Development Mastery</strong>
+
+                <small>CV, Cover Letter & LinkedIn</small>
+
+                <span>+ FREE Microsoft Word</span>
+
+            </div>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+    <p class="standalone-word-note">
+
+        Microsoft Word മാത്രം പഠിക്കാൻ ആഗ്രഹിക്കുന്നവർക്ക്
+        മുകളിലുള്ള Enroll Now ബട്ടൺ ഉപയോഗിക്കാം.
+
+    </p>
+
+</section>
+
+
+            <!-- LEARNING OUTCOMES -->
+
+            <section id="outcomesSection"
+                     class="content-card"
+                     hidden>
+
+                <span class="section-label">
+
+                    WHAT YOU WILL LEARN
+
+                </span>
+
+                <h2>ഈ കോഴ്‌സിലൂടെ എന്തൊക്കെ പഠിക്കാം?</h2>
+
+                <div id="learningOutcomes"
+                     class="outcomes-grid">
+                </div>
+
+            </section>
+
+
+            <!-- CURRICULUM -->
+
+            <section class="content-card curriculum-card">
+
+                <details id="curriculumAccordion">
+
+                    <summary class="curriculum-main-summary">
+
+                        <div class="curriculum-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <div class="curriculum-heading">
+
+                            <h2>Course Curriculum</h2>
+
+                            <p id="curriculumSummary"></p>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+
+                    </summary>
+
+                    <div class="curriculum-body">
+
+                        <div class="curriculum-toolbar">
+
+                            <span>Explore Course Content</span>
+
+                            <button id="expandAllBtn"
+                                    class="expand-button"
+                                    type="button">
+
+                                Expand All
+
+                            </button>
+
+                        </div>
+
+                        <div id="curriculumList"></div>
+
+                    </div>
+
+                </details>
+
+            </section>
+
+
+            <!-- FAQ -->
+
+            <section class="content-card">
+
+                <span class="section-label">
+
+                    FREQUENTLY ASKED QUESTIONS
+
+                </span>
+
+                <h2>നിങ്ങളുടെ സംശയങ്ങൾക്ക് മറുപടി</h2>
+
+                <div id="faqList"></div>
+
+            </section>
+
+
+            <!-- FINAL CTA -->
+
+            <section class="final-cta">
+
+                <span>YOUR FUTURE STARTS HERE</span>
+
+                <h2 id="finalHeadline"></h2>
+
+                <p id="finalDescription"></p>
+
+                <div id="finalComboOffer"
+     class="final-combo-offer"
+     hidden>
+
+    <i class="fa-solid fa-gift"></i>
+
+    <span>
+
+        ₹999 Worth Microsoft Word Course
+
+        <strong>FREE</strong>
+
+    </span>
+
+</div>
+
+                <div class="final-price">
+
+                    <strong id="bottomPrice"></strong>
+
+                    <small>One-time Payment • 5-Year Access</small>
+
+                </div>
+
+                <a id="bottomEnrollButton"
+                   class="primary-button">
+
+                    Join Now
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="landing-footer">
+
+        <img src="../assets/images/Issa-Logo.png"
+             alt="ISSA Academy">
+
+        <strong>ISSA Academy</strong>
+
+        <p>
+
+            &copy; <span id="currentYear"></span>
+
+            ISSA Academy. All rights reserved.
+
+        </p>
+
+    </footer>
+
+
+    <!-- MOBILE ENROLLMENT BAR -->
+
+    <div id="mobileEnrollmentBar"
+         class="mobile-enrollment-bar"
+         hidden>
+
+        <div class="mobile-price-area">
+
+            <small>Course Fee</small>
+
+            <strong id="mobilePrice"></strong>
+
+            <small id="mobileBonusNote"
+       class="mobile-bonus-note"
+       hidden>
+
+    + FREE MS Word
+
+</small>
+
+        </div>
+
+        <a id="mobileEnrollButton"
+           class="primary-button">
+
+            Enroll Now
+
+        </a>
+
+    </div>
+
+
+    <script type="module"
+            src="../assets/js/student/course-details.js">
+    </script>
 
 </body>
 

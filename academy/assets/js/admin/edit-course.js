@@ -51,6 +51,12 @@ const shortDescription = document.getElementById("shortDescription");
 const fullDescription = document.getElementById("description") || document.getElementById("fullDescription");
 const featuredCourse = document.getElementById("featured") || document.getElementById("featuredCourse");
 const certificate = document.getElementById("certificate");
+
+const moduleExamRequired = document.getElementById("moduleExamRequired");
+
+const finalExamRequired = document.getElementById("finalExamRequired");
+
+let courseSettingsLoaded = false;
 const courseStatus = document.getElementById("status");
 
 const loader = document.getElementById("pageLoader");
@@ -145,9 +151,26 @@ async function loadCourse(){
         if(courseStatus) courseStatus.value = course.status || "draft";
         
         if(featuredCourse) featuredCourse.checked = !!course.featured;
-        if(certificate) certificate.checked = !!course.certificate;
+        const isExcelCourse =
+    courseId === "microsoft-excel-mastery-basic-to-advanced";
+
+if (certificate) {
+    certificate.checked =
+        course.certificate ?? isExcelCourse;
+}
+
+if (moduleExamRequired) {
+    moduleExamRequired.checked =
+        course.moduleExamRequired ?? isExcelCourse;
+}
+
+if (finalExamRequired) {
+    finalExamRequired.checked =
+        course.finalExamRequired ?? isExcelCourse;
+}
 
         thumbnailUrl = course.thumbnail || "";
+        courseSettingsLoaded = true;
 
     } catch(error){
         console.error(error);
@@ -165,6 +188,15 @@ form.addEventListener(
     "submit",
     async event=>{
         event.preventDefault();
+
+        if (!courseSettingsLoaded) {
+            showToast(
+                "Course settings are not loaded. Please refresh.",
+                "error"
+            );
+            return;
+        }
+
         showLoader();
 
         try{
@@ -201,7 +233,11 @@ form.addEventListener(
                     offerPrice: courseOfferPrice ? Number(courseOfferPrice.value) || 0 : 0,
                     currency: courseCurrency ? courseCurrency.value : "INR",
                     featured: featuredCourse ? featuredCourse.checked : false,
-                    certificate: certificate ? certificate.checked : false,
+                    certificate: certificate.checked,
+
+moduleExamRequired: moduleExamRequired.checked,
+
+finalExamRequired: finalExamRequired.checked,
                     status: courseStatus ? courseStatus.value : "draft",
                     updatedAt: serverTimestamp()
                 }

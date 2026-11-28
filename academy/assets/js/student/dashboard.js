@@ -27,6 +27,7 @@ import {
     getDoc,
     collection,
     getDocs,
+    getCountFromServer,
     query,
     where
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
@@ -42,6 +43,29 @@ const totalCertificates = document.getElementById("totalCertificates");
 const courseProgress = document.getElementById("courseProgress");
 
 const coursesGrid = document.getElementById("coursesGrid");
+
+const myCoursesSection =
+    document.getElementById("myCoursesSection");
+
+const exploreCoursesSection =
+    document.getElementById("exploreCoursesSection");
+
+const exploreCoursesGrid =
+    document.getElementById("exploreCoursesGrid");
+
+const exploreSectionTitle =
+    document.getElementById("exploreSectionTitle");
+
+const WORD_COURSE_ID =
+    "ms-word-basic-to-advanced";
+
+const COMBO_COURSE_IDS = new Set([
+
+    "microsoft-excel-mastery-basic-to-advanced",
+
+    "career-development-mastery"
+
+]);
 const emptyCourses = document.getElementById("emptyCourses");
 const viewAllCoursesWrapper = document.getElementById("viewAllCoursesWrapper");
 
@@ -137,15 +161,39 @@ async function loadEnrollments(uid) {
 
     try {
 
-        const enrollmentSnapshot = await getDocs(
-            query(
-                collection(db, "enrollments"),
-                where("studentId", "==", uid),
-                where("approvalStatus", "==", "Approved")
-            )
-        );
+        const allEnrollmentSnapshot = await getDocs(
 
-        enrollments = enrollmentSnapshot.docs;
+    query(
+
+        collection(db, "enrollments"),
+
+        where("studentId", "==", uid)
+
+    )
+
+);
+
+const approvedDocs = allEnrollmentSnapshot.docs.filter(
+
+    enrollmentDoc =>
+        enrollmentDoc.data().approvalStatus === "Approved"
+
+);
+
+const enrollmentSnapshot = {
+
+    docs: approvedDocs,
+
+    size: approvedDocs.length,
+
+    empty: approvedDocs.length === 0
+
+};
+
+enrollments = enrollmentSnapshot.docs;
+
+const allStudentEnrollments =
+    allEnrollmentSnapshot.docs.map(item => item.data());
 
         coursesGrid.innerHTML = "";
 
@@ -164,9 +212,11 @@ async function loadEnrollments(uid) {
             emptyCourses?.classList.add("hidden");
             viewAllCoursesWrapper?.classList.remove("hidden");
 
-            await loadCourseCatalog();
+            myCoursesSection?.classList.add("hidden");
 
-            return;
+await loadCourseCatalog(allStudentEnrollments);
+
+return;
 
         }
 
@@ -188,25 +238,25 @@ async function loadEnrollments(uid) {
                    FETCH COURSE DETAILS & SUBCOLLECTION COUNTS IN PARALLEL
                 ------------------------------------------------------- */
                 const [courseSnap, moduleSnapshot, lessonSnapshot, completedLessonsSnapshot] = await Promise.all([
-                    getDoc(doc(db, "courses", enrollment.courseId)),
-                    getDocs(query(collection(db, "modules"), where("courseId", "==", enrollment.courseId))),
-                    getDocs(query(collection(db, "lessons"), where("courseId", "==", enrollment.courseId))),
-                    getDocs(
-                        query(
-                            collection(db, "lessonProgress"),
-                            where("studentId", "==", uid),
-                            where("courseId", "==", enrollment.courseId),
-                            where("completed", "==", true)
-                        )
-                    )
-                ]);
+    getDoc(doc(db, "courses", enrollment.courseId)),
+    getCountFromServer(query(collection(db, "modules"), where("courseId", "==", enrollment.courseId))),
+    getCountFromServer(query(collection(db, "lessons"), where("courseId", "==", enrollment.courseId))),
+    getCountFromServer(
+        query(
+            collection(db, "lessonProgress"),
+            where("studentId", "==", uid),
+            where("courseId", "==", enrollment.courseId),
+            where("completed", "==", true)
+        )
+    )
+]);
 
                 if (!courseSnap.exists()) {
                     return "";
                 }
 
-                const totalLessons = lessonSnapshot.size;
-                const completedLessons = completedLessonsSnapshot.size;
+                const totalLessons = lessonSnapshot.data().count;
+const completedLessons = completedLessonsSnapshot.data().count;
 
                 // Dynamically calculate actual percentage
                 const calculatedProgress = totalLessons > 0 
@@ -221,21 +271,56 @@ async function loadEnrollments(uid) {
                 const course = {
                     id: enrollment.courseId,
                     ...courseSnap.data(),
-                    totalModules: moduleSnapshot.size,
+                    totalModules: moduleSnapshot.data().count,
                     totalLessons: totalLessons
                 };
 
                 /* -------------------------------------------------------
                    CREATE COURSE CARD
                 ------------------------------------------------------- */
-                return createCourseCard(
-                    course,
-                    {
-                        mode: "dashboard",
-                        progress: calculatedProgress,
-                        completedLessons: completedLessons
-                    }
-                );
+                let cardHTML = createCourseCard(
+
+    course,
+
+    {
+
+        mode: "dashboard",
+
+        progress: calculatedProgress,
+
+        completedLessons: completedLessons
+
+    }
+
+);
+
+if (
+
+    enrollment.courseId === WORD_COURSE_ID &&
+
+    enrollment.enrollmentType === "Free Bonus"
+
+) {
+
+    cardHTML = cardHTML.replace(
+
+        '<div class="course-body">',
+
+        `<div class="course-body">
+
+            <div class="dashboard-free-bonus-label">
+
+                <i class="fa-solid fa-gift"></i>
+
+                Free Bonus Course
+
+            </div>`
+
+    );
+
+}
+
+return cardHTML;
 
             }
         );
@@ -248,14 +333,14 @@ async function loadEnrollments(uid) {
            CERTIFICATES
         ---------------------------------------------------------------- */
 
-        const certificateSnapshot = await getDocs(
-            query(
-                collection(db, "certificates"),
-                where("studentId", "==", uid)
-            )
-        );
+        const certificateSnapshot = await getCountFromServer(
+    query(
+        collection(db, "certificates"),
+        where("studentId", "==", uid)
+    )
+);
 
-        totalCertificates.textContent = certificateSnapshot.size;
+totalCertificates.textContent = certificateSnapshot.data().count;
 
         /* ---------------------------------------------------------------
            OVERALL PROGRESS
@@ -264,6 +349,12 @@ async function loadEnrollments(uid) {
         courseProgress.textContent = `${Math.round(
             totalProgress / enrollmentSnapshot.size
         )}%`;
+
+        /* LOAD OTHER AVAILABLE COURSES */
+
+myCoursesSection?.classList.remove("hidden");
+
+await loadCourseCatalog(allStudentEnrollments);
 
     } catch (error) {
 
@@ -279,73 +370,512 @@ async function loadEnrollments(uid) {
 }
 
 /* ==========================================================================
-   COURSE CATALOG
+   EXPLORE MORE COURSES
    ========================================================================== */
 
-async function loadCourseCatalog() {
+async function loadCourseCatalog(studentEnrollments = []) {
+
+    if (!exploreCoursesSection || !exploreCoursesGrid) {
+
+        return;
+
+    }
 
     try {
 
-        const snapshot = await getDocs(collection(db, "courses"));
+        exploreCoursesSection.classList.add("hidden");
 
-        if (snapshot.empty) {
+        exploreCoursesGrid.innerHTML = "";
 
-            emptyCourses?.classList.remove("hidden");
+
+        /* APPROVED COURSE IDS */
+
+        const approvedCourseIds = new Set(
+
+            studentEnrollments
+
+                .filter(item =>
+                    item.approvalStatus === "Approved"
+                )
+
+                .map(item => item.courseId)
+
+        );
+
+
+        /* PENDING COURSE IDS */
+
+        const pendingCourseIds = new Set(
+
+            studentEnrollments
+
+                .filter(item =>
+                    item.approvalStatus === "Pending"
+                )
+
+                .map(item => item.courseId)
+
+        );
+
+
+        /* CHECK VALID WORD ACCESS */
+
+        const hasWordAccess = studentEnrollments.some(item => {
+
+            if (
+
+                item.courseId !== WORD_COURSE_ID ||
+
+                item.approvalStatus !== "Approved"
+
+            ) {
+
+                return false;
+
+            }
+
+            if (!("expiresAt" in item)) {
+
+                return true;
+
+            }
+
+            return (
+
+                typeof item.expiresAt?.toMillis === "function" &&
+
+                item.expiresAt.toMillis() > Date.now()
+
+            );
+
+        });
+
+
+        /* LOAD COURSE CATALOG */
+
+        const snapshot = await getDocs(
+
+            collection(db, "courses")
+
+        );
+
+
+        /* EXCLUDE ALREADY ENROLLED COURSES */
+
+        const availableCourses = snapshot.docs.filter(
+
+            courseDoc =>
+
+                !approvedCourseIds.has(courseDoc.id)
+
+        );
+
+
+        /* HIDE SECTION IF ALL COURSES ARE ENROLLED */
+
+        if (availableCourses.length === 0) {
+
+            exploreCoursesSection.classList.add("hidden");
+
+            if (approvedCourseIds.size === 0) {
+
+                myCoursesSection?.classList.remove("hidden");
+
+                emptyCourses?.classList.remove("hidden");
+
+            }
+
             return;
 
         }
 
-        const cardsPromises = snapshot.docs.map(async (courseDoc) => {
 
-            const courseId = courseDoc.id;
+        /* UPDATE SECTION TITLE */
 
-            /* Query modules & lessons for this specific course */
-            const [modulesSnap, lessonsSnap] = await Promise.all([
-                getDocs(query(collection(db, "modules"), where("courseId", "==", courseId))),
-                getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId)))
-            ]);
+        if (exploreSectionTitle) {
 
-            const course = {
-                id: courseId,
-                ...courseDoc.data(),
-                totalModules: modulesSnap.size,
-                totalLessons: lessonsSnap.size
-            };
+            exploreSectionTitle.textContent =
 
-            return createCourseCard(course, {
-                mode: "student"
-            });
+                approvedCourseIds.size > 0
+
+                    ? "Explore More Courses"
+
+                    : "Explore Our Courses";
+
+        }
+
+
+        /* COURSE MARKETING CONTENT */
+
+        const courseMarketing = {
+
+            "career-development-mastery": {
+
+                tagline:
+                    "സ്വപ്ന ജോലിയിലേക്ക് ഒരു ചുവട് കൂടി!",
+
+                theme: "career"
+
+            },
+
+            "microsoft-excel-mastery-basic-to-advanced": {
+
+                tagline:
+                    "Excel പഠിക്കാം, കരിയറിൽ മുന്നേറാം!",
+
+                theme: "excel"
+
+            },
+
+            "ms-word-basic-to-advanced": {
+
+                tagline:
+                    "Word പഠിക്കാം, പ്രൊഫഷണലായി മാറാം!",
+
+                theme: "word"
+
+            }
+
+        };
+
+
+        /* SHOW MAIN COURSES BEFORE STANDALONE WORD */
+
+        availableCourses.sort((a, b) => {
+
+            return Number(a.id === WORD_COURSE_ID) -
+
+                   Number(b.id === WORD_COURSE_ID);
 
         });
 
-        const cards = await Promise.all(cardsPromises);
 
-        // Inject HTML
-        coursesGrid.innerHTML = cards.join("");
+        /* CREATE AVAILABLE COURSE CARDS */
 
-        // ATTACH CLICK LISTENERS DIRECTLY TO ENROLL BUTTONS
-        const enrollButtons = coursesGrid.querySelectorAll(".enroll-btn");
-        
-        enrollButtons.forEach((btn) => {
-            btn.addEventListener("click", (e) => {
-                e.preventDefault();
-                e.stopPropagation();
+        const cards = await Promise.all(
 
-                const courseId = btn.getAttribute("data-course-id") || btn.dataset.courseId;
-                
-                if (courseId) {
-                    window.location.href = `enroll.html?id=${courseId}`;
-                } else {
-                    alert("Course ID missing on button!");
+            availableCourses.map(async courseDoc => {
+
+                const courseId = courseDoc.id;
+
+
+                /* LOAD COUNTS WITHOUT FULL DOCUMENT READS */
+
+                const [modulesSnap, lessonsSnap] =
+                    await Promise.all([
+
+                        getCountFromServer(
+
+                            query(
+
+                                collection(db, "modules"),
+
+                                where("courseId", "==", courseId)
+
+                            )
+
+                        ),
+
+                        getCountFromServer(
+
+                            query(
+
+                                collection(db, "lessons"),
+
+                                where("courseId", "==", courseId)
+
+                            )
+
+                        )
+
+                    ]);
+
+
+                const course = {
+
+                    ...courseDoc.data(),
+
+                    id: courseId,
+
+                    totalModules: modulesSnap.data().count,
+
+                    totalLessons: lessonsSnap.data().count
+
+                };
+
+
+                /* CHECK PENDING ENROLLMENT */
+
+                const isPending =
+                    pendingCourseIds.has(courseId);
+
+
+                const actionButton = isPending
+
+                    ? `
+
+                        <button
+                            type="button"
+                            class="dashboard-pending-btn"
+                            disabled>
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Approval Pending
+
+                        </button>
+
+                    `
+
+                    : "";
+
+
+                /* REUSE EXISTING COURSE CARD COMPONENT */
+
+                const cardHTML = createCourseCard(
+
+                    course,
+
+                    {
+
+                        mode: "student",
+
+                        actionButton: actionButton
+
+                    }
+
+                );
+
+
+                /* ADD DASHBOARD-SPECIFIC MARKETING */
+
+                const wrapper =
+                    document.createElement("div");
+
+                wrapper.innerHTML = cardHTML;
+
+
+                const card =
+                    wrapper.querySelector(".course-card");
+
+                const actionContainer =
+                    wrapper.querySelector(
+                        ".course-action-container"
+                    );
+
+
+                if (!card || !actionContainer) {
+
+                    return cardHTML;
+
                 }
+
+
+                /* RECOMMENDED COURSE LABEL */
+
+                if (
+
+                    approvedCourseIds.size > 0 &&
+
+                    !isPending
+
+                ) {
+
+                    const recommendation =
+                        document.createElement("div");
+
+                    recommendation.className =
+                        "dashboard-recommended-label";
+
+                    recommendation.innerHTML = `
+
+                        <i class="fa-solid fa-star"></i>
+
+                        RECOMMENDED FOR YOU
+
+                    `;
+
+                    card.querySelector(".course-body")
+                        ?.prepend(recommendation);
+
+                }
+
+
+                /* MALAYALAM MARKETING TAGLINE */
+
+                const marketing = courseMarketing[courseId];
+
+                if (marketing) {
+
+                    const tagline =
+                        document.createElement("div");
+
+                    tagline.className =
+
+                        `course-marketing-tagline ${marketing.theme}`;
+
+                    tagline.textContent = marketing.tagline;
+
+                    actionContainer.before(tagline);
+
+                }
+
+
+                /* FREE WORD COMBO OFFER */
+
+                if (
+
+                    COMBO_COURSE_IDS.has(courseId) &&
+
+                    !hasWordAccess
+
+                ) {
+
+                    const bonus =
+                        document.createElement("div");
+
+                    bonus.className =
+                        "dashboard-combo-offer";
+
+                    bonus.innerHTML = `
+
+                        <div class="dashboard-combo-icon">
+
+                            <i class="fa-solid fa-gift"></i>
+
+                        </div>
+
+                        <div class="dashboard-combo-text">
+
+                            <strong>FREE MS Word Course</strong>
+
+                            <small>Worth ₹999</small>
+
+                        </div>
+
+                        <span class="dashboard-combo-free">
+
+                            FREE
+
+                        </span>
+
+                    `;
+
+                    actionContainer.before(bonus);
+
+                }
+
+
+                /* STANDALONE WORD ALTERNATIVE */
+
+                if (
+
+                    courseId === WORD_COURSE_ID &&
+
+                    !isPending
+
+                ) {
+
+                    const wordNote =
+                        document.createElement("div");
+
+                    wordNote.className =
+                        "dashboard-word-offer-note";
+
+                    wordNote.textContent =
+
+                        "Excel അല്ലെങ്കിൽ Career Development കോഴ്‌സിനൊപ്പം Word സൗജന്യമായി നേടാം!";
+
+                    actionContainer.before(wordNote);
+
+                }
+
+
+                /* VIEW COURSE DETAILS BUTTON */
+
+                const detailsBtn =
+                    document.createElement("a");
+
+                detailsBtn.className =
+                    "dashboard-course-details-btn";
+
+                detailsBtn.href =
+
+                    `course-details.html?id=${encodeURIComponent(courseId)}`;
+
+                detailsBtn.innerHTML = `
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    View Course Details
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                `;
+
+                actionContainer.appendChild(detailsBtn);
+
+
+                return wrapper.innerHTML;
+
+            })
+
+        );
+
+
+        /* DISPLAY AVAILABLE COURSES */
+
+        exploreCoursesGrid.innerHTML = cards.join("");
+
+        exploreCoursesSection.classList.remove("hidden");
+
+
+        /* ENROLL BUTTON HANDLERS */
+
+        exploreCoursesGrid
+            .querySelectorAll(".enroll-btn")
+            .forEach(btn => {
+
+                btn.addEventListener("click", event => {
+
+                    event.preventDefault();
+
+                    event.stopPropagation();
+
+                    const courseId = btn.dataset.courseId;
+
+                    if (courseId) {
+
+                        window.location.href =
+
+                            `enroll.html?id=${encodeURIComponent(courseId)}`;
+
+                    }
+
+                });
+
             });
-        });
+
 
     } catch (error) {
 
-        console.error("Unable to load course catalog:", error);
+        console.error(
 
-        emptyCourses?.classList.remove("hidden");
+            "Unable to load available courses:",
+
+            error
+
+        );
+
+        exploreCoursesSection.classList.add("hidden");
+
+        showToast(
+
+            "Unable to load available courses.",
+
+            "error"
+
+        );
 
     }
 

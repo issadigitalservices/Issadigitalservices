@@ -19,6 +19,7 @@ import {
     doc,
     getDoc,
     getDocs,
+    getCountFromServer,
     updateDoc,
     addDoc,
     collection,
@@ -69,6 +70,9 @@ let currentIndex = -1;
 let isCompleted = false;
 let watchMarked = false;
 let player = null;
+let moduleExamRequired = false;
+let courseModules = [];
+let currentModuleIndex = -1;
 
 /* ==========================================================================
    AUTH
@@ -111,6 +115,49 @@ async function loadLesson() {
 
     lessonData = lessonSnap.data();
     const lesson = lessonData;
+    const courseSnap = await getDoc(
+    doc(db, "courses", lesson.courseId)
+);
+
+if (!courseSnap.exists()) {
+    showToast("Course not found.", "error");
+    return;
+}
+
+const course = courseSnap.data();
+
+const isExcelCourse =
+    lesson.courseId ===
+    "microsoft-excel-mastery-basic-to-advanced";
+
+moduleExamRequired =
+    course.moduleExamRequired ?? isExcelCourse;
+
+if (!moduleExamRequired) {
+
+    const modulesSnapshot = await getDocs(
+        query(
+            collection(db, "modules"),
+            where("courseId", "==", lesson.courseId)
+        )
+    );
+
+    courseModules = modulesSnapshot.docs.map(
+        docSnap => ({
+            ...docSnap.data(),
+            id: docSnap.id
+        })
+    );
+
+    courseModules.sort(
+        (a, b) => Number(a.order) - Number(b.order)
+    );
+
+    currentModuleIndex = courseModules.findIndex(
+        module => module.id === lesson.moduleId
+    );
+
+}
 
     // Default UI State
     isCompleted = false;
@@ -304,7 +351,7 @@ if (currentIndex > 0 && !canWatchAnyLesson) {
         lessonStatusText.textContent = "Completed";
         nextLesson.disabled = false;
     }
-
+updateNextLessonButton();
     // Attachment link setup
     if (lesson.practiceFileUrl) {
         downloadBtn.href = lesson.practiceFileUrl;
@@ -313,6 +360,55 @@ if (currentIndex > 0 && !canWatchAnyLesson) {
     } else {
         downloadBtn.style.display = "none";
     }
+}
+
+function updateNextLessonButton() {
+
+    if (currentIndex < lessons.length - 1) {
+
+        nextLesson.innerHTML = `
+            <div>
+                <small>Next Lesson</small>
+                <strong>Continue</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right"></i>
+        `;
+
+    } else if (moduleExamRequired) {
+
+        nextLesson.innerHTML = `
+            <div>
+                <small>Next Step</small>
+                <strong>Take Module Exam</strong>
+            </div>
+            <i class="fa-solid fa-file-circle-check"></i>
+        `;
+
+    } else if (
+        currentModuleIndex >= 0 &&
+        currentModuleIndex < courseModules.length - 1
+    ) {
+
+        nextLesson.innerHTML = `
+            <div>
+                <small>Next Step</small>
+                <strong>Next Module</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right"></i>
+        `;
+
+    } else {
+
+        nextLesson.innerHTML = `
+            <div>
+                <small>Next Step</small>
+                <strong>Back to Course</strong>
+            </div>
+            <i class="fa-solid fa-circle-check"></i>
+        `;
+
+    }
+
 }
 
 function updateDurationUI() {
@@ -346,33 +442,80 @@ previousLesson.addEventListener("click", () => {
    ========================================================================== */
 
 nextLesson.addEventListener("click", async () => {
+
     if (!isCompleted) {
+
         showToast(
             "Please complete this lesson before continuing.",
             "warning"
         );
+
         return;
+
     }
 
-    if (currentIndex === lessons.length - 1) {
-        const examSnapshot = await getDocs(
-            query(
-                collection(db, "exams"),
-                where("moduleId", "==", lessonData.moduleId),
-                limit(1)
-            )
-        );
+    try {
 
-        if (examSnapshot.empty) {
-            showToast("Module Exam not found.", "error");
+        // Continue to the next lesson in the same module
+
+        if (currentIndex < lessons.length - 1) {
+
+            location.href =
+                `lesson.html?id=${lessons[currentIndex + 1].id}`;
+
             return;
+
         }
 
-        location.href = `start-assessment.html?id=${examSnapshot.docs[0].id}&courseId=${lessonData.courseId}`;
-        return;
+        // Existing examination logic for Excel
+
+        if (moduleExamRequired) {
+
+            const examSnapshot = await getDocs(
+                query(
+                    collection(db, "exams"),
+                    where("moduleId", "==", lessonData.moduleId),
+                    limit(1)
+                )
+            );
+
+            if (examSnapshot.empty) {
+
+                showToast(
+                    "Module Exam not found.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            location.href =
+                `start-assessment.html?id=${examSnapshot.docs[0].id}&courseId=${lessonData.courseId}`;
+
+            return;
+
+        }
+
+        // Courses without module examinations
+
+        // Return to course page so existing module locking
+        // and student progress can be checked.
+
+        location.href =
+            `course.html?id=${lessonData.courseId}`;
+
+    } catch (error) {
+
+        console.error("Next lesson error:", error);
+
+        showToast(
+            "Unable to continue. Please try again.",
+            "error"
+        );
+
     }
 
-    location.href = `lesson.html?id=${lessons[currentIndex + 1].id}`;
 });
 
 /* ==========================================================================
@@ -400,22 +543,27 @@ async function completeLesson() {
         isCompleted = true;
         lessonStatusText.textContent = "Completed";
 
-        // Fetch total and completed lessons in parallel
-        const [totalLessons, completedLessons] = await Promise.all([
-            getDocs(query(
-                collection(db, "lessons"),
-                where("courseId", "==", lessonData.courseId)
-            )),
-            getDocs(query(
-                collection(db, "lessonProgress"),
-                where("studentId", "==", studentId),
-                where("courseId", "==", lessonData.courseId)
-            ))
-        ]);
+        // Count total and completed lessons without downloading documents
+const [totalLessons, completedLessons] = await Promise.all([
+    getCountFromServer(query(
+        collection(db, "lessons"),
+        where("courseId", "==", lessonData.courseId)
+    )),
+    getCountFromServer(query(
+        collection(db, "lessonProgress"),
+        where("studentId", "==", studentId),
+        where("courseId", "==", lessonData.courseId)
+    ))
+]);
 
-        const progress = Math.round(
-            (completedLessons.size / totalLessons.size) * 100
-        );
+        const totalLessonCount = totalLessons.data().count;
+const completedLessonCount = completedLessons.data().count;
+
+const progress = totalLessonCount > 0
+    ? Math.round(
+        (completedLessonCount / totalLessonCount) * 100
+    )
+    : 0;
 
         await updateDoc(
             doc(db, "enrollments", enrollmentId),
@@ -441,23 +589,7 @@ async function completeLesson() {
 
         nextLesson.disabled = false;
 
-        if (currentIndex < lessons.length - 1) {
-            nextLesson.innerHTML = `
-                <div>
-                    <small>Next Lesson</small>
-                    <strong>Continue</strong>
-                </div>
-                <i class="fa-solid fa-arrow-right"></i>
-            `;
-        } else {
-            nextLesson.innerHTML = `
-                <div>
-                    <small>Next Step</small>
-                    <strong>Take Module Exam</strong>
-                </div>
-                <i class="fa-solid fa-file-circle-check"></i>
-            `;
-        }
+        updateNextLessonButton();
 
         showToast("Lesson automatically marked as completed.");
 

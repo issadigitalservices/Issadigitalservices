@@ -30,13 +30,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
 import {
-
     collection,
     getDocs,
+    getCountFromServer,
     query,
     orderBy,
     limit
-
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 /* ==========================================================================
@@ -209,98 +208,57 @@ async function initializeDashboard(){
 async function loadStatistics(){
 
     const [
-
         studentsSnapshot,
-
         coursesSnapshot,
-
         lessonsSnapshot,
-
         enrollmentsSnapshot
-
     ] = await Promise.all([
 
-        getDocs(
+        getCountFromServer(
+            collection(db, "students")
+        ),
 
-            collection(
+        getCountFromServer(
+            collection(db, "courses")
+        ),
 
-                db,
-
-                "students"
-
-            )
-
+        getCountFromServer(
+            collection(db, "lessons")
         ),
 
         getDocs(
-
-            collection(
-
-                db,
-
-                "courses"
-
-            )
-
-        ),
-
-        getDocs(
-
-            collection(
-
-                db,
-
-                "lessons"
-
-            )
-
-        ),
-
-        getDocs(
-
-            collection(
-
-                db,
-
-                "enrollments"
-
-            )
-
+            collection(db, "enrollments")
         )
 
     ]);
 
     totalStudents.textContent =
-        studentsSnapshot.size;
+        studentsSnapshot.data().count;
 
     totalCourses.textContent =
-        coursesSnapshot.size;
+        coursesSnapshot.data().count;
 
     totalLessons.textContent =
-        lessonsSnapshot.size;
+        lessonsSnapshot.data().count;
 
     let revenue = 0;
 
-    enrollmentsSnapshot.forEach(
+    enrollmentsSnapshot.forEach(docSnap => {
 
-        docSnap=>{
+        const enrollment = docSnap.data();
 
-            const enrollment =
-                docSnap.data();
+        if (
+            enrollment.paymentStatus === "Paid" ||
+            enrollment.approvalStatus === "Approved"
+        ) {
 
-            if (enrollment.paymentStatus === "Paid" || enrollment.approvalStatus === "Approved") {
-
-                revenue += Number(
-
-                    enrollment.coursePrice || 0
-
-                );
-
-            }
+            revenue += Number(
+                enrollment.coursePrice || 0
+            );
 
         }
 
-    );
+    });
 
     totalRevenue.textContent =
         `₹ ${revenue.toLocaleString("en-IN")}`;
@@ -714,27 +672,7 @@ if(logoutButton){
    AUTO REFRESH
    ========================================================================== */
 
-setInterval(
 
-    async ()=>{
-
-        try{
-
-            await loadStatistics();
-
-        }
-
-        catch(error){
-
-            console.error(error);
-
-        }
-
-    },
-
-    60000
-
-);
 
 /* ==========================================================================
    PAGE VISIBILITY

@@ -1,9 +1,9 @@
+
 "use strict";
 
-/* ==========================================================================
-   ISSA Academy
-   Admin Login Activity
-   ========================================================================== */
+/* ==========================================================
+   ISSA Academy - Admin Login Activity
+   ========================================================== */
 
 import {
     requireAdmin
@@ -13,17 +13,11 @@ import {
     getLoginActivity
 } from "../core/firestore-service.js";
 
-
-/* ==========================================================================
-   ADMIN ACCESS
-   ========================================================================== */
+/* ADMIN ACCESS */
 
 await requireAdmin();
 
-
-/* ==========================================================================
-   DOM
-   ========================================================================== */
+/* DOM ELEMENTS */
 
 const totalLogins =
     document.getElementById("totalLogins");
@@ -34,65 +28,71 @@ const studentsTracked =
 const multipleDeviceAccounts =
     document.getElementById("multipleDeviceAccounts");
 
+const multipleDeviceCard =
+    document.getElementById("multipleDeviceCard");
+
 const activitySearch =
     document.getElementById("activitySearch");
+
+const activityFilter =
+    document.getElementById("activityFilter");
 
 const activityTableBody =
     document.getElementById("activityTableBody");
 
+const activityTableHead =
+    document.getElementById("activityTableHead");
 
-/* ==========================================================================
-   STATE
-   ========================================================================== */
+const resetActivityFilter =
+    document.getElementById("resetActivityFilter");
+
+const activityResultCount =
+    document.getElementById("activityResultCount");
+
+/* STATE */
 
 let allActivity = [];
+let groupedStudents = [];
+let expandedStudents = new Set();
+let loadStatus = "loading";
+let loadError = "";
 
-
-/* ==========================================================================
-   ESCAPE HTML
-   ========================================================================== */
+/* ESCAPE HTML */
 
 function escapeHtml(value = "") {
 
     return String(value)
-
         .replaceAll("&", "&amp;")
-
         .replaceAll("<", "&lt;")
-
         .replaceAll(">", "&gt;")
-
         .replaceAll('"', "&quot;")
-
         .replaceAll("'", "&#039;");
 
 }
 
+/* DATE HELPERS */
 
-/* ==========================================================================
-   DATE
-   ========================================================================== */
+function getTime(value) {
+
+    if (!value) return 0;
+
+    const date = value?.toDate
+        ? value.toDate()
+        : new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? 0
+        : date.getTime();
+
+}
 
 function formatDate(value) {
 
-    if (!value) {
+    const time = getTime(value);
 
-        return "Unknown";
+    if (!time) return "Unknown";
 
-    }
-
-    const date =
-        value?.toDate
-            ? value.toDate()
-            : new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-
-        return "Unknown";
-
-    }
-
-    return date.toLocaleString(
+    return new Date(time).toLocaleString(
         undefined,
         {
             day: "2-digit",
@@ -105,219 +105,403 @@ function formatDate(value) {
 
 }
 
-
-/* ==========================================================================
-   DEVICE ICON
-   ========================================================================== */
+/* DEVICE ICON */
 
 function deviceIcon(type) {
 
-    if (
-        String(type)
-            .toLowerCase()
-            .includes("mobile")
-    ) {
-
-        return "fa-mobile-screen";
-
-    }
-
-    return "fa-desktop";
+    return String(type)
+        .toLowerCase()
+        .includes("mobile")
+        ? "fa-mobile-screen"
+        : "fa-desktop";
 
 }
 
+/* GROUP STUDENTS AND UNIQUE DEVICES */
 
-/* ==========================================================================
-   RENDER
-   ========================================================================== */
+function groupStudents() {
 
-function renderActivity() {
+    const studentMap = new Map();
 
-    const search =
-        activitySearch.value
-            .trim()
-            .toLowerCase();
+    allActivity.forEach(item => {
 
+        if (!item.studentId) return;
 
-    const filtered =
-        allActivity.filter(item => {
+        if (!studentMap.has(item.studentId)) {
 
-            const value = [
+            studentMap.set(item.studentId, {
 
-                item.email,
+                studentId: item.studentId,
+                studentName: item.studentName || "",
+                email: item.email || "",
+                loginCount: 0,
+                lastLogin: item.loginAt,
+                devices: new Map()
 
-                item.studentName,
+            });
 
-                item.studentId,
+        }
 
-                item.browser,
+        const student =
+            studentMap.get(item.studentId);
 
-                item.operatingSystem,
+        student.loginCount++;
 
-                item.deviceType
+        if (!student.studentName && item.studentName) {
+            student.studentName = item.studentName;
+        }
 
-            ]
-                .filter(Boolean)
-                .join(" ")
-                .toLowerCase();
+        if (!student.email && item.email) {
+            student.email = item.email;
+        }
 
-            return value.includes(search);
+        if (
+            getTime(item.loginAt) >
+            getTime(student.lastLogin)
+        ) {
 
-        });
+            student.lastLogin = item.loginAt;
 
+            student.studentName =
+                item.studentName || student.studentName;
 
-    if (!filtered.length) {
+            student.email =
+                item.email || student.email;
 
-        activityTableBody.innerHTML = `
+        }
 
-            <tr>
+        if (item.deviceId) {
 
-                <td
-                    colspan="7"
-                    class="empty-state">
+            const existingDevice =
+                student.devices.get(item.deviceId);
 
-                    No login activity found.
+            if (!existingDevice) {
 
-                </td>
+                student.devices.set(item.deviceId, {
 
-            </tr>
+                    ...item,
+                    loginCount: 1
 
-        `;
+                });
 
-        return;
+            } else {
 
-    }
+                const loginCount =
+                    existingDevice.loginCount + 1;
 
+                if (
+                    getTime(item.loginAt) >
+                    getTime(existingDevice.loginAt)
+                ) {
 
-    activityTableBody.innerHTML =
-        filtered.map(item => `
+                    student.devices.set(item.deviceId, {
 
-            <tr>
+                        ...item,
+                        loginCount
 
-                <td>
+                    });
 
-                    <strong>
+                } else {
 
-                        ${escapeHtml(
-                            item.studentName ||
-                            "Student"
-                        )}
+                    existingDevice.loginCount =
+                        loginCount;
 
-                    </strong>
+                }
 
-                    <br>
+            }
 
-                    <small
-                        style="color:#64748b;">
+        }
 
-                        ${escapeHtml(
-                            item.studentId || ""
-                        )}
+    });
 
-                    </small>
+    groupedStudents = Array.from(
+        studentMap.values()
+    ).map(student => ({
 
-                </td>
+        ...student,
 
+        deviceCount: student.devices.size,
 
-                <td>
+        devices: Array.from(
+            student.devices.values()
+        ).sort((a, b) =>
+            getTime(b.loginAt) -
+            getTime(a.loginAt)
+        )
 
-                    ${escapeHtml(
-                        item.email || ""
-                    )}
+    }));
 
-                </td>
+    groupedStudents.sort((a, b) =>
 
+        b.deviceCount - a.deviceCount ||
 
-                <td>
+        getTime(b.lastLogin) -
+        getTime(a.lastLogin)
 
-                    ${formatDate(
-                        item.loginAt
-                    )}
-
-                </td>
-
-
-                <td>
-
-                    <span
-                        class="device-badge">
-
-                        <i
-                            class="fa-solid
-                            ${deviceIcon(
-                                item.deviceType
-                            )}">
-                        </i>
-
-                        ${escapeHtml(
-                            item.deviceType ||
-                            "Unknown"
-                        )}
-
-                    </span>
-
-                </td>
-
-
-                <td>
-
-                    ${escapeHtml(
-                        item.operatingSystem ||
-                        "Unknown"
-                    )}
-
-                </td>
-
-
-                <td>
-
-                    ${escapeHtml(
-                        item.browser ||
-                        "Unknown"
-                    )}
-
-                </td>
-
-
-                <td>
-
-                    <small
-                        style="
-                        color:#64748b;
-                        word-break:break-all;
-                        ">
-
-                        ${escapeHtml(
-                            item.deviceId ||
-                            "Unknown"
-                        )}
-
-                    </small>
-
-                </td>
-
-            </tr>
-
-        `).join("");
+    );
 
 }
 
+/* UPDATE SUMMARY CARDS */
 
-/* ==========================================================================
-   LOAD
-   ========================================================================== */
+function updateSummary() {
 
-async function loadActivity() {
+    totalLogins.textContent =
+        allActivity.length;
+
+    studentsTracked.textContent =
+        groupedStudents.length;
+
+    multipleDeviceAccounts.textContent =
+        groupedStudents.filter(
+            student => student.deviceCount > 1
+        ).length;
+
+}
+
+/* SEARCH HELPER */
+
+function matchesSearch(item, search) {
+
+    const value = [
+
+        item.email,
+        item.studentName,
+        item.studentId,
+        item.browser,
+        item.operatingSystem,
+        item.deviceType,
+        item.deviceId
+
+    ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+    return value.includes(search);
+
+}
+
+/* EMPTY STATE */
+
+function showEmpty(message) {
 
     activityTableBody.innerHTML = `
 
         <tr>
+            <td colspan="7" class="empty-state">
+                ${escapeHtml(message)}
+            </td>
+        </tr>
 
-            <td
-                colspan="7"
-                class="empty-state">
+    `;
 
-                Loading login activity...
+}
+
+/* ORIGINAL LOGIN ACTIVITY VIEW */
+
+function renderAllLogins(search) {
+
+    activityTableHead.innerHTML = `
+
+        <tr>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Login Time</th>
+            <th>Device</th>
+            <th>OS</th>
+            <th>Browser</th>
+            <th>Device ID</th>
+        </tr>
+
+    `;
+
+    const filtered = allActivity.filter(
+        item => matchesSearch(item, search)
+    );
+
+    activityResultCount.textContent =
+        `${filtered.length} login records`;
+
+    if (!filtered.length) {
+
+        showEmpty("No login activity found.");
+        return;
+
+    }
+
+    activityTableBody.innerHTML =
+        filtered.map(item => `
+
+        <tr>
+
+            <td>
+
+                <strong>
+                    ${escapeHtml(
+                        item.studentName || "Student"
+                    )}
+                </strong>
+
+                <br>
+
+                <small style="color:#64748b;">
+                    ${escapeHtml(item.studentId || "")}
+                </small>
+
+            </td>
+
+            <td>
+                ${escapeHtml(item.email || "")}
+            </td>
+
+            <td>
+                ${formatDate(item.loginAt)}
+            </td>
+
+            <td>
+
+                <span class="device-badge">
+
+                    <i class="fa-solid
+                        ${deviceIcon(item.deviceType)}">
+                    </i>
+
+                    ${escapeHtml(
+                        item.deviceType || "Unknown"
+                    )}
+
+                </span>
+
+            </td>
+
+            <td>
+                ${escapeHtml(
+                    item.operatingSystem || "Unknown"
+                )}
+            </td>
+
+            <td>
+                ${escapeHtml(item.browser || "Unknown")}
+            </td>
+
+            <td>
+
+                <small style="
+                    color:#64748b;
+                    word-break:break-all;
+                ">
+
+                    ${escapeHtml(
+                        item.deviceId || "Unknown"
+                    )}
+
+                </small>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+/* INDIVIDUAL DEVICE DETAILS */
+
+function renderDeviceDetails(student) {
+
+    return `
+
+        <tr class="device-details-row">
+
+            <td colspan="7">
+
+                <strong>
+                    Registered Device Activity
+                </strong>
+
+                <div style="
+                    overflow-x:auto;
+                    margin-top:12px;
+                ">
+
+                    <table class="device-details-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Device</th>
+                                <th>OS</th>
+                                <th>Browser</th>
+                                <th>Device ID</th>
+                                <th>Total Logins</th>
+                                <th>Last Login</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            ${student.devices.map(device => `
+
+                                <tr>
+
+                                    <td>
+
+                                        <span class="device-badge">
+
+                                            <i class="fa-solid
+                                                ${deviceIcon(
+                                                    device.deviceType
+                                                )}">
+                                            </i>
+
+                                            ${escapeHtml(
+                                                device.deviceType ||
+                                                "Unknown"
+                                            )}
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+                                        ${escapeHtml(
+                                            device.operatingSystem ||
+                                            "Unknown"
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${escapeHtml(
+                                            device.browser ||
+                                            "Unknown"
+                                        )}
+                                    </td>
+
+                                    <td style="word-break:break-all;">
+                                        ${escapeHtml(
+                                            device.deviceId || ""
+                                        )}
+                                    </td>
+
+                                    <td>
+                                        ${device.loginCount}
+                                    </td>
+
+                                    <td>
+                                        ${formatDate(device.loginAt)}
+                                    </td>
+
+                                </tr>
+
+                            `).join("")}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </td>
 
@@ -325,137 +509,335 @@ async function loadActivity() {
 
     `;
 
+}
 
-    const result =
-        await getLoginActivity();
+/* GROUPED STUDENT VIEW */
 
+function renderGroupedStudents(filter, search) {
 
-    if (!result.success) {
+    activityTableHead.innerHTML = `
 
-        activityTableBody.innerHTML = `
+        <tr>
+            <th>No.</th>
+            <th>Student</th>
+            <th>Email</th>
+            <th>Unique Devices</th>
+            <th>Total Logins</th>
+            <th>Last Login</th>
+            <th>Action</th>
+        </tr>
 
-            <tr>
+    `;
 
-                <td
-                    colspan="7"
-                    class="empty-state">
+    const filtered = groupedStudents.filter(student => {
 
-                    Unable to load login activity.
+        if (
+            filter === "multiple" &&
+            student.deviceCount <= 1
+        ) {
+            return false;
+        }
 
-                    <br>
+        if (
+            filter === "single" &&
+            student.deviceCount !== 1
+        ) {
+            return false;
+        }
 
-                    <small>
+        return matchesSearch(student, search) ||
 
-                        ${escapeHtml(
-                            result.error || ""
-                        )}
+            student.devices.some(device =>
+                matchesSearch(device, search)
+            );
 
-                    </small>
+    });
 
-                </td>
+    activityResultCount.textContent =
+        `${filtered.length} students found`;
 
-            </tr>
+    if (!filtered.length) {
 
-        `;
-
+        showEmpty("No matching student accounts found.");
         return;
 
     }
 
+    activityTableBody.innerHTML =
+        filtered.map((student, index) => {
 
-    allActivity =
-        result.data || [];
+            const isExpanded =
+                expandedStudents.has(student.studentId);
 
+            return `
 
-    /* ==============================================================
-       SUMMARY
-       ============================================================== */
+                <tr>
 
-    totalLogins.textContent =
-        allActivity.length;
+                    <td>${index + 1}</td>
 
+                    <td>
 
-    const studentIds =
-        new Set(
-            allActivity
-                .map(item => item.studentId)
-                .filter(Boolean)
+                        <strong>
+                            ${escapeHtml(
+                                student.studentName || "Student"
+                            )}
+                        </strong>
+
+                        <br>
+
+                        <small style="color:#64748b;">
+                            ${escapeHtml(student.studentId)}
+                        </small>
+
+                    </td>
+
+                    <td>
+                        ${escapeHtml(student.email)}
+                    </td>
+
+                    <td>
+
+                        <span class="${
+                            student.deviceCount > 1
+                                ? "warning-badge"
+                                : "device-badge"
+                        }">
+
+                            <i class="fa-solid fa-laptop"></i>
+
+                            ${student.deviceCount}
+
+                            ${student.deviceCount === 1
+                                ? "Device"
+                                : "Devices"}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+                        ${student.loginCount}
+                    </td>
+
+                    <td>
+                        ${formatDate(student.lastLogin)}
+                    </td>
+
+                    <td>
+
+                        <button
+                            type="button"
+                            class="view-devices-btn"
+                            data-student-id="${
+                                escapeHtml(student.studentId)
+                            }"
+                            aria-expanded="${isExpanded}">
+
+                            <i class="fa-solid ${
+                                isExpanded
+                                    ? "fa-chevron-up"
+                                    : "fa-eye"
+                            }"></i>
+
+                            ${isExpanded
+                                ? "Hide Devices"
+                                : "View Devices"}
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                ${isExpanded
+                    ? renderDeviceDetails(student)
+                    : ""}
+
+            `;
+
+        }).join("");
+
+}
+
+/* MAIN RENDER FUNCTION */
+
+function renderActivity() {
+
+    if (loadStatus === "loading") {
+        showEmpty("Loading login activity...");
+        return;
+    }
+
+    if (loadStatus === "error") {
+        showEmpty(
+            "Unable to load login activity. " + loadError
         );
+        return;
+    }
 
+    const search = activitySearch.value
+        .trim()
+        .toLowerCase();
 
-    studentsTracked.textContent =
-        studentIds.size;
+    const filter = activityFilter.value;
 
+    multipleDeviceCard.classList.toggle(
+        "active",
+        filter === "multiple"
+    );
 
-    const devicesByStudent =
-        new Map();
+    multipleDeviceCard.setAttribute(
+        "aria-pressed",
+        String(filter === "multiple")
+    );
 
+    if (filter === "all") {
 
-    allActivity.forEach(item => {
+        renderAllLogins(search);
 
-        if (!item.studentId) {
+    } else {
+
+        renderGroupedStudents(filter, search);
+
+    }
+
+}
+
+/* LOAD LOGIN ACTIVITY */
+
+async function loadActivity() {
+
+    loadStatus = "loading";
+
+    showEmpty("Loading login activity...");
+
+    try {
+
+        const result = await getLoginActivity();
+
+        if (!result.success) {
+
+            loadStatus = "error";
+
+            loadError = result.error || "";
+
+            renderActivity();
 
             return;
 
         }
 
+        allActivity = result.data || [];
 
-        if (!devicesByStudent.has(item.studentId)) {
+        groupStudents();
 
-            devicesByStudent.set(
-                item.studentId,
-                new Set()
-            );
+        updateSummary();
 
-        }
+        loadStatus = "ready";
 
+        renderActivity();
 
-        if (item.deviceId) {
+    } catch (error) {
 
-            devicesByStudent
-                .get(item.studentId)
-                .add(item.deviceId);
+        console.error(
+            "Login activity error:",
+            error
+        );
 
-        }
+        loadStatus = "error";
 
-    });
+        loadError = error.message || "";
 
+        renderActivity();
 
-    let multipleDeviceCount = 0;
-
-
-    devicesByStudent.forEach(devices => {
-
-        if (devices.size > 1) {
-
-            multipleDeviceCount++;
-
-        }
-
-    });
-
-
-    multipleDeviceAccounts.textContent =
-        multipleDeviceCount;
-
-
-    renderActivity();
+    }
 
 }
 
-
-/* ==========================================================================
-   SEARCH
-   ========================================================================== */
+/* SEARCH EVENT */
 
 activitySearch.addEventListener(
     "input",
     renderActivity
 );
 
+/* FILTER EVENT */
 
-/* ==========================================================================
-   START
-   ========================================================================== */
+activityFilter.addEventListener(
+    "change",
+    () => {
+
+        expandedStudents.clear();
+
+        renderActivity();
+
+    }
+);
+
+/* MULTIPLE DEVICE CARD CLICK */
+
+multipleDeviceCard.addEventListener(
+    "click",
+    () => {
+
+        activitySearch.value = "";
+
+        activityFilter.value = "multiple";
+
+        expandedStudents.clear();
+
+        renderActivity();
+
+    }
+);
+
+/* RESET FILTER */
+
+resetActivityFilter.addEventListener(
+    "click",
+    () => {
+
+        activitySearch.value = "";
+
+        activityFilter.value = "all";
+
+        expandedStudents.clear();
+
+        renderActivity();
+
+    }
+);
+
+/* VIEW DEVICES BUTTON */
+
+activityTableBody.addEventListener(
+    "click",
+    event => {
+
+        const button = event.target.closest(
+            ".view-devices-btn"
+        );
+
+        if (!button) return;
+
+        const studentId =
+            button.dataset.studentId;
+
+        if (expandedStudents.has(studentId)) {
+
+            expandedStudents.delete(studentId);
+
+        } else {
+
+            expandedStudents.add(studentId);
+
+        }
+
+        renderActivity();
+
+    }
+);
+
+/* START */
 
 loadActivity();

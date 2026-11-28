@@ -19,6 +19,7 @@ import {
     doc,
     getDoc,
     getDocs,
+    getCountFromServer,
     collection,
     query,
     where,
@@ -48,8 +49,21 @@ const loader = document.getElementById("pageLoader");
 const toastContainer = document.getElementById("toastContainer");
 const logoutBtn = document.getElementById("logoutBtn");
 
+const continueLearningCard =
+    document.getElementById("continueLearningCard");
+
+const continueLearningTitle =
+    document.getElementById("continueLearningTitle");
+
+const continueLearningSubtitle =
+    document.getElementById("continueLearningSubtitle");
+
 let unlockedOrder = 1;
 let isFinalExamAdminUnlocked = false;
+
+let certificateAvailable = false;
+let moduleExamRequired = false;
+let finalExamRequired = false;
 
 /* ==========================================================================
    CACHE
@@ -98,11 +112,11 @@ async function loadCourse(studentId) {
             where("courseId", "==", courseId),
             where("approvalStatus", "==", "Approved")
         )),
-        getDocs(query(
-            collection(db, "moduleProgress"),
-            where("studentId", "==", studentId),
-            where("courseId", "==", courseId)
-        ))
+        getCountFromServer(query(
+    collection(db, "moduleProgress"),
+    where("studentId", "==", studentId),
+    where("courseId", "==", courseId)
+))
     ]);
 
     if (!courseSnap.exists()) {
@@ -111,13 +125,29 @@ async function loadCourse(studentId) {
     }
 
     const course = courseSnap.data();
-    isFinalExamAdminUnlocked = course.isFinalExamUnlocked === true;
+
+const isExcelCourse =
+    courseId === "microsoft-excel-mastery-basic-to-advanced";
+
+certificateAvailable =
+    course.certificate ?? isExcelCourse;
+
+moduleExamRequired =
+    course.moduleExamRequired ?? isExcelCourse;
+
+finalExamRequired =
+    course.finalExamRequired ?? isExcelCourse;
+
+isFinalExamAdminUnlocked =
+    course.isFinalExamUnlocked === true;
 
     courseTitle.textContent = course.title;
     bannerTitle.textContent = course.title;
     courseCategory.textContent = course.category || "";
     courseDescription.textContent = course.description || "";
-    courseThumbnail.src = "../assets/images/courses/excel-masterclass.jpg";
+    courseThumbnail.src =
+    course.thumbnail ||
+    "../assets/images/courses/excel-masterclass.jpg";
 
     if (enrollment.empty) {
         showToast("You are not enrolled in this course.", "error");
@@ -127,7 +157,7 @@ async function loadCourse(studentId) {
         return;
     }
 
-    unlockedOrder = snapshot.size + 1;
+    unlockedOrder = snapshot.data().count + 1;
 
     
 
@@ -142,8 +172,25 @@ async function loadCourse(studentId) {
             data.expiresAt?.toMillis() > Date.now());
 });
 
-loadModules(canWatchAnyLesson);
+if (certificateAvailable) {
+
     loadCertificateStatus(studentId);
+
+} else {
+
+    document.getElementById(
+        "certificateCardTitle"
+    ).textContent = "Completed Lessons";
+
+    document.getElementById(
+        "certificateCardIcon"
+    ).className = "fa-solid fa-circle-check";
+
+    certificateStatus.textContent = "0 / 0";
+
+}
+
+await loadModules(canWatchAnyLesson);   
 }
 
 /* ==========================================================================
@@ -154,38 +201,51 @@ async function loadModules(canWatchAnyLesson = false) {
     moduleList.innerHTML = "";
 
     // Step 1: Bulk fetch EVERYTHING for this course in only 4 queries max
-    const [
-        lessonProgressSnapshot,
-        moduleSnapshot,
-        allLessonsSnapshot,
-        allExamsSnapshot,
-        allAttemptsSnapshot
-    ] = await Promise.all([
-        getDocs(query(
-            collection(db, "lessonProgress"), 
-            where("studentId", "==", auth.currentUser.uid),
+    const requiresExams =
+    moduleExamRequired || finalExamRequired;
+
+const [
+    lessonProgressSnapshot,
+    moduleSnapshot,
+    allLessonsSnapshot,
+    allExamsSnapshot,
+    allAttemptsSnapshot
+] = await Promise.all([
+
+    getDocs(query(
+        collection(db, "lessonProgress"),
+        where("studentId", "==", auth.currentUser.uid),
+        where("courseId", "==", courseId)
+    )),
+
+    getDocs(query(
+        collection(db, "modules"),
+        where("courseId", "==", courseId),
+        orderBy("order")
+    )),
+
+    getDocs(query(
+        collection(db, "lessons"),
+        where("courseId", "==", courseId),
+        orderBy("order")
+    )),
+
+    requiresExams
+        ? getDocs(query(
+            collection(db, "exams"),
             where("courseId", "==", courseId)
-        )),
-        getDocs(query(
-            collection(db, "modules"), 
-            where("courseId", "==", courseId), 
-            orderBy("order")
-        )),
-        getDocs(query(
-            collection(db, "lessons"), 
-            where("courseId", "==", courseId), 
-            orderBy("order")
-        )),
-        getDocs(query(
-            collection(db, "exams"), 
-            where("courseId", "==", courseId)
-        )),
-        getDocs(query(
-            collection(db, "examAttempts"), 
+        ))
+        : Promise.resolve([]),
+
+    requiresExams
+        ? getDocs(query(
+            collection(db, "examAttempts"),
             where("studentId", "==", auth.currentUser.uid),
             where("passed", "==", true)
         ))
-    ]);
+        : Promise.resolve([])
+
+]);
 
     completedLessons.clear();
     lessonProgressSnapshot.forEach(doc => {
@@ -223,7 +283,15 @@ async function loadModules(canWatchAnyLesson = false) {
     });
 
     let totalLessonsCount = 0;
-    let modulesHTML = "";
+let modulesHTML = "";
+
+let previousModulesCompleted = true;
+
+let nextLearningTarget = null;
+
+if (continueLearningCard) {
+    continueLearningCard.style.display = "none";
+}
 
     moduleSnapshot.docs.forEach(moduleDoc => {
         const module = moduleDoc.data();
@@ -233,9 +301,32 @@ const hasModule6Access =
             courseId === "microsoft-excel-mastery-basic-to-advanced" &&
             Number(module.order) === 6;
 
-        const locked = module.order > unlockedOrder && !hasModule6Access;
-        const moduleLessons = lessonsByModule[moduleDoc.id] || [];
-        const exam = examsByModule[moduleDoc.id];
+        const locked = moduleExamRequired
+
+    ? module.order > unlockedOrder &&
+      !hasModule6Access
+
+    : !previousModulesCompleted;
+        const moduleLessons =
+    lessonsByModule[moduleDoc.id] || [];
+
+const exam = moduleExamRequired
+    ? examsByModule[moduleDoc.id]
+    : null;
+
+if (!moduleExamRequired) {
+
+    const moduleCompleted =
+        moduleLessons.length > 0 &&
+        moduleLessons.every(
+            lesson => completedLessons.has(lesson.id)
+        );
+
+    previousModulesCompleted =
+        previousModulesCompleted &&
+        moduleCompleted;
+
+}
 
         totalLessonsCount += moduleLessons.length;
 
@@ -250,18 +341,47 @@ const hasModule6Access =
                         <span class="lesson-lock">Locked</span>
                     </a>`;
             });
-            examHTML = `
-                <div class="assessment-card locked">
-                    <div class="assessment-icon"><i class="fa-solid fa-lock"></i></div>
-                    <div class="assessment-content"><h4>Module Exam</h4><p>Complete the previous Module Exam to unlock this module.</p></div>
-                    <div class="assessment-btn disabled">Locked</div>
-                </div>`;
+            examHTML = moduleExamRequired ? `
+    <div class="assessment-card locked">
+
+        <div class="assessment-icon">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div class="assessment-content">
+            <h4>Module Exam</h4>
+            <p>
+                Complete the previous Module Exam
+                to unlock this module.
+            </p>
+        </div>
+
+        <div class="assessment-btn disabled">
+            Locked
+        </div>
+
+    </div>
+` : "";
         } else {
             moduleLessons.forEach((lesson, index) => {
                 const lessonLocked =
     !canWatchAnyLesson &&
     index > 0 &&
     !completedLessons.has(moduleLessons[index - 1].id);
+
+    if (
+    !nextLearningTarget &&
+    !lessonLocked &&
+    !completedLessons.has(lesson.id)
+) {
+    nextLearningTarget = {
+        url: `lesson.html?id=${lesson.id}`,
+        title: completedLessons.size === 0
+            ? "Start Learning"
+            : "Continue Learning",
+        subtitle: `Up next: ${lesson.title}`
+    };
+}
 
                 lessonsHTML += `
                     <a href="${lessonLocked ? "#" : `lesson.html?id=${lesson.id}`}" class="lesson-item ${lessonLocked ? "locked" : ""}">
@@ -298,6 +418,14 @@ const hasModule6Access =
 </a>
                         </div>`;
                 } else if (!locked && allLessonsCompleted) {
+
+                    if (!nextLearningTarget) {
+    nextLearningTarget = {
+        url: `start-assessment.html?id=${exam.id}&courseId=${courseId}`,
+        title: "Continue Learning",
+        subtitle: `Up next: ${exam.title || "Module Exam"}`
+    };
+}
                     examHTML = `
                         <div class="assessment-card">
                             <div class="assessment-icon"><i class="fa-solid fa-file-circle-question"></i></div>
@@ -353,23 +481,79 @@ const hasModule6Access =
     document.getElementById("completedLessons").textContent = completedLessonCount;
     document.getElementById("lessonCountProgress").textContent = totalLessonsCount;
 
+    if (!certificateAvailable) {
+
+    certificateStatus.textContent =
+        `${completedLessonCount} / ${totalLessonsCount}`;
+
+}
+
     document.querySelectorAll(".module-header").forEach(header => {
         header.addEventListener("click", () => {
             header.nextElementSibling.classList.toggle("show");
         });
     });
 
-    await loadFinalExam();
+    if (finalExamRequired) {
+
+    await loadFinalExam(
+    moduleSnapshot,
+    allExamsSnapshot,
+    allAttemptsSnapshot
+);
+
+} else {
+
+    finalExamContainer.innerHTML = "";
+    finalExamContainer.style.display = "none";
+
+}
+
+// Check whether the Final Exam is available
+if (!nextLearningTarget && finalExamRequired) {
+
+    const finalExamLink = finalExamContainer.querySelector(
+        'a.assessment-btn[href^="start-assessment.html"]'
+    );
+
+    if (finalExamLink) {
+        nextLearningTarget = {
+            url: finalExamLink.getAttribute("href"),
+            title: "Continue Learning",
+            subtitle: "Up next: Final Exam"
+        };
+    }
+}
+
+// Display Continue Learning
+if (
+    nextLearningTarget &&
+    continueLearningCard &&
+    continueLearningTitle &&
+    continueLearningSubtitle
+) {
+    continueLearningCard.href = nextLearningTarget.url;
+
+    continueLearningTitle.textContent =
+        nextLearningTarget.title;
+
+    continueLearningSubtitle.textContent =
+        nextLearningTarget.subtitle;
+
+    continueLearningCard.style.display = "flex";
+}
+
 }
 
 async function loadCertificateStatus(studentId) {
     const snapshot = await getDocs(
-        query(
-            collection(db, "certificates"),
-            where("studentId", "==", studentId),
-            where("courseId", "==", courseId)
-        )
-    );
+    query(
+        collection(db, "certificates"),
+        where("studentId", "==", studentId),
+        where("courseId", "==", courseId),
+        limit(1)
+    )
+);
 
     if (snapshot.empty) {
         certificateStatus.textContent = "Locked";
@@ -387,72 +571,60 @@ async function loadCertificateStatus(studentId) {
    LOAD FINAL EXAM
    ========================================================================== */
 
-async function loadFinalExam() {
+async function loadFinalExam(
+    moduleSnapshot,
+    allExamsSnapshot,
+    allAttemptsSnapshot
+) {
+
     finalExamContainer.innerHTML = "";
 
-    const [finalExamSnapshot, moduleSnapshot] = await Promise.all([
-        getDocs(query(
-            collection(db, "exams"),
-            where("courseId", "==", courseId),
-            where("type", "==", "final"),
-            limit(1)
-        )),
-        getDocs(query(
-            collection(db, "modules"),
-            where("courseId", "==", courseId)
-        ))
-    ]);
+    const finalExamDoc = allExamsSnapshot.docs.find(
+        examDoc => examDoc.data().type === "final"
+    );
 
-    if (finalExamSnapshot.empty) {
+    if (!finalExamDoc) {
         return;
     }
 
-    const finalExamDoc = finalExamSnapshot.docs[0];
     const finalExam = finalExamDoc.data();
 
-    const moduleExamPromises = moduleSnapshot.docs.map(async moduleDoc => {
-        const examSnapshot = await getDocs(
-            query(
-                collection(db, "exams"),
-                where("courseId", "==", courseId),
-                where("moduleId", "==", moduleDoc.id),
-                where("type", "==", "module"),
-                limit(1)
-            )
-        );
+    const passedExamIds = new Set(
+        allAttemptsSnapshot.docs.map(
+            attemptDoc => attemptDoc.data().examId
+        )
+    );
 
-        if (examSnapshot.empty) {
-            return false;
+    const modulesCompleted = moduleSnapshot.docs.every(
+        moduleDoc => {
+
+            const examDoc = allExamsSnapshot.docs.find(
+                examDoc => {
+
+                    const exam = examDoc.data();
+
+                    return exam.moduleId === moduleDoc.id &&
+                        exam.type === "module";
+
+                }
+            );
+
+            return examDoc
+                ? passedExamIds.has(examDoc.id)
+                : false;
+
         }
+    );
 
-        const examDoc = examSnapshot.docs[0];
+    const finalAttemptDoc = allAttemptsSnapshot.docs.find(
+        attemptDoc =>
+            attemptDoc.data().examId === finalExamDoc.id
+    );
 
-        const attemptSnapshot = await getDocs(
-            query(
-                collection(db, "examAttempts"),
-                where("studentId", "==", auth.currentUser.uid),
-                where("examId", "==", examDoc.id),
-                where("passed", "==", true),
-                limit(1)
-            )
-        );
-
-        return !attemptSnapshot.empty;
-    });
-
-    const [moduleExamResults, attemptSnapshot] = await Promise.all([
-        Promise.all(moduleExamPromises),
-        getDocs(query(
-            collection(db, "examAttempts"),
-            where("studentId", "==", auth.currentUser.uid),
-            where("examId", "==", finalExamDoc.id),
-            where("passed", "==", true),
-            limit(1)
-        ))
-    ]);
-
-    const modulesCompleted = moduleExamResults.length === moduleSnapshot.size &&
-        moduleExamResults.every(passed => passed === true);
+    const attemptSnapshot = {
+        empty: !finalAttemptDoc,
+        docs: finalAttemptDoc ? [finalAttemptDoc] : []
+    };
 
     if (!attemptSnapshot.empty) {
         const attempt = attemptSnapshot.docs[0].data();

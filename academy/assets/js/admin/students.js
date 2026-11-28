@@ -142,24 +142,46 @@ async function loadStudents(){
         getDocs(collection(db, "enrollments"))
     ]);
 
-    // Build a lookup map of all enrollments
-    const enrollmentsList = [];
-    enrollmentsSnapshot.forEach(docSnap => {
-        enrollmentsList.push(docSnap.data());
-    });
+    // Build efficient enrollment lookup maps
+const enrollmentsByStudentId = new Map();
+const enrollmentsByEmail = new Map();
 
+enrollmentsSnapshot.forEach(docSnap => {
+
+    const enrollment = docSnap.data();
+
+    const studentKey = enrollment.studentId;
+    const emailKey = enrollment.email;
+
+    if (!enrollmentsByStudentId.has(studentKey)) {
+        enrollmentsByStudentId.set(studentKey, []);
+    }
+
+    enrollmentsByStudentId.get(studentKey).push(enrollment);
+
+    if (!enrollmentsByEmail.has(emailKey)) {
+        enrollmentsByEmail.set(emailKey, []);
+    }
+
+    enrollmentsByEmail.get(emailKey).push(enrollment);
+
+});
     state.students=[];
 
     studentsSnapshot.forEach(document=>{
         const studentData = document.data();
         const studentId = document.id;
 
-        // Find all enrollments matching this student's ID, UID, or email
-        const studentEnrollments = enrollmentsList.filter(
-            e => e.studentId === studentId || 
-                 e.studentId === studentData.uid || 
-                 e.email === studentData.email
-        );
+        // Find matching enrollments without repeated filtering
+const studentEnrollments = [...new Set([
+
+    ...(enrollmentsByStudentId.get(studentId) || []),
+
+    ...(enrollmentsByStudentId.get(studentData.uid) || []),
+
+    ...(enrollmentsByEmail.get(studentData.email) || [])
+
+])];
 
         const courseCount = studentEnrollments.length;
 
@@ -451,27 +473,7 @@ function attachEvents(){
    AUTO REFRESH
    ========================================================================== */
 
-setInterval(
 
-    async()=>{
-
-        try{
-
-            await loadStudents();
-
-        }
-
-        catch(error){
-
-            console.error(error);
-
-        }
-
-    },
-
-    60000
-
-);
 
 /* ==========================================================================
    END

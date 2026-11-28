@@ -60,6 +60,12 @@ const courseCurrency=document.getElementById("courseCurrency");
 
 const shortDescription=document.getElementById("shortDescription");
 
+const moduleExamRequired = document.getElementById("moduleExamRequired");
+
+const finalExamRequired = document.getElementById("finalExamRequired");
+
+const certificate = document.getElementById("certificate");
+
 const pageLoader=document.getElementById("pageLoader");
 
 const toastContainer=document.getElementById("toastContainer");
@@ -252,9 +258,15 @@ form.addEventListener(
 
                     currency:
 
-                        courseCurrency.value,
+    courseCurrency.value,
 
-                    totalModules:0,
+moduleExamRequired: moduleExamRequired.checked,
+
+finalExamRequired: finalExamRequired.checked,
+
+certificate: certificate.checked,
+
+totalModules:0,
 
                     totalLessons:0,
 

@@ -744,3 +744,536 @@ a:focus{
     }
 
 }
+
+/* ==========================================================
+   COURSE MARKETING TAGLINES
+   ========================================================== */
+
+.course-marketing-tagline {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    font-family: "Noto Sans Malayalam", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+    padding: 10px 8px;
+
+    margin: 10px 0;
+
+    border-radius: 8px;
+
+}
+
+
+/* EXCEL THEME */
+
+.course-marketing-tagline.excel {
+
+    background: #ecfdf5;
+
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+
+}
+
+
+/* WORD THEME */
+
+.course-marketing-tagline.word {
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+
+}
+
+
+/* CAREER THEME */
+
+.course-marketing-tagline.career {
+
+    background: #eef2ff;
+
+    color: #4338ca;
+
+    border: 1px solid #c7d2fe;
+
+}
+
+
+/* ==========================================================
+   VIEW COURSE DETAILS BUTTON
+   ========================================================== */
+
+.dashboard-course-details-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin-top: 10px;
+
+    padding: 11px 8px;
+
+    background: #ffffff;
+
+    color: #2563eb;
+
+    border: 1.5px solid #2563eb;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+}
+
+.dashboard-course-details-btn:hover {
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.12);
+
+}
+
+.dashboard-course-details-btn i {
+
+    font-size: 11px;
+
+}
+
+.dashboard-course-details-btn i:last-child {
+
+    transition: transform 0.25s ease;
+
+}
+
+.dashboard-course-details-btn:hover i:last-child {
+
+    transform: translateX(3px);
+
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    .course-marketing-tagline {
+
+        font-size: 12px;
+
+        padding: 10px;
+
+    }
+
+    .dashboard-course-details-btn {
+
+        padding: 12px;
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-course-details-btn,
+
+    .dashboard-course-details-btn i {
+
+        transition: none;
+
+        transform: none;
+
+    }
+
+}
+
+/* ==========================================================
+   EXPLORE MORE COURSES
+   ========================================================== */
+
+.explore-courses-section {
+
+    margin-top: 30px;
+
+    border-top: 4px solid #2563eb;
+
+}
+
+.explore-section-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 6px 11px;
+
+    margin-bottom: 12px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+
+}
+
+.explore-section-description {
+
+    font-family: "Noto Sans Malayalam", sans-serif;
+
+    font-weight: 500;
+
+    line-height: 1.8;
+
+}
+
+
+/* RECOMMENDED COURSE LABEL */
+
+.dashboard-recommended-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    width: fit-content;
+
+    padding: 5px 9px;
+
+    margin-bottom: 10px;
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 5px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+}
+
+
+/* FREE BONUS ENROLLED COURSE LABEL */
+
+.dashboard-free-bonus-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    width: fit-content;
+
+    padding: 6px 10px;
+
+    margin-bottom: 10px;
+
+    background: #ecfdf5;
+
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* FREE WORD COMBO OFFER */
+
+.dashboard-combo-offer {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 11px;
+
+    margin: 10px 0 14px;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #f0fdf4,
+
+        #ffffff
+
+    );
+
+    border: 1px solid #bbf7d0;
+
+    border-radius: 9px;
+
+}
+
+.dashboard-combo-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    flex-shrink: 0;
+
+    background: #15803d;
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+}
+
+.dashboard-combo-text {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.dashboard-combo-text strong {
+
+    display: block;
+
+    color: #166534;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.dashboard-combo-text small {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    text-decoration: line-through;
+
+}
+
+.dashboard-combo-free {
+
+    background: #15803d;
+
+    color: #ffffff;
+
+    border-radius: 5px;
+
+    padding: 4px 7px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+
+/* STANDALONE WORD OFFER */
+
+.dashboard-word-offer-note {
+
+    padding: 10px;
+
+    margin: 8px 0 12px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 8px;
+
+    font-family: "Noto Sans Malayalam", sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    line-height: 1.9;
+
+}
+
+
+/* PENDING ENROLLMENT BUTTON */
+
+.dashboard-pending-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    width: 100%;
+
+    padding: 12px 8px;
+
+    background: #fffbeb;
+
+    color: #b45309;
+
+    border: 1px solid #fde68a;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: not-allowed;
+
+}
+
+
+/* EXPLORE COURSE CARD EFFECT */
+
+#exploreCoursesGrid .course-card {
+
+    transition: transform 0.25s ease,
+
+                box-shadow 0.25s ease;
+
+}
+
+#exploreCoursesGrid .course-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .explore-courses-section {
+
+        margin-top: 22px;
+
+    }
+
+    .explore-section-label {
+
+        font-size: 9px;
+
+    }
+
+    .explore-section-description {
+
+        font-size: 12px;
+
+    }
+
+    .dashboard-combo-offer {
+
+        padding: 10px;
+
+    }
+
+    #exploreCoursesGrid .course-card:hover {
+
+        transform: none;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #exploreCoursesGrid .course-card {
+
+        transition: none;
+
+    }
+
+    #exploreCoursesGrid .course-card:hover {
+
+        transform: none;
+
+    }
+
+}

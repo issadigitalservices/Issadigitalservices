@@ -39,18 +39,70 @@ if (email) {
 }
 
 /* ==========================================================================
+   HIDDEN ADMIN LOGIN SHORTCUT
+   ========================================================================== */
+
+const academyLogo = document.getElementById("academyLogo");
+
+let logoTapCount = 0;
+let logoTapTimer = null;
+
+if (academyLogo) {
+
+    academyLogo.addEventListener("click", () => {
+
+        logoTapCount++;
+
+        clearTimeout(logoTapTimer);
+
+        if (logoTapCount === 6) {
+
+            logoTapCount = 0;
+
+            window.location.href = "../admin/login.html";
+
+            return;
+        }
+
+        logoTapTimer = setTimeout(() => {
+
+            logoTapCount = 0;
+
+        }, 3000);
+
+    });
+
+}
+
+/* ==========================================================================
    PASSWORD
    ========================================================================== */
 
 if (togglePassword && password) {
-    togglePassword.addEventListener("click", () => {
+
+    togglePassword.addEventListener("click", (event) => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
         const isPassword = password.type === "password";
+
         password.type = isPassword ? "text" : "password";
 
-        togglePassword.innerHTML = isPassword
-            ? '<i class="fa-solid fa-eye-slash"></i>'
-            : '<i class="fa-solid fa-eye"></i>';
+        const icon = togglePassword.querySelector("i");
+
+        if (icon) {
+            icon.classList.toggle("fa-eye", !isPassword);
+            icon.classList.toggle("fa-eye-slash", isPassword);
+        }
+
+        togglePassword.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
     });
+
 }
 
 
