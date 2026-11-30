@@ -79,193 +79,120 @@
 
         </header>
 
-        <section class="stats-grid">
-
-            <article class="stat-card">
-
-                <i class="fa-solid fa-money-bill-wave"></i>
-
-                <div>
-
-                    <h3 id="totalRevenue">
-
-                        ₹0
-
-                    </h3>
-
-                    <span>
-
-                        Total Revenue
-
-                    </span>
-
-                </div>
-
-            </article>
-
-            <article class="stat-card">
-
-                <i class="fa-solid fa-circle-check"></i>
-
-                <div>
-
-                    <h3 id="verifiedPayments">
-
-                        0
-
-                    </h3>
-
-                    <span>
-
-                        Approved Enrollments
-
-                    </span>
-
-                </div>
-
-            </article>
-
-            <article class="stat-card">
-
-                <i class="fa-solid fa-clock"></i>
-
-                <div>
-
-                    <h3 id="pendingPayments">
-
-                        0
-
-                    </h3>
-
-                    <span>
-
-                        Pending Payments
-
-                    </span>
-
-                </div>
-
-            </article>
-
-        </section>
-
-        <section class="toolbar">
-
-            <input
-
-                id="searchInput"
-
-                type="search"
-
-                placeholder="Search Student...">
-
-            <select id="statusFilter">
-
-                <option value="">
-
-                    All Payments
-
-                </option>
-
-                <option value="Approved">
-    Approved
-</option>
-
-<option value="Pending">
-    Pending
-</option>
-
-<option value="Rejected">
-    Rejected
-</option>
-
-            </select>
-
-        </section>
-
-        <div class="table-card">
-
-            <table class="data-table">
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-
-                            Student
-
-                        </th>
-
-                        <th>
-
-                            Course
-
-                        </th>
-
-                        <th>
-
-                            Amount
-
-                        </th>
-
-                        <th>
-
-                            WhatsApp
-
-                        </th>
-
-                        <th>
-
-                            Status
-
-                        </th>
-
-                        <th>
-
-                            Date
-
-                        </th>
-
-                        <th>
-
-                            Action
-
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody id="paymentTable">
-
-                </tbody>
-
-            </table>
-
+        <!-- PAYMENT STATISTICS -->
+
+<section class="stats-grid payment-stats">
+
+    <article class="stat-card">
+        <i class="fa-solid fa-file-invoice"></i>
+        <div>
+            <h3 id="totalAgreedFees">₹0</h3>
+            <span>Total Agreed Fees</span>
         </div>
+    </article>
 
-        <div
-
-            id="emptyState"
-
-            class="empty-state hidden">
-
-            <i class="fa-solid fa-credit-card"></i>
-
-            <h2>
-
-                No Payments Found
-
-            </h2>
-
-            <p>
-
-                Manual payments will appear here.
-
-            </p>
-
+    <article class="stat-card">
+        <i class="fa-solid fa-wallet"></i>
+        <div>
+            <h3 id="totalRevenue">₹0</h3>
+            <span>Total Received</span>
         </div>
+    </article>
+
+    <article class="stat-card">
+        <i class="fa-solid fa-clock"></i>
+        <div>
+            <h3 id="totalOutstanding">₹0</h3>
+            <span>Outstanding Balance</span>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+            <h3 id="totalOverdue">₹0</h3>
+            <span>Overdue Amount</span>
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <i class="fa-solid fa-percent"></i>
+        <div>
+            <h3 id="totalDiscounts">₹0</h3>
+            <span>Total Discounts</span>
+        </div>
+    </article>
+
+    
+
+</section>
+
+<!-- HISTORICAL PAYMENT NOTICE -->
+
+
+<!-- SEARCH AND FILTER -->
+
+<section class="toolbar">
+
+    <input
+        id="searchInput"
+        type="search"
+        placeholder="Search student, mobile or email...">
+
+    <select id="courseFilter">
+        <option value="">All Courses</option>
+    </select>
+
+    <select id="statusFilter">
+
+        <option value="">All Payments</option>
+        <option value="Paid">Fully Paid</option>
+        <option value="Partial">Partially Paid</option>
+        <option value="Unpaid">Unpaid</option>
+        <option value="Overdue">Overdue</option>
+        <option value="Free">Free / Complimentary</option>
+        
+        <option value="Pending">Pending Approval</option>
+        <option value="Rejected">Rejected</option>
+
+    </select>
+
+</section>
+
+<!-- PAYMENT TABLE -->
+
+<div class="table-card">
+
+    <table class="data-table">
+
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Course</th>
+                <th>Agreed Fee</th>
+                <th>Received</th>
+                <th>Balance</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="paymentTable"></tbody>
+
+    </table>
+
+</div>
+
+<div id="emptyState" class="empty-state hidden">
+
+    <i class="fa-solid fa-credit-card"></i>
+
+    <h2>No Payments Found</h2>
+
+    <p>No matching payment records found.</p>
+
+</div>
 
     </main>
 
@@ -306,6 +233,205 @@
     class="toast-container">
 
 </div>
+
+<!-- MANAGE PAYMENT MODAL -->
+
+<dialog id="managePaymentModal" class="payment-dialog">
+
+    <div class="payment-dialog-header">
+
+        <h2>
+            <i class="fa-solid fa-wallet"></i>
+            Manage Payment
+        </h2>
+
+        <button
+            type="button"
+            id="closePaymentModal"
+            aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div class="payment-dialog-body">
+
+        <div class="payment-student-details">
+
+            <h3 id="paymentStudentName"></h3>
+
+            <p id="paymentCourseName"></p>
+
+        </div>
+
+        
+
+        <!-- PAYMENT SUMMARY -->
+
+        <div class="payment-summary-grid">
+
+            <div>
+                <span>Agreed Fee</span>
+                <strong id="modalAgreedFee">₹0</strong>
+            </div>
+
+            <div>
+                <span>Received</span>
+                <strong id="modalAmountPaid">₹0</strong>
+            </div>
+
+            <div>
+                <span>Outstanding</span>
+                <strong id="modalOutstanding">₹0</strong>
+            </div>
+
+        </div>
+
+        <!-- EDIT FEE -->
+
+        <div class="payment-form-field">
+
+            <label for="editAgreedFee">
+                Agreed Course Fee (₹)
+            </label>
+
+            <input
+                type="number"
+                id="editAgreedFee"
+                min="0"
+                step="0.01">
+
+        </div>
+
+        <!-- HISTORICAL PAYMENT -->
+
+        <div id="historicalPaymentSection">
+
+    <div class="payment-form-field">
+
+        <label for="historicalAmountPaid">
+            Total Amount Already Received (₹)
+        </label>
+
+        <input
+            type="number"
+            id="historicalAmountPaid"
+            min="0"
+            step="0.01">
+
+        <small>
+            Edit only if the previously received
+            amount needs correction.
+        </small>
+
+    </div>
+
+</div>
+
+        <!-- ADD INSTALLMENT -->
+
+        <div id="addInstallmentSection">
+
+            <div class="payment-form-field">
+
+                <label for="newPaymentAmount">
+                    Add New Payment (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="newPaymentAmount"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter installment amount">
+
+                <small>
+                    Leave blank if no new payment received.
+                </small>
+
+            </div>
+
+        </div>
+
+        <!-- DEADLINE -->
+
+        <div id="manageDeadlineSection">
+
+            <div class="payment-form-field">
+
+                <label for="editPaymentDueDate">
+                    Payment Due Date
+                </label>
+
+                <input
+                    type="date"
+                    id="editPaymentDueDate">
+
+            </div>
+
+            <div class="payment-deadline-buttons">
+
+                <button type="button" data-due-days="7">
+                    7 Days
+                </button>
+
+                <button type="button" data-due-days="15">
+                    15 Days
+                </button>
+
+                <button type="button" data-due-days="30">
+                    30 Days
+                </button>
+
+                <button type="button" data-due-days="45">
+                    45 Days
+                </button>
+
+                <button type="button" data-due-days="60">
+                    60 Days
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PAYMENT HISTORY -->
+
+        <div class="payment-history-section">
+
+            <h3>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Payment History
+            </h3>
+
+            <div id="paymentHistoryList"></div>
+
+        </div>
+
+        <div class="payment-access-notice">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Payment updates will not change existing
+            course access or student progress.
+
+        </div>
+
+    </div>
+
+    <div class="payment-dialog-footer">
+
+        <button type="button" id="cancelPaymentEdit">
+            Cancel
+        </button>
+
+        <button type="button" id="savePaymentEdit">
+            Save Payment
+        </button>
+
+    </div>
+
+</dialog>
 
 <script
     src="../assets/js/admin/admin-sidebar.js">

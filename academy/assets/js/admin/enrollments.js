@@ -51,6 +51,39 @@ const cancelApprove = document.getElementById("cancelApprove");
 
 let selectedEnrollmentId = null;
 
+/* ==========================================================
+   APPROVAL PAYMENT ELEMENTS
+   ========================================================== */
+
+const agreedCourseFee =
+    document.getElementById("agreedCourseFee");
+
+const initialPaymentAmount =
+    document.getElementById("initialPaymentAmount");
+
+const paymentPeriodDays =
+    document.getElementById("paymentPeriodDays");
+
+const paymentDeadlineSection =
+    document.getElementById("paymentDeadlineSection");
+
+const modalOriginalFee =
+    document.getElementById("modalOriginalFee");
+
+const modalDiscountAmount =
+    document.getElementById("modalDiscountAmount");
+
+const modalBalanceDue =
+    document.getElementById("modalBalanceDue");
+
+const modalPaymentStatus =
+    document.getElementById("modalPaymentStatus");
+
+const modalPaymentDueDate =
+    document.getElementById("modalPaymentDueDate");
+
+let selectedOriginalFee = 0;
+
 /* ==========================================================================
    STATE
    ========================================================================== */
@@ -326,6 +359,442 @@ function bindEvents() {
 }
 
 /* ==========================================================================
+   PAYMENT CALCULATION HELPERS
+   ========================================================================== */
+
+function roundMoney(value) {
+
+    return Math.round(
+        (Number(value) + Number.EPSILON) * 100
+    ) / 100;
+
+}
+
+
+function formatMoney(value) {
+
+    return "₹" + Number(value).toLocaleString(
+
+        "en-IN",
+
+        {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        }
+
+    );
+
+}
+
+
+function getLocalDateString(date = new Date()) {
+
+    const year = date.getFullYear();
+
+    const month = String(
+        date.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+        date.getDate()
+    ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+function getPaymentDeadline(days) {
+
+    const date = new Date();
+
+    date.setDate(
+        date.getDate() + Number(days)
+    );
+
+    date.setHours(23, 59, 59, 999);
+
+    return date;
+
+}
+
+
+function getPaymentStatus(fee, paid) {
+
+    if (fee === 0) {
+
+        return "Not Required";
+
+    }
+
+    if (paid >= fee) {
+
+        return "Paid";
+
+    }
+
+    if (paid > 0) {
+
+        return "Partial";
+
+    }
+
+    return "Unpaid";
+
+}
+
+
+function updateApprovalPaymentSummary() {
+
+    const fee = roundMoney(
+        agreedCourseFee.value || 0
+    );
+
+    const paid = roundMoney(
+        initialPaymentAmount.value || 0
+    );
+
+    const discount = roundMoney(
+
+        Math.max(0, selectedOriginalFee - fee)
+
+    );
+
+    const balance = roundMoney(
+
+        Math.max(0, fee - paid)
+
+    );
+
+    modalDiscountAmount.textContent =
+        formatMoney(discount);
+
+    modalBalanceDue.textContent =
+        formatMoney(balance);
+
+    modalBalanceDue.style.color =
+        balance > 0 ? "#b45309" : "#15803d";
+
+    modalPaymentStatus.textContent =
+        getPaymentStatus(fee, paid);
+
+    modalPaymentStatus.style.color =
+        balance > 0 ? "#b45309" : "#15803d";
+
+
+    /* CHECK INVALID PAYMENT */
+
+    if (paid > fee || fee < 0 || paid < 0) {
+
+        modalPaymentStatus.textContent =
+            "Invalid Amount";
+
+        modalPaymentStatus.style.color =
+            "#dc2626";
+
+    }
+
+
+    /* PAYMENT DEADLINE */
+
+    paymentDeadlineSection.hidden =
+        balance <= 0;
+
+    const days = Number(paymentPeriodDays.value);
+
+    if (
+
+        Number.isInteger(days) &&
+
+        days >= 1 &&
+
+        days <= 3650
+
+    ) {
+
+        modalPaymentDueDate.textContent =
+
+            getPaymentDeadline(days)
+                .toLocaleDateString("en-IN", {
+
+                    day: "numeric",
+
+                    month: "short",
+
+                    year: "numeric"
+
+                });
+
+    } else {
+
+        modalPaymentDueDate.textContent =
+            "Invalid period";
+
+    }
+
+}
+
+
+/* ==========================================================
+   PAYMENT INPUT EVENTS
+   ========================================================== */
+
+agreedCourseFee.addEventListener(
+
+    "input",
+
+    updateApprovalPaymentSummary
+
+);
+
+initialPaymentAmount.addEventListener(
+
+    "input",
+
+    updateApprovalPaymentSummary
+
+);
+
+paymentPeriodDays.addEventListener(
+
+    "input",
+
+    updateApprovalPaymentSummary
+
+);
+
+
+document.querySelectorAll(
+    "[data-payment-days]"
+).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        paymentPeriodDays.value =
+            button.dataset.paymentDays;
+
+        updateApprovalPaymentSummary();
+
+    });
+
+});
+
+
+/* ==========================================================
+   INITIALIZE APPROVAL PAYMENT FORM
+   ========================================================== */
+
+function initializeApprovalPayment(enrollment) {
+
+    const originalFee = Number(
+
+        enrollment.coursePrice ??
+
+        enrollment.price ??
+
+        0
+
+    );
+
+    selectedOriginalFee =
+
+        Number.isFinite(originalFee) &&
+        originalFee >= 0
+
+            ? roundMoney(originalFee)
+
+            : 0;
+
+
+    modalOriginalFee.textContent =
+        formatMoney(selectedOriginalFee);
+
+
+    /* DEFAULT VALUES */
+
+    agreedCourseFee.value =
+        selectedOriginalFee;
+
+    initialPaymentAmount.value = "";
+
+    paymentPeriodDays.value = 30;
+
+    updateApprovalPaymentSummary();
+
+}
+
+
+/* ==========================================================
+   VALIDATE AND PREPARE PAYMENT DATA
+   ========================================================== */
+
+function getApprovalPaymentData() {
+
+    if (
+
+        agreedCourseFee.value.trim() === "" ||
+
+        initialPaymentAmount.value.trim() === ""
+
+    ) {
+
+        throw new Error(
+
+            "Enter the agreed course fee and actual amount received."
+
+        );
+
+    }
+
+    const fee = roundMoney(
+        agreedCourseFee.value
+    );
+
+    const paid = roundMoney(
+        initialPaymentAmount.value
+    );
+
+    const days = Number(
+        paymentPeriodDays.value
+    );
+
+
+    if (
+
+        !Number.isFinite(fee) ||
+
+        !Number.isFinite(paid) ||
+
+        fee < 0 ||
+
+        paid < 0
+
+    ) {
+
+        throw new Error(
+            "Please enter valid payment amounts."
+        );
+
+    }
+
+
+    if (paid > fee) {
+
+        throw new Error(
+
+            "Received amount cannot exceed the agreed course fee."
+
+        );
+
+    }
+
+
+    const balance = roundMoney(fee - paid);
+
+    const discount = roundMoney(
+
+        Math.max(0, selectedOriginalFee - fee)
+
+    );
+
+
+    if (
+
+        balance > 0 &&
+
+        (
+
+            !Number.isInteger(days) ||
+
+            days < 1 ||
+
+            days > 3650
+
+        )
+
+    ) {
+
+        throw new Error(
+
+            "Enter a valid payment period between 1 and 3650 days."
+
+        );
+
+    }
+
+
+    const paymentHistory = [];
+
+
+    /* RECORD INITIAL PAYMENT */
+
+if (paid > 0) {
+
+    paymentHistory.push({
+
+        id: crypto.randomUUID(),
+
+        amount: paid,
+
+        paymentDate: Timestamp.now(),
+
+        recordedBy: auth.currentUser.uid,
+
+        recordedAt: Timestamp.now()
+
+    });
+
+}
+
+
+    /* RETURN PAYMENT FIELDS ONLY */
+
+    return {
+
+        paymentRecordVersion: 1,
+
+        originalCourseFee:
+            selectedOriginalFee,
+
+        agreedFee: fee,
+
+        amountPaid: paid,
+
+        balanceDue: balance,
+
+        discountAmount: discount,
+
+        paymentStatus:
+            getPaymentStatus(fee, paid),
+
+        paymentPeriodDays:
+            balance > 0 ? days : 0,
+
+        paymentDueDate:
+
+            balance > 0
+
+                ? Timestamp.fromDate(
+                    getPaymentDeadline(days)
+                )
+
+                : null,
+
+        paymentMethod: paid > 0
+    ? "Manual"
+    : "Not Received",   
+
+        paymentHistory: paymentHistory,
+
+        paymentUpdatedAt:
+            serverTimestamp()
+
+    };
+
+}
+
+
+/* ==========================================================================
    APPROVE
    ========================================================================== */
 
@@ -340,6 +809,8 @@ async function approve(id) {
 
     modalStudentName.textContent = enrollment.studentName;
     modalCourseName.textContent = enrollment.courseName;
+
+    initializeApprovalPayment(enrollment);
 
     if (wordBonusInfo) {
 
@@ -381,7 +852,24 @@ async function approve(id) {
         return;
     }
 
-        moduleAccessList.innerHTML = modules.map(module => `
+        moduleAccessList.innerHTML = `
+
+    <label class="select-all-modules">
+
+        <input
+            type="checkbox"
+            id="selectAllModules"
+        >
+
+        <strong>Select All Modules</strong>
+
+        <span id="selectedModulesCount">
+            0/${modules.length} Selected
+        </span>
+
+    </label>
+
+` + modules.map(module => `
             <label style="
                 display: flex;
                 align-items: center;
@@ -390,16 +878,82 @@ async function approve(id) {
                 cursor: pointer;
             ">
                 <input
-                    type="checkbox"
-                    class="module-access-checkbox"
-                    value="${module.id}"
-                >
+    type="checkbox"
+    class="module-access-checkbox"
+    value="${module.id}"
+    checked
+>
 
                 <span>
                     Module ${module.order || ""}: ${module.title || "Untitled Module"}
                 </span>
             </label>
         `).join("");
+
+        /* ==========================================================
+   SELECT ALL MODULES
+   ========================================================== */
+
+const selectAllModules =
+    document.getElementById("selectAllModules");
+
+const selectedModulesCount =
+    document.getElementById("selectedModulesCount");
+
+const moduleCheckboxes =
+    moduleAccessList.querySelectorAll(
+        ".module-access-checkbox"
+    );
+
+
+function updateModuleSelection() {
+
+    const total = moduleCheckboxes.length;
+
+    const selected = Array.from(
+        moduleCheckboxes
+    ).filter(checkbox => checkbox.checked).length;
+
+    selectAllModules.checked =
+        selected === total;
+
+    selectAllModules.indeterminate =
+        selected > 0 && selected < total;
+
+    selectedModulesCount.textContent =
+        `${selected}/${total} Selected`;
+
+}
+
+
+/* SELECT OR DESELECT ALL */
+
+selectAllModules.addEventListener("change", () => {
+
+    moduleCheckboxes.forEach(checkbox => {
+
+        checkbox.checked =
+            selectAllModules.checked;
+
+    });
+
+    updateModuleSelection();
+
+});
+
+
+/* INDIVIDUAL MODULE SELECTION */
+
+moduleCheckboxes.forEach(checkbox => {
+
+    checkbox.addEventListener(
+        "change",
+        updateModuleSelection
+    );
+
+});
+
+updateModuleSelection();
 
     } catch (error) {
         console.error(error);
@@ -679,9 +1233,31 @@ async function prepareWordBonus(
 
         coursePrice: 0,
 
-        price: 0,
+price: 0,
 
-        currency: wordCourse.currency || "INR",
+paymentRecordVersion: 1,
+
+originalCourseFee: 0,
+
+agreedFee: 0,
+
+amountPaid: 0,
+
+balanceDue: 0,
+
+discountAmount: 0,
+
+paymentPeriodDays: 0,
+
+paymentDueDate: null,
+
+paymentHistory: [],
+
+paymentRemarks: "Automatic free Word bonus",
+
+paymentUpdatedAt: serverTimestamp(),
+
+currency: wordCourse.currency || "INR",
 
         paymentMethod: "Free Bonus",
 
@@ -1005,11 +1581,31 @@ confirmApprove.addEventListener("click", async () => {
 
     if (!enrollment) {
 
-        return;
+    return;
 
-    }
+}
 
-    bonusProcessing = true;
+
+/* VALIDATE PAYMENT BEFORE APPROVAL */
+
+let paymentData;
+
+try {
+
+    paymentData = getApprovalPaymentData();
+
+} catch (error) {
+
+    alert(error.message);
+
+    return;
+
+}
+
+
+/* EXISTING APPROVAL PROCESS */
+
+bonusProcessing = true;
 
     confirmApprove.disabled = true;
 
@@ -1055,27 +1651,27 @@ confirmApprove.addEventListener("click", async () => {
 
         batch.update(
 
-            doc(db, "enrollments", enrollmentId),
+    doc(db, "enrollments", enrollmentId),
 
-            {
+    {
 
-                approvalStatus: "Approved",
+        ...paymentData,
 
-                paymentStatus: "Paid",
+        approvalStatus: "Approved",
 
-                accessGranted: true,
+        accessGranted: true,
 
-                approvedBy: auth.currentUser.uid,
+        approvedBy: auth.currentUser.uid,
 
-                approvedAt: serverTimestamp(),
+        approvedAt: serverTimestamp(),
 
-                expiresAt: expiresAt,
+        expiresAt: expiresAt,
 
-                allowedModules: selectedModules
+        allowedModules: selectedModules
 
-            }
+    }
 
-        );
+);
 
 
         // Automatically prepare Word bonus

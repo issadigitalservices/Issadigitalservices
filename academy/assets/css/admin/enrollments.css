@@ -429,3 +429,625 @@
     }
 
 }
+
+/* ==========================================================
+   ENROLLMENT APPROVAL PAYMENT DETAILS
+   ========================================================== */
+
+#approveModal .modal-card {
+
+    max-width: 620px;
+
+    max-height: 92vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+#approveModal .modal-header,
+
+#approveModal .modal-footer {
+
+    flex-shrink: 0;
+
+}
+
+#approveModal .modal-body {
+
+    overflow-y: auto;
+
+    min-height: 0;
+
+}
+
+.approval-payment-section {
+
+    margin: 20px 0;
+
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+}
+
+.approval-payment-section h3 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+    font-size: 16px;
+
+    color: #1e293b;
+
+}
+
+.payment-original-price {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    margin-bottom: 16px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+}
+
+.payment-original-price strong {
+
+    font-size: 18px;
+
+}
+
+.approval-payment-fields {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+.approval-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    margin-bottom: 14px;
+
+}
+
+.approval-field label {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+}
+
+.approval-field input,
+
+.approval-field select,
+
+.approval-field textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 12px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+}
+
+.approval-field input:focus,
+
+.approval-field select:focus,
+
+.approval-field textarea:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px #dbeafe;
+
+}
+
+.approval-field small {
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+}
+
+.approval-payment-summary {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin: 5px 0 18px;
+
+}
+
+.approval-payment-summary > div {
+
+    padding: 12px 7px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+}
+
+.approval-payment-summary span {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    margin-bottom: 5px;
+
+}
+
+.approval-payment-summary strong {
+
+    display: block;
+
+    color: #15803d;
+
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* PAYMENT DEADLINE */
+
+#paymentDeadlineSection {
+
+    padding: 14px;
+
+    margin-bottom: 16px;
+
+    background: #fffbeb;
+
+    border: 1px solid #fde68a;
+
+    border-radius: 10px;
+
+}
+
+#paymentDeadlineSection[hidden] {
+
+    display: none !important;
+
+}
+
+.payment-period-options {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-bottom: 12px;
+
+}
+
+.payment-period-options button {
+
+    padding: 7px 10px;
+
+    background: #ffffff;
+
+    color: #92400e;
+
+    border: 1px solid #fcd34d;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+.payment-period-options button:hover {
+
+    background: #fef3c7;
+
+}
+
+.payment-due-date {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 12px;
+
+    color: #92400e;
+
+}
+
+
+/* COURSE ACCESS NOTICE */
+
+.approval-access-notice {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    background: #ecfdf5;
+
+    color: #166534;
+
+    border: 1px solid #bbf7d0;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.approval-access-notice i {
+
+    margin-top: 3px;
+
+    font-size: 16px;
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #approveModal {
+
+        padding: 10px;
+
+    }
+
+    #approveModal .modal-card {
+
+        max-height: 94vh;
+
+    }
+
+    #approveModal .modal-body {
+
+        padding: 15px;
+
+    }
+
+    #approveModal .modal-header {
+
+        padding: 15px;
+
+    }
+
+    #approveModal .modal-header i {
+
+        font-size: 28px;
+
+        margin-bottom: 5px;
+
+    }
+
+    #approveModal .modal-header h2 {
+
+        font-size: 19px;
+
+    }
+
+    .approval-payment-section {
+
+        padding: 12px;
+
+    }
+
+    .approval-payment-fields {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .approval-payment-summary strong {
+
+        font-size: 13px;
+
+    }
+
+    .approval-payment-summary span {
+
+        font-size: 9px;
+
+    }
+
+}
+
+/* APPROVAL POPUP ALIGNMENT FIX */
+
+#approveModal {
+
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    background: rgba(15, 23, 42, 0.55) !important;
+
+    z-index: 99999 !important;
+
+    box-sizing: border-box;
+
+    padding: 15px;
+
+}
+
+#approveModal.hidden {
+
+    display: none !important;
+
+}
+
+#approveModal .modal-card {
+
+    width: 100% !important;
+
+    max-width: 620px !important;
+
+    margin: auto !important;
+
+    max-height: 92vh;
+
+    border-radius: 16px;
+
+}
+
+#approveModal .modal-header {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 12px;
+
+    background: #2563eb !important;
+
+    color: #ffffff !important;
+
+}
+
+#approveModal .modal-header h2 {
+
+    color: #ffffff !important;
+
+    margin: 0;
+
+}
+
+#approveModal .modal-header i {
+
+    margin: 0;
+
+    font-size: 28px;
+
+}
+
+#approveModal .modal-footer {
+
+    display: flex !important;
+
+    justify-content: flex-end !important;
+
+    gap: 12px;
+
+    background: #ffffff;
+
+}
+
+#cancelApprove,
+
+#confirmApprove {
+
+    padding: 11px 24px !important;
+
+    border: none !important;
+
+    border-radius: 8px !important;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+#cancelApprove {
+
+    background: #e2e8f0 !important;
+
+    color: #334155 !important;
+
+}
+
+#confirmApprove {
+
+    background: #15803d !important;
+
+    color: #ffffff !important;
+
+}
+
+#confirmApprove:hover {
+
+    background: #166534 !important;
+
+}
+
+/* ==========================================================
+   SELECT ALL MODULES
+   ========================================================== */
+
+.select-all-modules {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-start !important;
+
+    gap: 10px;
+
+    padding: 14px;
+
+    margin: 12px 0;
+
+    background: #eff6ff;
+
+    border: 1px solid #93c5fd;
+
+    border-radius: 10px;
+
+    color: #1d4ed8;
+
+    cursor: pointer;
+
+}
+
+.select-all-modules strong {
+
+    font-size: 13px;
+
+    flex: 1;
+
+}
+
+#selectedModulesCount {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+/* FIX OVERSIZED MODULE CHECKBOXES */
+
+#moduleAccessList input[type="checkbox"] {
+
+    width: 18px !important;
+
+    height: 18px !important;
+
+    min-width: 18px !important;
+
+    max-width: 18px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    flex: 0 0 18px !important;
+
+    accent-color: #2563eb;
+
+    cursor: pointer;
+
+}
+
+#moduleAccessList label {
+
+    justify-content: flex-start !important;
+
+    text-align: left !important;
+
+}
+
+#moduleAccessList label span {
+
+    line-height: 1.6;
+
+}

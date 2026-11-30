@@ -99,243 +99,277 @@
 
         </header>
 
-        <!-- ================= Statistics ================= -->
+        <!-- ================= DASHBOARD SUMMARY ================= -->
 
-        <section class="stats-grid">
+<div class="dashboard-summary-toolbar">
 
-            <article class="stat-card">
+    <small id="dashboardLastUpdated">
+        Loading statistics...
+    </small>
 
-                <i class="fa-solid fa-users"></i>
+    <button type="button" id="refreshDashboardBtn">
 
-                <div>
+        <i class="fa-solid fa-rotate-right"></i>
 
-                    <h3 id="totalStudents">0</h3>
+        Refresh
 
-                    <span>Total Students</span>
+    </button>
 
-                </div>
+</div>
 
-            </article>
+<section class="stats-grid dashboard-summary">
 
-            <article class="stat-card">
+    <article class="stat-card">
 
-                <i class="fa-solid fa-book"></i>
+        <i class="fa-solid fa-users"></i>
 
-                <div>
+        <div>
 
-                    <h3 id="totalCourses">0</h3>
+            <h3 id="totalStudents">—</h3>
 
-                    <span>Total Courses</span>
+            <span>Total Students</span>
 
-                </div>
+        </div>
 
-            </article>
+    </article>
 
-            <article class="stat-card">
+    <article class="stat-card">
 
-                <i class="fa-solid fa-video"></i>
+        <i class="fa-solid fa-book"></i>
 
-                <div>
+        <div>
 
-                    <h3 id="totalLessons">0</h3>
+            <h3 id="totalCourses">—</h3>
 
-                    <span>Total Lessons</span>
+            <span>Total Courses</span>
 
-                </div>
+        </div>
 
-            </article>
+    </article>
 
-            <article class="stat-card">
+    <article class="stat-card">
 
-                <i class="fa-solid fa-credit-card"></i>
+        <i class="fa-solid fa-video"></i>
 
-                <div>
+        <div>
 
-                    <h3 id="totalRevenue">SAR 0</h3>
+            <h3 id="totalLessons">—</h3>
 
-                    <span>Revenue</span>
+            <span>Total Lessons</span>
 
-                </div>
+        </div>
 
-            </article>
+    </article>
 
-        </section>
+    <article class="stat-card revenue-card">
 
-                <!-- ================= Dashboard Content ================= -->
+        <i class="fa-solid fa-wallet"></i>
 
-        <section class="dashboard-grid">
+        <div>
 
-            <!-- Recent Courses -->
+            <h3 id="totalRevenue">—</h3>
 
-            <div class="dashboard-card">
+            <span>Total Revenue</span>
 
-                <div class="card-header">
+        </div>
 
-                    <h2>
+    </article>
 
-                        Recent Courses
+    <article class="stat-card due-card">
 
-                    </h2>
+        <i class="fa-solid fa-clock"></i>
 
-                    <a href="courses.html">
+        <div>
 
-                        View All
+            <h3 id="totalDueAmount">—</h3>
 
-                    </a>
+            <span>Total Due Amount</span>
 
-                </div>
+        </div>
 
-                <div
-                    id="recentCourses"
-                    class="card-body">
+    </article>
 
-                    <div class="empty-state">
+</section>
 
-                        <i class="fa-solid fa-book-open"></i>
+<!-- PERFORMANCE REPORT -->
 
-                        <p>
+<section class="performance-report">
 
-                            No courses available.
+    <div class="report-header">
 
-                        </p>
+        <div>
+            <h2>
+                <i class="fa-solid fa-chart-line"></i>
+                Performance Report
+            </h2>
+
+            <p>Track student growth and financial performance</p>
+        </div>
+
+        <button type="button" id="exportReportBtn">
+            <i class="fa-solid fa-file-excel"></i>
+            Export Report
+        </button>
+
+    </div>
+
+    <!-- REPORT FILTERS -->
+
+    <div class="report-filters">
+
+        <div>
+            <label for="reportType">Report Type</label>
 
-                    </div>
+            <select id="reportType">
+                <option value="monthly">Month-wise</option>
+                <option value="yearly">Year-wise</option>
+            </select>
+        </div>
+
+        <div id="reportMonthGroup">
+
+            <label for="reportMonth">Month</label>
+
+            <select id="reportMonth">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
 
-                </div>
+        </div>
 
-            </div>
+        <div>
+            <label for="reportYear">Year</label>
+            <select id="reportYear"></select>
+        </div>
 
-            <!-- Recent Students -->
+    </div>
 
-            <div class="dashboard-card">
+    <!-- REPORT SUMMARY CARDS -->
 
-                <div class="card-header">
+    <div class="report-kpi-grid">
 
-                    <h2>
+        <article class="report-kpi">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>New Registrations</span>
+            <h3 id="reportRegistrations">—</h3>
+        </article>
 
-                        Latest Students
+        <article class="report-kpi green">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>New Students Admitted</span>
+            <h3 id="reportAdmissions">—</h3>
+        </article>
 
-                    </h2>
+        <article class="report-kpi purple">
+            <i class="fa-solid fa-percent"></i>
+            <span>Registration Conversion</span>
+            <h3 id="reportConversion">—</h3>
+        </article>
 
-                    <a href="students.html">
+        <article class="report-kpi">
+            <i class="fa-solid fa-file-invoice"></i>
+            <span>Agreed Course Fees</span>
+            <h3 id="reportFees">—</h3>
+        </article>
 
-                        View All
+        <article class="report-kpi green">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Amount Received</span>
+            <h3 id="reportRevenue">—</h3>
+        </article>
 
-                    </a>
+        <article class="report-kpi orange">
+            <i class="fa-solid fa-clock"></i>
+            <span>Outstanding Amount</span>
+            <h3 id="reportDue">—</h3>
+        </article>
 
-                </div>
+        <article class="report-kpi purple">
+            <i class="fa-solid fa-tags"></i>
+            <span>Total Discounts</span>
+            <h3 id="reportDiscount">—</h3>
+        </article>
 
-                <div
-                    id="recentStudents"
-                    class="card-body">
+        <article class="report-kpi green">
+            <i class="fa-solid fa-gift"></i>
+            <span>Free Bonus Enrollments</span>
+            <h3 id="reportFreeCourses">—</h3>
+        </article>
 
-                    <div class="empty-state">
+    </div>
 
-                        <i class="fa-solid fa-user-graduate"></i>
+    
 
-                        <p>
+    <!-- COURSE WISE REPORT -->
 
-                            No students found.
+    <div class="report-chart-card">
 
-                        </p>
+        <h3>Course-wise Admissions</h3>
 
-                    </div>
+        <div class="report-table-wrapper">
 
-                </div>
+            <table class="report-table">
 
-            </div>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Admissions</th>
+                        <th>Agreed Fees</th>
+                        <th>Received</th>
+                        <th>Outstanding</th>
+                    </tr>
+                </thead>
 
-        </section>
+                <tbody id="courseReportBody"></tbody>
 
-        <!-- ================= Bottom Section ================= -->
+            </table>
 
-        <section class="dashboard-grid">
+        </div>
 
-            <!-- Payments -->
+    </div>
 
-            <div class="dashboard-card">
+    <!-- MONTHLY BREAKDOWN -->
 
-                <div class="card-header">
+    <div class="report-chart-card">
 
-                    <h2>
+        <h3>Monthly Breakdown</h3>
 
-                        Latest Payments
+        <div class="report-table-wrapper">
 
-                    </h2>
+            <table class="report-table">
 
-                    <a href="payments.html">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Registrations</th>
+                        <th>New Students</th>
+                        <th>Course Fees</th>
+                        <th>Received</th>
+                        <th>Outstanding</th>
+                    </tr>
+                </thead>
 
-                        View All
+                <tbody id="monthlyReportBody"></tbody>
 
-                    </a>
+            </table>
 
-                </div>
+        </div>
 
-                <div
-                    id="recentPayments"
-                    class="card-body">
+    </div>
 
-                    <div class="empty-state">
+    <p id="reportDataNote" class="report-data-note"></p>
 
-                        <i class="fa-solid fa-credit-card"></i>
-
-                        <p>
-
-                            No payments found.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Activity -->
-
-            <div class="dashboard-card">
-
-                <div class="card-header">
-
-                    <h2>
-
-                        Recent Activity
-
-                    </h2>
-
-                </div>
-
-                <div
-                    id="activityTimeline"
-                    class="card-body">
-
-                    <div class="timeline-item">
-
-                        <div class="timeline-dot"></div>
-
-                        <div>
-
-                            <strong>
-
-                                Welcome to ISSA Academy
-
-                            </strong>
-
-                            <p>
-
-                                Start creating your first course.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
+</section>
 
     </main>
 

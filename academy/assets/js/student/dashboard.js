@@ -195,6 +195,8 @@ enrollments = enrollmentSnapshot.docs;
 const allStudentEnrollments =
     allEnrollmentSnapshot.docs.map(item => item.data());
 
+renderPaymentReminder(allStudentEnrollments);
+
         coursesGrid.innerHTML = "";
 
         let totalProgress = 0;
@@ -366,6 +368,218 @@ await loadCourseCatalog(allStudentEnrollments);
         );
 
     }
+
+}
+
+/* ==========================================================================
+   STUDENT PAYMENT REMINDER
+   ========================================================================== */
+
+function renderPaymentReminder(studentEnrollments = []) {
+
+    const section =
+        document.getElementById("paymentReminderSection");
+
+    const list =
+        document.getElementById("paymentReminderList");
+
+    if (!section || !list) return;
+
+    section.classList.add("hidden");
+    list.innerHTML = "";
+
+    /* ONLY APPROVED ENROLLMENTS WITH RECORDED BALANCE */
+
+    const pendingPayments = studentEnrollments.filter(item => {
+
+        const balance = Number(item.balanceDue ?? 0);
+
+        return (
+
+            item.approvalStatus === "Approved" &&
+
+            item.enrollmentType !== "Free Bonus" &&
+
+            item.paymentStatus !== "Not Required" &&
+
+            Number.isFinite(balance) &&
+
+            balance > 0
+
+        );
+
+    });
+
+    /* HIDE IF NO OUTSTANDING PAYMENTS */
+
+    if (pendingPayments.length === 0) return;
+
+    const formatAmount = value => {
+
+        const amount = Number(value ?? 0);
+
+        return new Intl.NumberFormat("en-IN", {
+
+            style: "currency",
+
+            currency: "INR",
+
+            maximumFractionDigits: 2,
+
+            minimumFractionDigits: 0
+
+        }).format(Number.isFinite(amount) ? amount : 0);
+
+    };
+
+    /* SAFE TEXT DISPLAY */
+
+    const escapeText = value => {
+
+        const element = document.createElement("div");
+
+        element.textContent = String(value ?? "");
+
+        return element.innerHTML;
+
+    };
+
+    /* GENERATE PAYMENT CARDS */
+
+    list.innerHTML = pendingPayments.map(item => {
+
+        const agreedFee = Number(item.agreedFee ?? 0);
+
+        const amountPaid = Number(item.amountPaid ?? 0);
+
+        const balanceDue = Number(item.balanceDue ?? 0);
+
+        let dueDate = null;
+
+        if (
+            typeof item.paymentDueDate?.toDate === "function"
+        ) {
+
+            dueDate = item.paymentDueDate.toDate();
+
+        }
+
+        const validDueDate =
+
+            dueDate instanceof Date &&
+
+            !Number.isNaN(dueDate.getTime());
+
+        const isOverdue =
+
+            validDueDate &&
+
+            dueDate.getTime() < Date.now();
+
+        const dueDateText = validDueDate
+
+            ? dueDate.toLocaleDateString("en-IN", {
+
+                day: "2-digit",
+
+                month: "short",
+
+                year: "numeric"
+
+            })
+
+            : "Not specified";
+
+        return `
+
+            <div class="student-payment-card
+                ${isOverdue ? "payment-overdue" : ""}">
+
+                <div class="student-payment-title">
+
+                    <h3>
+                        ${escapeText(item.courseName || "Course")}
+                    </h3>
+
+                    <span class="student-payment-status
+                        ${isOverdue ? "overdue" : "pending"}">
+
+                        <i class="fa-solid
+                            ${isOverdue
+                                ? "fa-circle-exclamation"
+                                : "fa-clock"}">
+                        </i>
+
+                        ${isOverdue ? "Overdue" : "Payment Pending"}
+
+                    </span>
+
+                </div>
+
+                <div class="student-payment-grid">
+
+                    <div class="student-payment-detail">
+
+                        <span>Agreed Course Fee</span>
+
+                        <strong>
+                            ${formatAmount(agreedFee)}
+                        </strong>
+
+                    </div>
+
+                    <div class="student-payment-detail">
+
+                        <span>Amount Paid</span>
+
+                        <strong class="student-payment-paid">
+                            ${formatAmount(amountPaid)}
+                        </strong>
+
+                    </div>
+
+                    <div class="student-payment-detail">
+
+                        <span>Outstanding Balance</span>
+
+                        <strong class="student-payment-balance">
+                            ${formatAmount(balanceDue)}
+                        </strong>
+
+                    </div>
+
+                    <div class="student-payment-detail">
+
+                        <span>Payment Due Date</span>
+
+                        <strong>
+                            ${dueDateText}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                ${isOverdue ? `
+
+                    <div class="student-overdue-message">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        Your payment due date has passed.
+                        Please contact the academy administrator.
+
+                    </div>
+
+                ` : ""}
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    section.classList.remove("hidden");
 
 }
 
@@ -765,6 +979,66 @@ async function loadCourseCatalog(studentEnrollments = []) {
 
                 }
 
+
+/* EXCLUSIVE OFFER FOR EXISTING EXCEL STUDENTS */
+
+const hasPurchasedExcel = studentEnrollments.some(item => {
+
+    return (
+
+        item.courseId ===
+            "microsoft-excel-mastery-basic-to-advanced" &&
+
+        item.approvalStatus === "Approved" &&
+
+        item.enrollmentType !== "Free Bonus"
+
+    );
+
+});
+
+if (
+
+    courseId === "career-development-mastery" &&
+
+    hasPurchasedExcel &&
+
+    !isPending
+
+) {
+
+    const specialOffer = document.createElement("div");
+
+    specialOffer.className = "existing-student-offer";
+
+    specialOffer.innerHTML = `
+
+        <div class="existing-student-offer-title">
+
+            <i class="fa-solid fa-gift"></i>
+
+            EXCLUSIVE STUDENT OFFER
+
+        </div>
+
+        <p>
+            നമ്മുടെ Excel വിദ്യാർത്ഥികൾക്ക് Career Development
+            കോഴ്‌സ് പ്രത്യേക ഡിസ്കൗണ്ടിൽ സ്വന്തമാക്കാം!
+        </p>
+
+        <div class="existing-student-contact">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+            Contact Admin for Special Price
+
+        </div>
+
+    `;
+
+    actionContainer.before(specialOffer);
+
+}
 
                 /* STANDALONE WORD ALTERNATIVE */
 

@@ -1277,3 +1277,298 @@ a:focus{
     }
 
 }
+
+/* ==========================================================
+   STUDENT PAYMENT REMINDER
+   ========================================================== */
+
+.payment-reminder-section {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 5px solid #f59e0b;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.payment-reminder-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.payment-reminder-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #fef3c7;
+    color: #b45309;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.payment-reminder-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 4px;
+}
+
+.payment-reminder-header p {
+    font-size: 12px;
+    color: #a16207;
+    line-height: 1.6;
+}
+
+/* PAYMENT CARD */
+
+.student-payment-card {
+    background: #ffffff;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.student-payment-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.student-payment-title h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.student-payment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.student-payment-status.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.student-payment-status.overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* PAYMENT DETAILS */
+
+.student-payment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.student-payment-detail {
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.student-payment-detail span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.student-payment-detail strong {
+    display: block;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.student-payment-detail .student-payment-paid {
+    color: #15803d;
+}
+
+.student-payment-detail .student-payment-balance {
+    color: #b45309;
+    font-size: 21px;
+}
+
+/* OVERDUE PAYMENT */
+
+.student-payment-card.payment-overdue {
+    border-color: #fca5a5;
+    border-left: 4px solid #dc2626;
+}
+
+.payment-overdue .student-payment-balance {
+    color: #dc2626;
+}
+
+.student-overdue-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.payment-reminder-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.payment-reminder-footer i {
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .payment-reminder-section {
+        padding: 16px;
+        margin-bottom: 22px;
+        border-radius: 14px;
+    }
+
+    .payment-reminder-header h2 {
+        font-size: 15px;
+    }
+
+    .payment-reminder-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .student-payment-card {
+        padding: 14px;
+    }
+
+    .student-payment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .student-payment-detail {
+        padding: 10px;
+    }
+
+    .student-payment-detail strong {
+        font-size: 14px;
+    }
+
+    .student-payment-detail .student-payment-balance {
+        font-size: 18px;
+    }
+
+    .student-payment-title h3 {
+        font-size: 13px;
+    }
+
+    .payment-reminder-footer {
+        font-size: 11px;
+    }
+
+}
+
+/* ==========================================================
+   EXCLUSIVE EXISTING STUDENT OFFER
+   ========================================================== */
+
+.existing-student-offer {
+    background: linear-gradient(
+        135deg,
+        #fffbeb,
+        #fff7ed
+    );
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 10px 0 15px;
+}
+
+.existing-student-offer-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+}
+
+.existing-student-offer-title i {
+    font-size: 16px;
+}
+
+.existing-student-offer p {
+    font-family: "Noto Sans Malayalam", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.9;
+    color: #92400e;
+    margin: 0 0 12px;
+}
+
+.existing-student-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 7px;
+    padding: 10px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.existing-student-contact i {
+    font-size: 17px;
+}
+
+@media (max-width: 768px) {
+
+    .existing-student-offer {
+        padding: 12px;
+    }
+
+    .existing-student-offer p {
+        font-size: 11px;
+    }
+
+}
