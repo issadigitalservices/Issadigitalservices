@@ -1,19 +1,25 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Learn Microsoft Excel from Basic to Advanced with ISSA Academy. Practical Excel training in Malayalam, course admissions and free downloadable resources.">
+  <meta name="description" content="Learn Microsoft Excel, Microsoft Word, CV Creation, LinkedIn Profile Setup and Cover Letter Preparation in Malayalam with ISSA Academy. Explore our courses and free learning resources.">
 
-  <title>Excel Course & Free Resources | ISSA Academy</title>
+  <title>Online Courses & Free Resources | ISSA Academy</title>
 
   <link rel="icon" href="assets/images/Issa-Logo.png">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
   <style>
+
+    /* =========================================
+       ISSA ACADEMY - GLOBAL STYLES
+    ========================================= */
+
     :root {
       --academy-blue: #2563eb;
       --academy-dark: #0b1736;
@@ -23,7 +29,17 @@
       --academy-border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+    }
 
     .resources-page {
       min-height: 100vh;
@@ -32,33 +48,146 @@
       font-family: inherit;
     }
 
-    .resources-page a { text-decoration: none; }
+    .resources-page a {
+      text-decoration: none;
+    }
+
+    .resources-page [hidden] {
+      display: none !important;
+    }
 
     .academy-container {
       width: min(1180px, calc(100% - 32px));
       margin-inline: auto;
     }
 
-    /* HERO */
+    .academy-section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      color: #0f172a;
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 15px;
+    }
+
+    .section-heading p {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    /* =========================================
+       TOP OFFER BAR
+    ========================================= */
+
+    .top-offer-bar {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      color: #422006;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .top-offer-bar a {
+      color: #422006;
+      text-decoration: underline;
+      margin-left: 8px;
+    }
+
+    /* =========================================
+       NAVIGATION
+    ========================================= */
+
+    .academy-navigation {
+      background: #0b1736;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 15px 0;
+    }
+
+    .academy-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .academy-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .academy-brand img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+      border-radius: 7px;
+      background: white;
+    }
+
+    .academy-brand strong {
+      display: block;
+      color: white;
+      font-size: 17px;
+    }
+
+    .academy-brand small {
+      display: block;
+      color: #94a3b8;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    .academy-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .academy-nav-links a {
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .academy-nav-links a:hover {
+      color: #86efac;
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================= */
 
     .academy-hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(125deg, #08142e, #153c8d 70%, #1d4ed8);
+      background:
+        radial-gradient(circle at 85% 10%,
+          rgba(59,130,246,.35), transparent 35%),
+        linear-gradient(125deg, #08142e, #123575 70%, #1d4ed8);
       color: white;
-      padding: 88px 20px 95px;
-    }
-
-    .academy-hero::before {
-      content: "";
-      position: absolute;
-      width: 450px;
-      height: 450px;
-      border-radius: 50%;
-      background: rgba(96,165,250,.12);
-      right: -140px;
-      top: -160px;
-      pointer-events: none;
+      padding: 75px 0 85px;
     }
 
     .hero-layout {
@@ -77,35 +206,66 @@
       border: 1px solid rgba(255,255,255,.22);
       border-radius: 100px;
       padding: 9px 16px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       margin-bottom: 24px;
     }
 
     .academy-hero h1 {
-      font-size: clamp(36px, 5vw, 61px);
-      line-height: 1.12;
+      font-size: clamp(32px, 4.5vw, 53px);
+      line-height: 1.4;
       font-weight: 850;
-      letter-spacing: -1.5px;
-      margin: 0 0 23px;
-      color: #fff;
+      margin: 0 0 20px;
+      color: white;
     }
 
-    .academy-hero h1 span { color: #86efac; }
+    .academy-hero h1 span {
+      display: block;
+      color: #86efac;
+    }
 
     .hero-description {
       color: #dbeafe;
+      font-size: 16px;
+      line-height: 2;
+      margin: 0 0 25px;
+      max-width: 620px;
+    }
+
+    .hero-bonus {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(134,239,172,.35);
+      background: rgba(34,197,94,.12);
+      border-radius: 14px;
+    }
+
+    .hero-bonus > i {
+      font-size: 28px;
+      color: #86efac;
+    }
+
+    .hero-bonus strong {
+      display: block;
       font-size: 17px;
-      line-height: 1.85;
-      margin: 0 0 28px;
-      max-width: 600px;
+      color: #86efac;
+    }
+
+    .hero-bonus small {
+      display: block;
+      color: #dbeafe;
+      font-size: 12px;
+      margin-top: 6px;
     }
 
     .hero-features {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px 22px;
-      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+      margin-bottom: 28px;
     }
 
     .hero-features span {
@@ -129,8 +289,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 15px 24px;
+      gap: 9px;
+      padding: 15px 23px;
       border-radius: 11px;
       font-size: 14px;
       font-weight: 800;
@@ -140,15 +300,17 @@
       border: none;
     }
 
-    .academy-btn:hover { transform: translateY(-2px); }
+    .academy-btn:hover {
+      transform: translateY(-2px);
+    }
 
     .academy-btn.green {
-      background: #22c55e;
-      color: #fff;
+      background: #15803d;
+      color: white;
     }
 
     .academy-btn.green:hover {
-      background: #16a34a;
+      background: #166534;
       color: white;
     }
 
@@ -159,7 +321,7 @@
     }
 
     .academy-btn.blue {
-      background: var(--academy-blue);
+      background: #2563eb;
       color: white;
     }
 
@@ -171,179 +333,473 @@
     .hero-small-note {
       color: #bfdbfe;
       font-size: 12px;
-      margin-top: 17px;
+      margin-top: 18px;
     }
 
-    /* COURSE PREVIEW */
+    /* =========================================
+       HERO COURSE OFFER CARD
+    ========================================= */
 
     .course-preview {
-      background: #fff;
+      background: white;
       color: #0f172a;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 25px 70px rgba(0,0,0,.2);
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
     }
 
     .preview-top {
-      padding: 25px;
+      padding: 27px 20px;
       background: linear-gradient(135deg, #eff6ff, #dcfce7);
       text-align: center;
     }
 
-    .excel-symbol {
-      width: 75px;
-      height: 75px;
+    .offer-course-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .offer-excel,
+    .offer-word {
+      width: 65px;
+      height: 65px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
-      border-radius: 19px;
-      background: #15803d;
       color: white;
-      font-size: 39px;
-      margin: 0 auto 18px;
-      box-shadow: 0 10px 20px rgba(21,128,61,.18);
+      font-size: 34px;
+      box-shadow: 0 8px 20px rgba(15,23,42,.1);
+    }
+
+    .offer-excel {
+      background: #15803d;
+    }
+
+    .offer-word {
+      background: #2563eb;
+    }
+
+    .offer-plus {
+      color: #64748b;
+      font-size: 25px;
+      font-weight: 800;
     }
 
     .preview-top h2 {
-      font-size: 24px;
-      line-height: 1.35;
-      margin: 0 0 9px;
+      font-size: 25px;
+      line-height: 1.4;
+      margin: 0 0 10px;
       color: #0f172a;
     }
 
     .preview-top p {
-      font-size: 13px;
       color: #475569;
+      font-size: 13px;
       margin: 0;
     }
 
-    .preview-body { padding: 25px; }
+    .preview-body {
+      padding: 25px;
+    }
+
+    .offer-free-label {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .course-offer-box {
+      text-align: center;
+      padding-bottom: 22px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .offer-price {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin: 8px 0;
+    }
+
+    .offer-price del {
+      color: #94a3b8;
+      font-size: 23px;
+    }
+
+    .offer-price strong {
+      color: #15803d;
+      font-size: 48px;
+      line-height: 1.3;
+      font-weight: 850;
+    }
+
+    .offer-saving {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .offer-expiry {
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .offer-countdown {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .countdown-item {
+      min-width: 57px;
+      padding: 9px 7px;
+      background: #0f172a;
+      border-radius: 9px;
+      color: white;
+    }
+
+    .countdown-item strong {
+      display: block;
+      font-size: 21px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-item small {
+      display: block;
+      color: #cbd5e1;
+      font-size: 9px;
+      margin-top: 4px;
+    }
+
+    .offer-payment-note {
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 12px;
+    }
 
     .preview-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: #2563eb;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
     }
 
     .preview-item {
       display: flex;
       align-items: center;
-      gap: 13px;
-      padding: 12px 0;
+      gap: 12px;
+      padding: 11px 0;
       border-bottom: 1px solid #f1f5f9;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
     }
 
     .preview-item i {
-      width: 20px;
       color: #16a34a;
+      width: 20px;
     }
 
     .preview-body .academy-btn {
       width: 100%;
-      margin-top: 23px;
+      margin-top: 20px;
     }
 
-    /* SECTION STYLES */
+    /* =========================================
+       TRUST INDICATORS
+    ========================================= */
 
-    .academy-section { padding: 80px 0; }
+    .academy-trust-strip {
+      padding: 30px 0;
+      background: white;
+      border-bottom: 1px solid #e2e8f0;
+    }
 
-    .section-heading {
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .trust-item {
       text-align: center;
-      max-width: 730px;
-      margin: 0 auto 38px;
+      padding: 10px;
     }
 
-    .section-kicker {
+    .trust-item i {
+      display: block;
+      font-size: 27px;
       color: #2563eb;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
       margin-bottom: 12px;
     }
 
-    .section-heading h2 {
+    .trust-item strong {
+      display: block;
+      font-size: 19px;
       color: #0f172a;
-      font-size: clamp(27px, 3.5vw, 38px);
+    }
+
+    .trust-item span {
+      display: block;
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    /* =========================================
+       COURSE PACKAGES
+    ========================================= */
+
+    .packages-section {
+      background: #f8fafc;
+      scroll-margin-top: 25px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .package-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(15,23,42,.05);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .package-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(15,23,42,.1);
+    }
+
+    .package-card.excel-package {
+      border: 2px solid #16a34a;
+    }
+
+    .package-card.elite-package {
+      border: 2px solid #d4a017;
+      background: linear-gradient(145deg, #fffbeb, white 55%);
+    }
+
+    .package-tag {
+      align-self: flex-start;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 30px;
+      padding: 6px 12px;
+      font-size: 10px;
       font-weight: 800;
-      line-height: 1.25;
+      letter-spacing: .5px;
+      margin-bottom: 18px;
+    }
+
+    .excel-package .package-tag {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .elite-package .package-tag {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .package-icon {
+      display: grid;
+      place-items: center;
+      width: 57px;
+      height: 57px;
+      border-radius: 14px;
+      background: #dbeafe;
+      color: #2563eb;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    .excel-package .package-icon {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .elite-package .package-icon {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .package-card h3 {
+      font-size: 23px;
+      color: #0f172a;
+      margin: 0 0 10px;
+    }
+
+    .package-description {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.9;
+      min-height: 75px;
       margin: 0 0 15px;
     }
 
-    .section-heading p {
-      color: #64748b;
-      font-size: 15px;
-      line-height: 1.8;
-      margin: 0;
+    .package-price {
+      margin: 5px 0 8px;
+      color: #0f172a;
+      font-size: 39px;
+      font-weight: 850;
+      line-height: 1.4;
     }
 
-    /* BENEFITS */
+    .package-price del {
+      color: #94a3b8;
+      font-size: 18px;
+      font-weight: 500;
+      margin-right: 6px;
+    }
+
+    .excel-package .package-price {
+      color: #15803d;
+    }
+
+    .package-access {
+      color: #64748b;
+      font-size: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .package-features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 25px;
+      flex: 1;
+    }
+
+    .package-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 13px;
+    }
+
+    .package-features i {
+      color: #16a34a;
+      margin-top: 4px;
+    }
+
+    .package-card .academy-btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .package-note {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 25px 0 0;
+    }
+
+    /* =========================================
+       BENEFITS AND CAREER SECTION
+    ========================================= */
+
+    .benefits-section {
+      background: white;
+    }
 
     .benefits-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0,1fr));
       gap: 20px;
     }
 
     .benefit-card {
-      background: #fff;
+      padding: 25px;
+      background: white;
       border: 1px solid #e2e8f0;
-      border-radius: 17px;
-      padding: 28px;
+      border-radius: 16px;
       transition: transform .2s, box-shadow .2s;
     }
 
     .benefit-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(15,23,42,.08);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(15,23,42,.06);
     }
 
     .benefit-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
       display: grid;
       place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       background: #eff6ff;
       color: #2563eb;
-      font-size: 22px;
-      margin-bottom: 20px;
+      font-size: 21px;
+      margin-bottom: 16px;
     }
 
     .benefit-card h3 {
-      font-size: 18px;
-      margin: 0 0 11px;
+      margin: 0 0 10px;
       color: #0f172a;
+      font-size: 17px;
     }
 
     .benefit-card p {
-      color: #64748b;
-      font-size: 14px;
-      line-height: 1.75;
       margin: 0;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.9;
     }
 
-    /* CURRICULUM */
+    /* =========================================
+       COURSE CURRICULUM
+    ========================================= */
 
-    .curriculum-section { background: #fff; }
+    .curriculum-section {
+      background: #eff6ff;
+    }
 
     .curriculum-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 17px;
     }
 
     .curriculum-card {
       display: flex;
-      gap: 18px;
-      padding: 23px;
-      border-radius: 15px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px;
+      background: white;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
     }
 
     .curriculum-number {
@@ -376,7 +832,9 @@
       margin-top: 32px;
     }
 
-    /* ADMISSION BANNER */
+    /* =========================================
+       ADMISSION BANNER
+    ========================================= */
 
     .admission-banner {
       background: linear-gradient(120deg, #1d4ed8, #0f2e75);
@@ -384,27 +842,75 @@
       border-radius: 22px;
       padding: 48px 30px;
       text-align: center;
-      margin: 20px auto;
+      margin: 45px auto 20px;
     }
 
     .admission-banner h2 {
       color: white;
       font-size: clamp(25px, 3vw, 36px);
+      line-height: 1.5;
       margin: 0 0 14px;
     }
 
     .admission-banner p {
       color: #dbeafe;
-      line-height: 1.8;
+      line-height: 1.9;
       margin: 0 auto 25px;
-      max-width: 650px;
+      max-width: 700px;
     }
 
-    /* FREE RESOURCES */
+    /* =========================================
+       FAQ SECTION
+    ========================================= */
+
+    .faq-section {
+      background: #f8fafc;
+    }
+
+    .academy-faq {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .academy-faq details {
+      border: 1px solid #e2e8f0;
+      background: white;
+      border-radius: 13px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .academy-faq summary {
+      padding: 20px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.7;
+    }
+
+    .academy-faq details[open] {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .academy-faq details p {
+      margin: 0;
+      padding: 0 20px 20px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* =========================================
+       FREE RESOURCES
+       ORIGINAL RESOURCE STYLES RETAINED
+    ========================================= */
 
     .resources-section {
       padding: 85px 0 70px;
       scroll-margin-top: 25px;
+      background: white;
     }
 
     .free-label {
@@ -578,13 +1084,15 @@
       line-height: 1.6;
     }
 
-    /* CV PROMOTION */
+    /* =========================================
+       ADDITIONAL SERVICES
+    ========================================= */
 
     .issa-promo {
       width: min(1180px, calc(100% - 32px));
       margin: 45px auto 70px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0,1fr));
       gap: 20px;
     }
 
@@ -622,7 +1130,7 @@
       margin: 0 0 18px;
       color: #64748b;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.8;
     }
 
     .promo-points {
@@ -670,10 +1178,15 @@
       font-size: 12px !important;
     }
 
-    /* FINAL CTA */
+    /* =========================================
+       FINAL ADMISSION CTA
+    ========================================= */
 
     .final-cta {
-      background: #0b1736;
+      background:
+        radial-gradient(circle at top right,
+          rgba(37,99,235,.35), transparent 40%),
+        #0b1736;
       color: white;
       padding: 65px 20px;
       text-align: center;
@@ -682,56 +1195,191 @@
     .final-cta h2 {
       color: white;
       font-size: clamp(26px, 3.5vw, 38px);
+      line-height: 1.5;
       margin: 0 0 16px;
     }
 
     .final-cta p {
       color: #cbd5e1;
-      line-height: 1.8;
-      max-width: 650px;
+      line-height: 1.9;
+      max-width: 700px;
       margin: 0 auto 25px;
     }
 
-    /* MOBILE */
+    .academy-footer {
+      padding: 20px;
+      background: #081126;
+      color: #94a3b8;
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.8;
+    }
 
-    @media (max-width: 900px) {
+    /* =========================================
+       STICKY MOBILE ADMISSION BAR
+    ========================================= */
+
+    .mobile-admission-bar {
+      display: none;
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
+
+    @media (max-width: 1000px) {
+
       .hero-layout {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 35px;
       }
 
-      .academy-hero { padding: 65px 16px; }
+      .academy-hero {
+        padding: 55px 0;
+      }
 
-      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
 
-      .resources-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
 
-      .issa-promo { grid-template-columns: 1fr; }
+      .resources-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .issa-promo {
+        grid-template-columns: 1fr;
+      }
+
     }
 
     @media (max-width: 600px) {
-      .academy-hero { padding: 52px 16px 60px; }
 
-      .academy-hero h1 {
-        font-size: 37px;
-        letter-spacing: -.8px;
+      body {
+        padding-bottom: calc(85px + env(safe-area-inset-bottom));
       }
 
-      .hero-description { font-size: 15px; }
+      .top-offer-bar {
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .academy-nav-inner {
+        gap: 10px;
+      }
+
+      .academy-brand strong {
+        font-size: 14px;
+      }
+
+      .academy-brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .academy-nav-links {
+        gap: 12px;
+      }
+
+      .academy-nav-links a {
+        font-size: 11px;
+      }
+
+      .academy-nav-links .nav-faq {
+        display: none;
+      }
+
+      .academy-hero {
+        padding: 40px 0;
+      }
+
+      .academy-hero h1 {
+        font-size: 30px;
+        line-height: 1.5;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-bonus {
+        padding: 14px;
+      }
+
+      .hero-bonus strong {
+        font-size: 14px;
+      }
+
+      .hero-features {
+        gap: 13px 9px;
+      }
+
+      .hero-features span {
+        font-size: 11px;
+      }
 
       .academy-actions {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .academy-actions .academy-btn { width: 100%; }
+      .academy-actions .academy-btn {
+        width: 100%;
+      }
 
-      .academy-section { padding: 60px 0; }
+      .academy-section {
+        padding: 48px 0;
+      }
 
+      .section-heading {
+        margin-bottom: 25px;
+      }
+
+      .section-heading h2 {
+        font-size: 25px;
+      }
+
+      .section-heading p {
+        font-size: 13px;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+      }
+
+      .trust-item strong {
+        font-size: 16px;
+      }
+
+      .packages-grid,
       .benefits-grid,
       .curriculum-grid,
       .resources-grid {
         grid-template-columns: 1fr;
+      }
+
+      .package-card {
+        padding: 23px;
+      }
+
+      .package-description {
+        min-height: auto;
+      }
+
+      .course-preview {
+        border-radius: 17px;
+      }
+
+      .preview-body {
+        padding: 20px;
+      }
+
+      .offer-price strong {
+        font-size: 43px;
       }
 
       .category-wrapper {
@@ -741,102 +1389,364 @@
         padding-bottom: 8px;
       }
 
-      .category-btn { flex-shrink: 0; }
+      .category-btn {
+        flex-shrink: 0;
+      }
 
-      .resource-card { padding: 18px; }
+      .resource-card {
+        padding: 18px;
+      }
 
-      .admission-banner { padding: 35px 20px; }
+      .admission-banner {
+        padding: 35px 20px;
+      }
 
-      .course-preview { border-radius: 17px; }
+      .issa-promo {
+        margin-bottom: 40px;
+      }
 
-      .issa-promo { margin-bottom: 45px; }
+      .academy-faq summary {
+        padding: 16px;
+        font-size: 13px;
+      }
+
+      .academy-faq details p {
+        font-size: 13px;
+      }
+
+      .mobile-admission-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: white;
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -5px 25px rgba(15,23,42,.12);
+        padding: 12px 16px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-admission-price small {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+      }
+
+      .mobile-admission-price strong {
+        display: block;
+        color: #15803d;
+        font-size: 25px;
+        font-weight: 800;
+      }
+
+      .mobile-admission-bar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #15803d;
+        color: white;
+        padding: 13px 18px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
       .academy-btn,
       .benefit-card,
+      .package-card,
       .resource-card {
         transition: none;
       }
+
     }
+
   </style>
+
 </head>
 
 <body>
+
 <div class="resources-page">
 
   <!-- =========================================
-       MAIN EXCEL COURSE HERO
+       SPECIAL OFFER ANNOUNCEMENT
+  ========================================== -->
+
+  <div class="top-offer-bar" data-offer-active hidden>
+
+    <i class="fa-solid fa-bolt"></i>
+
+    SPECIAL OFFER: Excel + FREE Word at ₹1,299
+
+    | Ends December 3
+
+    <a href="#course-packages">Join Now</a>
+
+  </div>
+
+  <!-- =========================================
+       NAVIGATION
+  ========================================== -->
+
+  <nav class="academy-navigation">
+
+    <div class="academy-container academy-nav-inner">
+
+      <div class="academy-brand">
+
+        <img src="assets/images/Issa-Logo.png"
+             alt="ISSA Academy">
+
+        <div>
+          <strong>ISSA Academy</strong>
+          <small>Learn. Grow. Succeed.</small>
+        </div>
+
+      </div>
+
+      <div class="academy-nav-links">
+
+        <a href="#course-packages">Courses</a>
+
+        <a href="#free-resources">Free Resources</a>
+
+        <a href="#academy-faq" class="nav-faq">FAQ</a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- =========================================
+       MAIN HERO
   ========================================== -->
 
   <section class="academy-hero">
+
     <div class="academy-container hero-layout">
 
-      <div class="hero-content">
+      <div>
 
         <div class="academy-eyebrow">
           <i class="fa-solid fa-graduation-cap"></i>
-          ISSA ACADEMY | EXCEL TRAINING
+          ISSA ACADEMY | CAREER-FOCUSED LEARNING
         </div>
 
         <h1>
-          Stop Just Using Excel.
-          <span>Start Mastering It.</span>
+          Excel പഠിക്കാം.
+          <span>Career Upgrade ചെയ്യാം!</span>
         </h1>
 
         <p class="hero-description">
-          Learn Microsoft Excel from Basic to Advanced
-          with practical, job-focused training in Malayalam.
-          Build the confidence to work with formulas, reports,
-          dashboards, data analysis and real-world Excel tasks.
+
+          നല്ലൊരു ജോലി നേടാനും നിലവിലുള്ള ജോലിയിൽ
+          കൂടുതൽ മികവ് പുലർത്താനും ആവശ്യമായ
+          Professional Skills സ്വന്തമാക്കൂ.
+
+          Excel Basic പോലും അറിയാത്തവർക്ക്
+          Advanced Level വരെ മലയാളത്തിൽ
+          എളുപ്പത്തിൽ പഠിക്കാം.
+
         </p>
 
+        <div class="hero-bonus">
+
+          <i class="fa-solid fa-gift"></i>
+
+          <div>
+            <strong>Microsoft Word Course – FREE!</strong>
+            <small>Excel Course Admission-നൊപ്പം സൗജന്യമായി.</small>
+          </div>
+
+        </div>
+
         <div class="hero-features">
-          <span><i class="fa-solid fa-circle-check"></i> Beginner Friendly</span>
-          <span><i class="fa-solid fa-circle-check"></i> Malayalam Training</span>
-          <span><i class="fa-solid fa-circle-check"></i> Practical Learning</span>
-          <span><i class="fa-solid fa-circle-check"></i> Practice Files</span>
+
+          <span>
+            <i class="fa-solid fa-circle-check"></i>
+            Basic to Advanced
+          </span>
+
+          <span>
+            <i class="fa-solid fa-circle-check"></i>
+            Malayalam Classes
+          </span>
+
+          <span>
+            <i class="fa-solid fa-circle-check"></i>
+            5-Year Course Access
+          </span>
+
+          <span>
+            <i class="fa-solid fa-circle-check"></i>
+            Excel Certificate*
+          </span>
+
+          <span>
+            <i class="fa-solid fa-circle-check"></i>
+            Practical Training
+          </span>
+
+          <span>
+            <i class="fa-solid fa-circle-check"></i>
+            Practice Files
+          </span>
+
         </div>
 
         <div class="academy-actions">
-          <a
-            class="academy-btn green"
-            href="https://wa.me/919746431460?text=Hi%20ISSA%20Academy%2C%20I%20want%20to%20take%20admission%20for%20the%20Excel%20Basic%20to%20Advanced%20Course.%20Please%20share%20the%20admission%20details."
-            target="_blank"
-            rel="noopener noreferrer">
+
+          <a class="academy-btn green"
+             data-admission="excel"
+             href="https://wa.me/919746431460"
+             target="_blank"
+             rel="noopener noreferrer">
+
             <i class="fa-brands fa-whatsapp"></i>
-            Enroll Now – WhatsApp
+            Join Now – WhatsApp
+
           </a>
 
-          <a class="academy-btn outline" href="#free-resources">
-            <i class="fa-solid fa-download"></i>
-            Explore Free Resources
+          <a class="academy-btn outline"
+             href="#course-packages">
+
+            <i class="fa-solid fa-book-open"></i>
+            Explore All Courses
+
           </a>
+
+          <a class="academy-btn outline"
+             href="#free-resources">
+
+            <i class="fa-solid fa-download"></i>
+            Free Resources
+
+          </a>
+
         </div>
 
         <p class="hero-small-note">
+
           <i class="fa-solid fa-headset"></i>
+
           Admission enquiries: +91 97464 31460
+
         </p>
 
       </div>
 
-      <!-- COURSE PREVIEW -->
+      <!-- COURSE OFFER CARD -->
 
       <div class="course-preview">
 
         <div class="preview-top">
-          <div class="excel-symbol">
-            <i class="fa-solid fa-file-excel"></i>
+
+          <div class="offer-course-icons">
+
+            <div class="offer-excel">
+              <i class="fa-solid fa-file-excel"></i>
+            </div>
+
+            <span class="offer-plus">+</span>
+
+            <div class="offer-word">
+              <i class="fa-solid fa-file-word"></i>
+            </div>
+
           </div>
 
-          <h2>Excel Basic to Advanced</h2>
-          <p>Practical Excel Learning | ISSA Academy</p>
+          <h2>Excel + Microsoft Word</h2>
+
+          <p>Two Courses. One Payment. Five Years of Access.</p>
+
         </div>
 
         <div class="preview-body">
 
-          <div class="preview-label">What You'll Learn</div>
+          <div class="course-offer-box">
+
+            <div class="offer-free-label">
+              WORD COURSE INCLUDED FREE
+            </div>
+
+            <div data-offer-active hidden>
+
+              <div class="offer-price">
+
+                <del>₹5,000</del>
+
+                <strong>₹1,299</strong>
+
+              </div>
+
+              <span class="offer-saving">
+                SAVE ₹3,701
+              </span>
+
+              <p class="offer-expiry">
+
+                <i class="fa-solid fa-clock"></i>
+
+                Special Offer Ends December 3, 2026
+
+              </p>
+
+              <div class="offer-countdown">
+
+                <div class="countdown-item">
+                  <strong id="offerDays">00</strong>
+                  <small>DAYS</small>
+                </div>
+
+                <div class="countdown-item">
+                  <strong id="offerHours">00</strong>
+                  <small>HOURS</small>
+                </div>
+
+                <div class="countdown-item">
+                  <strong id="offerMinutes">00</strong>
+                  <small>MINUTES</small>
+                </div>
+
+                <div class="countdown-item">
+                  <strong id="offerSeconds">00</strong>
+                  <small>SECONDS</small>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div data-offer-expired>
+
+              <h3>Contact Us for Current Fee</h3>
+
+            </div>
+
+            <p class="offer-payment-note">
+              One-time payment • 5-year access
+            </p>
+
+          </div>
+
+          <div class="preview-label">
+            WHAT YOU WILL LEARN
+          </div>
 
           <div class="preview-item">
             <i class="fa-solid fa-check-circle"></i>
@@ -868,218 +1778,814 @@
             Practical Office Applications
           </div>
 
-          <a
-            class="academy-btn green"
-            href="https://wa.me/919746431460?text=Hello%20ISSA%20Academy%2C%20I%20am%20interested%20in%20joining%20your%20Excel%20Course.%20Please%20guide%20me%20through%20admission."
-            target="_blank"
-            rel="noopener noreferrer">
+          <a class="academy-btn green"
+             data-admission="excel"
+             href="https://wa.me/919746431460"
+             target="_blank"
+             rel="noopener noreferrer">
+
             <i class="fa-brands fa-whatsapp"></i>
             Start Your Admission
+
           </a>
 
         </div>
+
       </div>
 
     </div>
+
   </section>
 
   <!-- =========================================
-       WHY LEARN EXCEL
+       TRUST INDICATORS
   ========================================== -->
 
-  <section class="academy-section">
+  <section class="academy-trust-strip">
+
+    <div class="academy-container trust-grid">
+
+      <div class="trust-item">
+
+        <i class="fa-solid fa-calendar-check"></i>
+        <strong>5 Years</strong>
+        <span>Course Access</span>
+
+      </div>
+
+      <div class="trust-item">
+
+        <i class="fa-solid fa-language"></i>
+        <strong>Malayalam</strong>
+        <span>Easy Learning</span>
+
+      </div>
+
+      <div class="trust-item">
+
+        <i class="fa-solid fa-award"></i>
+        <strong>Certificate*</strong>
+        <span>Excel Course</span>
+
+      </div>
+
+      <div class="trust-item">
+
+        <i class="fa-solid fa-laptop"></i>
+        <strong>Learn Anytime</strong>
+        <span>Self-Paced Learning</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       ALL COURSE PACKAGES
+  ========================================== -->
+
+  <section class="academy-section packages-section"
+           id="course-packages">
+
     <div class="academy-container">
 
       <div class="section-heading">
-        <div class="section-kicker">WHY ISSA ACADEMY?</div>
-        <h2>Excel Skills That Go Beyond the Classroom</h2>
+
+        <div class="section-kicker">
+          CHOOSE YOUR LEARNING PACKAGE
+        </div>
+
+        <h2>
+          നിങ്ങളുടെ Career-ന് അനുയോജ്യമായ
+          Course തിരഞ്ഞെടുക്കൂ
+        </h2>
+
         <p>
-          Learning Excel is not just about remembering formulas.
-          It's about knowing how to use Excel confidently
-          in everyday professional situations.
+          Professional Skills വികസിപ്പിക്കാൻ
+          മൂന്ന് മികച്ച Course Packages.
+          എല്ലാ Packages-നും 5 വർഷത്തെ Access.
         </p>
+
+      </div>
+
+      <div class="packages-grid">
+
+        <!-- EXCEL + WORD PACKAGE -->
+
+        <article class="package-card excel-package">
+
+          <div class="package-tag">
+            EXCEL MASTERY
+          </div>
+
+          <div class="package-icon">
+            <i class="fa-solid fa-file-excel"></i>
+          </div>
+
+          <h3>Excel + Word Bundle</h3>
+
+          <p class="package-description">
+            Office ജോലികൾക്കും Accounting,
+            Reporting, Data Analysis എന്നിവയ്ക്കും
+            ആവശ്യമായ Practical Skills പഠിക്കാം.
+          </p>
+
+          <div class="package-price"
+               data-offer-active hidden>
+
+            <del>₹5,000</del>
+            ₹1,299
+
+          </div>
+
+          <div class="package-price"
+               data-offer-expired>
+
+            <span style="font-size:21px">
+              Enquire Now
+            </span>
+
+          </div>
+
+          <div class="package-access">
+            One-time payment | 5-year access
+          </div>
+
+          <ul class="package-features">
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Microsoft Excel – Basic to Advanced
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Microsoft Word – FREE Bonus
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Formulas, Functions & Lookup
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Pivot Tables & Dashboards
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Practical Exercises & Files
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Excel Course Certificate*
+            </li>
+
+          </ul>
+
+          <a class="academy-btn green"
+             data-admission="excel"
+             href="https://wa.me/919746431460"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            Join Excel Bundle
+
+          </a>
+
+        </article>
+
+        <!-- CAREER DEVELOPMENT PACKAGE -->
+
+        <article class="package-card">
+
+          <div class="package-tag">
+            CAREER DEVELOPMENT
+          </div>
+
+          <div class="package-icon">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+
+          <h3>Career Development Bundle</h3>
+
+          <p class="package-description">
+            Professional CV സ്വന്തമായി തയ്യാറാക്കാനും
+            LinkedIn Profile മെച്ചപ്പെടുത്താനും
+            Job Applications കൂടുതൽ മികച്ചതാക്കാനും പഠിക്കാം.
+          </p>
+
+          <div class="package-price">
+            ₹999
+          </div>
+
+          <div class="package-access">
+            One-time payment | 5-year access
+          </div>
+
+          <ul class="package-features">
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Microsoft Word Course
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              ATS-Friendly CV Creation
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Professional CV Formatting
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              LinkedIn Profile Setup
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Cover Letter Preparation
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Job-Specific CV Customization
+            </li>
+
+          </ul>
+
+          <a class="academy-btn blue"
+             data-admission="career"
+             href="https://wa.me/919746431460"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            Join Career Bundle
+
+          </a>
+
+        </article>
+
+        <!-- ELITE PACKAGE -->
+
+        <article class="package-card elite-package">
+
+          <div class="package-tag">
+            COMPLETE LEARNING PACKAGE
+          </div>
+
+          <div class="package-icon">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+
+          <h3>Elite Package</h3>
+
+          <p class="package-description">
+            Office Skills മുതൽ Professional CV,
+            LinkedIn Profile വരെ എല്ലാം
+            ഒരൊറ്റ Package-ൽ പഠിക്കാം.
+          </p>
+
+          <div class="package-price">
+            ₹1,699
+          </div>
+
+          <div class="package-access">
+            One-time payment | 5-year access
+          </div>
+
+          <ul class="package-features">
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Microsoft Excel – Basic to Advanced
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Microsoft Word – Basic to Advanced
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Professional CV Creation
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              LinkedIn Profile Setup
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Cover Letter Preparation
+            </li>
+
+            <li>
+              <i class="fa-solid fa-check-circle"></i>
+              Excel Course Certificate*
+            </li>
+
+          </ul>
+
+          <a class="academy-btn green"
+             data-admission="elite"
+             href="https://wa.me/919746431460"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            Join Elite Package
+
+          </a>
+
+        </article>
+
+      </div>
+
+      <p class="package-note">
+
+        *Excel Certificate is issued after successful
+        completion of the required examinations and
+        certificate approval.
+
+        <br>
+
+        Microsoft Word standalone course enquiries
+        are also welcome.
+
+      </p>
+
+      <div class="section-cta">
+
+        <a class="academy-btn blue"
+           data-admission="word"
+           href="https://wa.me/919746431460"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-solid fa-file-word"></i>
+          Enquire About Word Course
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       EXISTING STUDENT SPECIAL OFFER
+  ========================================== -->
+
+  <div class="academy-container">
+
+    <section class="admission-banner">
+
+      <h2>
+        നിങ്ങൾ ISSA Academy-യിലെ
+        Existing Excel Student ആണോ?
+      </h2>
+
+      <p>
+        CV Creation, LinkedIn Profile Setup,
+        Cover Letter Preparation എന്നിവ ഉൾപ്പെടുന്ന
+        Career Development Course-ന്റെ
+        Special Student Price അറിയാൻ
+        ഞങ്ങളുമായി ബന്ധപ്പെടൂ.
+      </p>
+
+      <a class="academy-btn white"
+         data-admission="existing"
+         href="https://wa.me/919746431460"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <i class="fa-brands fa-whatsapp"></i>
+        Get Existing Student Offer
+
+      </a>
+
+    </section>
+
+  </div>
+
+  <!-- =========================================
+       WHO SHOULD JOIN
+  ========================================== -->
+
+  <section class="academy-section benefits-section">
+
+    <div class="academy-container">
+
+      <div class="section-heading">
+
+        <div class="section-kicker">
+          INVEST IN YOUR FUTURE
+        </div>
+
+        <h2>ഈ കോഴ്സുകൾ ആർക്കൊക്കെ പഠിക്കാം?</h2>
+
+        <p>
+          നിങ്ങളുടെ Career ഏതായാലും
+          Practical Computer Skills
+          ഒരു മികച്ച Professional Advantage ആണ്.
+        </p>
+
       </div>
 
       <div class="benefits-grid">
 
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-laptop-code"></i>
-          </div>
-          <h3>Practical Learning</h3>
-          <p>Learn through useful examples and exercises that reflect real office work.</p>
-        </div>
+        <article class="benefit-card">
 
-        <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-language"></i>
+            <i class="fa-solid fa-user-graduate"></i>
           </div>
-          <h3>Learn in Malayalam</h3>
-          <p>Understand Excel concepts through clear explanations in Malayalam.</p>
-        </div>
 
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-chart-line"></i>
-          </div>
-          <h3>Career-Focused Skills</h3>
-          <p>Build Excel knowledge useful for accounting, administration, reporting and other roles.</p>
-        </div>
+          <h3>Students & Freshers</h3>
 
-        <div class="benefit-card">
+          <p>
+            ആദ്യ ജോലിക്ക് ആവശ്യമായ Practical
+            Computer Skills സ്വന്തമാക്കാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
           <div class="benefit-icon">
             <i class="fa-solid fa-calculator"></i>
           </div>
-          <h3>Formulas & Functions</h3>
-          <p>Develop confidence with calculations, logical functions and lookup formulas.</p>
-        </div>
 
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-chart-pie"></i>
-          </div>
-          <h3>Data & Dashboards</h3>
-          <p>Learn to summarize, visualize and present information more effectively.</p>
-        </div>
+          <h3>Accountants</h3>
 
-        <div class="benefit-card">
+          <p>
+            Accounting, Reports, Calculations എന്നിവ
+            കൂടുതൽ കാര്യക്ഷമമായി ചെയ്യാൻ പഠിക്കാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
           <div class="benefit-icon">
-            <i class="fa-solid fa-file-arrow-down"></i>
+            <i class="fa-solid fa-briefcase"></i>
           </div>
-          <h3>Practice Resources</h3>
-          <p>Strengthen your learning through downloadable practice materials and exercises.</p>
-        </div>
+
+          <h3>Working Professionals</h3>
+
+          <p>
+            Office Work എളുപ്പമാക്കാനും
+            Productivity മെച്ചപ്പെടുത്താനും പഠിക്കാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+
+          <h3>Job Seekers</h3>
+
+          <p>
+            CV, LinkedIn Profile, Cover Letter
+            എന്നിവ Professional ആയി തയ്യാറാക്കാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-store"></i>
+          </div>
+
+          <h3>Business Owners</h3>
+
+          <p>
+            Sales, Expenses, Inventory, Reports
+            എന്നിവ കാര്യക്ഷമമായി Manage ചെയ്യാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-earth-asia"></i>
+          </div>
+
+          <h3>Gulf Job Aspirants</h3>
+
+          <p>
+            Gulf Office Jobs-ന് ഉപകാരപ്പെടുന്ന
+            Excel, Word, Professional Skills വികസിപ്പിക്കാം.
+          </p>
+
+        </article>
 
       </div>
+
     </div>
+
   </section>
 
   <!-- =========================================
-       COURSE TOPICS
+       EXCEL COURSE CURRICULUM
   ========================================== -->
 
-  <section class="academy-section curriculum-section" id="excel-course">
+  <section class="academy-section curriculum-section"
+           id="excel-course">
+
     <div class="academy-container">
 
       <div class="section-heading">
-        <div class="section-kicker">EXPLORE THE COURSE</div>
-        <h2>From Excel Beginner to Confident User</h2>
+
+        <div class="section-kicker">
+          MICROSOFT EXCEL MASTERY
+        </div>
+
+        <h2>Basic മുതൽ Advanced വരെ</h2>
+
         <p>
-          Explore the essential Excel skills and practical
-          applications covered in the learning journey.
+          Excel-ലെ പ്രധാന Tools, Formulas,
+          Functions, Practical Applications
+          എന്നിവ ഘട്ടം ഘട്ടമായി പഠിക്കാം.
         </p>
+
       </div>
 
       <div class="curriculum-grid">
 
-        <div class="curriculum-card">
+        <article class="curriculum-card">
+
           <div class="curriculum-number">01</div>
+
           <div>
             <h3>Excel Fundamentals</h3>
-            <p>Workbook management, worksheets, formatting, tables, shortcuts and basic calculations.</p>
+            <p>
+              Workbooks, worksheets, formatting,
+              tables, shortcuts and basic calculations.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">02</div>
+
           <div>
             <h3>Essential Formulas</h3>
-            <p>SUM, COUNT, AVERAGE, IF, SUMIF, COUNTIF and other useful functions.</p>
+            <p>
+              SUM, COUNT, AVERAGE, IF, SUMIF,
+              COUNTIF and other useful functions.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">03</div>
+
           <div>
             <h3>Lookup & Logical Functions</h3>
-            <p>VLOOKUP, HLOOKUP, XLOOKUP, INDEX, MATCH and logical calculations.</p>
+            <p>
+              VLOOKUP, HLOOKUP, XLOOKUP,
+              INDEX, MATCH and logical calculations.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">04</div>
+
           <div>
             <h3>Data Management</h3>
-            <p>Sorting, filtering, data validation, conditional formatting and data cleaning.</p>
+            <p>
+              Sorting, filtering, data validation,
+              conditional formatting and data cleaning.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">05</div>
+
           <div>
             <h3>Pivot Tables & Slicers</h3>
-            <p>Summarize large datasets, build Pivot Tables and create interactive data filters.</p>
+            <p>
+              Summarize datasets, build Pivot Tables
+              and create interactive data filters.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">06</div>
+
           <div>
             <h3>Reports & Dashboards</h3>
-            <p>Create charts, summary reports and useful Excel dashboards.</p>
+            <p>
+              Create charts, summary reports
+              and useful Excel dashboards.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">07</div>
+
           <div>
             <h3>Office & Accounting Applications</h3>
-            <p>Practice attendance tracking, salary calculations, sales reports and other business examples.</p>
+            <p>
+              Attendance tracking, salary calculations,
+              sales reports and business examples.
+            </p>
           </div>
-        </div>
 
-        <div class="curriculum-card">
+        </article>
+
+        <article class="curriculum-card">
+
           <div class="curriculum-number">08</div>
+
           <div>
             <h3>Advanced Excel Practice</h3>
-            <p>Combine formulas, analytical tools and practical exercises to improve productivity.</p>
+            <p>
+              Combine formulas, analytical tools
+              and practical exercises to improve productivity.
+            </p>
           </div>
-        </div>
+
+        </article>
 
       </div>
 
       <div class="section-cta">
-        <a
-          class="academy-btn blue"
-          href="https://wa.me/919746431460?text=Hi%20ISSA%20Academy%2C%20please%20send%20me%20the%20Excel%20Course%20syllabus%2C%20fee%2C%20duration%20and%20admission%20process."
-          target="_blank"
-          rel="noopener noreferrer">
+
+        <a class="academy-btn green"
+           data-admission="excel"
+           href="https://wa.me/919746431460"
+           target="_blank"
+           rel="noopener noreferrer">
+
           <i class="fa-brands fa-whatsapp"></i>
-          Get Course Details & Admission Info
+          Get Complete Course Details
+
         </a>
+
       </div>
 
     </div>
+
   </section>
 
   <!-- =========================================
-       MID-PAGE ADMISSION CTA
+       WHY ISSA ACADEMY
   ========================================== -->
 
-  <div class="academy-container">
-    <section class="admission-banner">
-      <h2>Ready to Upgrade Your Excel Skills?</h2>
-      <p>
-        Don't stop at downloading practice files.
-        Learn how to use Excel tools and formulas
-        confidently with ISSA Academy.
-        Contact us to begin your admission process.
-      </p>
+  <section class="academy-section benefits-section">
 
-      <a
-        class="academy-btn green"
-        href="https://wa.me/919746431460?text=Hi%20ISSA%20Academy%2C%20I%20would%20like%20to%20join%20the%20Excel%20Basic%20to%20Advanced%20Course."
-        target="_blank"
-        rel="noopener noreferrer">
-        <i class="fa-brands fa-whatsapp"></i>
-        Join the Excel Course
-      </a>
-    </section>
-  </div>
+    <div class="academy-container">
+
+      <div class="section-heading">
+
+        <div class="section-kicker">
+          WHY ISSA ACADEMY?
+        </div>
+
+        <h2>പഠനം എളുപ്പമാക്കുന്ന Online Classes</h2>
+
+        <p>
+          നിങ്ങളുടെ സമയത്തിനും സൗകര്യത്തിനും
+          അനുസരിച്ച് പഠിക്കാം.
+        </p>
+
+      </div>
+
+      <div class="benefits-grid">
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-language"></i>
+          </div>
+
+          <h3>Malayalam Training</h3>
+
+          <p>
+            പ്രധാന Concepts മലയാളത്തിൽ
+            എളുപ്പത്തിൽ മനസ്സിലാക്കാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+
+          <h3>5-Year Access</h3>
+
+          <p>
+            അഞ്ച് വർഷത്തേക്ക് ക്ലാസുകൾ
+            വീണ്ടും കാണാനും പഠിക്കാനും അവസരം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+
+          <h3>Practical Learning</h3>
+
+          <p>
+            യഥാർത്ഥ Office Work-ന്
+            ഉപകാരപ്പെടുന്ന Practical Examples.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+
+          <h3>Learn at Your Own Pace</h3>
+
+          <p>
+            ജോലി ചെയ്യുന്നവർക്കും വിദ്യാർത്ഥികൾക്കും
+            സൗകര്യപ്രദമായ സമയത്ത് പഠിക്കാം.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-file-arrow-down"></i>
+          </div>
+
+          <h3>Practice Files</h3>
+
+          <p>
+            പഠിച്ച കാര്യങ്ങൾ Practice ചെയ്യാൻ
+            ആവശ്യമായ Learning Resources.
+          </p>
+
+        </article>
+
+        <article class="benefit-card">
+
+          <div class="benefit-icon">
+            <i class="fa-solid fa-award"></i>
+          </div>
+
+          <h3>Excel Certificate</h3>
+
+          <p>
+            ആവശ്യമായ പരീക്ഷകൾ വിജയിച്ച്
+            Approval ലഭിച്ചാൽ Course Certificate നേടാം.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
 
   <!-- =========================================
        FREE RESOURCES
-       EXISTING STRUCTURE RETAINED
+       ORIGINAL STRUCTURE RETAINED
+       DO NOT CHANGE IDS OR DATA-CATEGORIES
   ========================================== -->
 
   <section class="resources-section" id="free-resources">
@@ -1087,18 +2593,25 @@
     <div class="academy-container">
 
       <div class="section-heading">
+
         <div class="free-label">
+
           <i class="fa-solid fa-gift"></i>
           FREE LEARNING RESOURCES
+
         </div>
 
         <h2>Download Free Practice Files & Templates</h2>
 
         <p>
+
           Explore useful Excel files, Word templates,
           CV resources, PDFs and other materials.
+
           Download, practice and improve your skills.
+
         </p>
+
       </div>
 
     </div>
@@ -1155,8 +2668,11 @@
       <div class="resources-grid" id="resourcesGrid">
 
         <div class="resources-message">
+
           <i class="fa-solid fa-spinner fa-spin"></i>
+
           Loading free resources...
+
         </div>
 
       </div>
@@ -1164,12 +2680,191 @@
       <!-- EXISTING INFORMATION -->
 
       <div class="resources-note">
+
         <i class="fa-solid fa-circle-info"></i>
+
         New practice files, templates and useful
         resources will be added regularly.
+
       </div>
 
     </main>
+
+  </section>
+
+  <!-- =========================================
+       FREQUENTLY ASKED QUESTIONS
+  ========================================== -->
+
+  <section class="academy-section faq-section"
+           id="academy-faq">
+
+    <div class="academy-container">
+
+      <div class="section-heading">
+
+        <div class="section-kicker">
+          HAVE QUESTIONS?
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p>
+          Admission എടുക്കുന്നതിന് മുമ്പ്
+          അറിയേണ്ട പ്രധാന കാര്യങ്ങൾ.
+        </p>
+
+      </div>
+
+      <div class="academy-faq">
+
+        <details>
+
+          <summary>
+            Excel Basic പോലും അറിയില്ല.
+            എനിക്ക് പഠിക്കാൻ കഴിയുമോ?
+          </summary>
+
+          <p>
+            തീർച്ചയായും. Basic മുതൽ Advanced വരെ
+            ഘട്ടം ഘട്ടമായി പഠിക്കാൻ കഴിയുന്ന
+            രീതിയിലാണ് ക്ലാസുകൾ തയ്യാറാക്കിയിരിക്കുന്നത്.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            ക്ലാസുകൾ മലയാളത്തിലാണോ?
+          </summary>
+
+          <p>
+            അതെ. പ്രധാന Course Concepts
+            മലയാളത്തിലാണ് വിശദീകരിക്കുന്നത്.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            എത്ര വർഷം Course Access ലഭിക്കും?
+          </summary>
+
+          <p>
+            എല്ലാ Course Packages-നും
+            Admission മുതൽ 5 വർഷത്തെ Access ലഭിക്കും.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Microsoft Word Course സൗജന്യമാണോ?
+          </summary>
+
+          <p>
+            Excel Bundle-ൽ Admission എടുക്കുന്നവർക്ക്
+            Microsoft Word Course Bonus ആയി ലഭിക്കും.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Certificate ലഭിക്കുമോ?
+          </summary>
+
+          <p>
+            Excel Course പൂർത്തിയാക്കി ആവശ്യമായ
+            Module Exams, Final Exam എന്നിവ വിജയിക്കുകയും
+            Certificate Approval ലഭിക്കുകയും ചെയ്താൽ
+            Excel Certificate ലഭിക്കും.
+            മറ്റ് Courses-ന് നിലവിൽ Certificate ഇല്ല.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            ജോലി ചെയ്യുന്നവർക്ക് പഠിക്കാൻ കഴിയുമോ?
+          </summary>
+
+          <p>
+            തീർച്ചയായും. നിങ്ങളുടെ സമയത്തിനും
+            സൗകര്യത്തിനും അനുസരിച്ച്
+            ക്ലാസുകൾ കാണാനും പഠിക്കാനും കഴിയും.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Career Development Course-ൽ എന്തൊക്കെയാണ്?
+          </summary>
+
+          <p>
+            ATS-Friendly CV Creation,
+            Professional CV Formatting,
+            LinkedIn Profile Setup,
+            Cover Letter Preparation,
+            Job-Specific CV Customization എന്നിവ പഠിക്കാം.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Elite Package-ൽ എന്തൊക്കെ ലഭിക്കും?
+          </summary>
+
+          <p>
+            Microsoft Excel, Microsoft Word,
+            CV Creation, LinkedIn Profile Setup,
+            Cover Letter Preparation എന്നിവ
+            ഒരൊറ്റ Package-ൽ ലഭിക്കും.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            Existing Excel Students-ന് Special Price ഉണ്ടോ?
+          </summary>
+
+          <p>
+            Career Development Course-ന്റെ
+            Existing Student Offer അറിയാൻ
+            WhatsApp വഴി ഞങ്ങളുമായി ബന്ധപ്പെടുക.
+          </p>
+
+        </details>
+
+        <details>
+
+          <summary>
+            എങ്ങനെയാണ് Admission എടുക്കേണ്ടത്?
+          </summary>
+
+          <p>
+            നിങ്ങൾക്ക് അനുയോജ്യമായ Course Package-ന്റെ
+            Join Now ബട്ടൺ ക്ലിക്ക് ചെയ്ത്
+            WhatsApp വഴി ഞങ്ങളുമായി ബന്ധപ്പെടുക.
+            Admission സംബന്ധിച്ച വിവരങ്ങൾ നൽകുന്നതാണ്.
+          </p>
+
+        </details>
+
+      </div>
+
+    </div>
 
   </section>
 
@@ -1182,34 +2877,41 @@
     <div class="promo-card course">
 
       <div class="promo-icon">
-        <i class="fa-solid fa-file-excel"></i>
+        <i class="fa-solid fa-graduation-cap"></i>
       </div>
 
-      <h2>ISSA Academy – Excel Basic to Advanced</h2>
+      <h2>ISSA Academy – Online Courses</h2>
 
       <p>
-        Take your Excel knowledge further with
-        practical, job-focused lessons in Malayalam.
-        Learn Excel tools, formulas, reporting and
-        useful real-world applications.
+        Develop practical office skills and
+        career-focused knowledge with our
+        Malayalam online training courses.
       </p>
 
       <div class="promo-points">
-        <span class="promo-point">Basic to Advanced</span>
-        <span class="promo-point">Practical Training</span>
-        <span class="promo-point">Malayalam</span>
-        <span class="promo-point">Practice Files</span>
+
+        <span class="promo-point">Microsoft Excel</span>
+
+        <span class="promo-point">Microsoft Word</span>
+
+        <span class="promo-point">CV Creation</span>
+
+        <span class="promo-point">LinkedIn Setup</span>
+
+        <span class="promo-point">Cover Letter</span>
+
       </div>
 
       <div class="promo-actions">
-        <a
-          href="https://wa.me/919746431460?text=Hi%20ISSA%20Academy%2C%20I%20am%20interested%20in%20the%20Excel%20Basic%20to%20Advanced%20Course.%20Please%20share%20the%20admission%20details."
-          class="promo-btn whatsapp"
-          target="_blank"
-          rel="noopener noreferrer">
-          <i class="fa-brands fa-whatsapp"></i>
-          Enroll in Excel Course
+
+        <a href="#course-packages"
+           class="academy-btn blue">
+
+          <i class="fa-solid fa-book-open"></i>
+          Explore All Courses
+
         </a>
+
       </div>
 
       <p class="promo-note">
@@ -1218,36 +2920,49 @@
 
     </div>
 
+    <!-- EXISTING CV WRITING PROMOTION -->
+
     <div class="promo-card cv">
 
       <div class="promo-icon">
-        <i class="fa-solid fa-file-user"></i>
+        <i class="fa-solid fa-file-lines"></i>
       </div>
 
       <h2>Professional CV Writing Services</h2>
 
       <p>
+
         Get a professional CV prepared for your
         job applications with both ATS-friendly
         and professionally designed CV options.
+
       </p>
 
       <div class="promo-points">
+
         <span class="promo-point">ATS Friendly CV</span>
+
         <span class="promo-point">Designed CV</span>
+
         <span class="promo-point">Professional Format</span>
+
         <span class="promo-point">Job Application Ready</span>
+
       </div>
 
       <div class="promo-actions">
+
         <a
           href="https://wa.me/919746431460?text=Hi%20ISSA%20Digital%20Services%2C%20I%20am%20interested%20in%20your%20CV%20Writing%20Services."
           class="promo-btn whatsapp"
           target="_blank"
           rel="noopener noreferrer">
+
           <i class="fa-brands fa-whatsapp"></i>
           WhatsApp Us
+
         </a>
+
       </div>
 
       <p class="promo-note">
@@ -1266,29 +2981,309 @@
 
     <div class="academy-container">
 
-      <h2>Your Excel Learning Journey Starts Here</h2>
+      <h2>
+        നിങ്ങളുടെ Career-ലേക്കുള്ള
+        അടുത്ത ചുവടുവെപ്പ് ഇന്നുതന്നെ തുടങ്ങൂ!
+      </h2>
 
       <p>
-        Whether you are a student, job seeker,
-        accountant or working professional,
-        develop practical Excel skills with ISSA Academy.
-        Contact us for course details and admission assistance.
+        പുതിയ Skills പഠിക്കാൻ ഇനി കാത്തിരിക്കേണ്ട.
+        നിങ്ങൾക്ക് അനുയോജ്യമായ Course Package
+        തിരഞ്ഞെടുക്കൂ. കൂടുതൽ വിവരങ്ങൾക്കും
+        Admission-നും ഞങ്ങളുമായി ബന്ധപ്പെടൂ.
       </p>
 
-      <a
-        class="academy-btn green"
-        href="https://wa.me/919746431460?text=Hello%20ISSA%20Academy%2C%20I%20want%20to%20enroll%20in%20your%20Excel%20Course.%20Please%20help%20me%20with%20the%20admission%20process."
-        target="_blank"
-        rel="noopener noreferrer">
-        <i class="fa-brands fa-whatsapp"></i>
-        Enroll Now – Contact ISSA Academy
-      </a>
+      <div class="academy-actions"
+           style="justify-content:center">
+
+        <a class="academy-btn green"
+           data-admission="general"
+           href="https://wa.me/919746431460"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <i class="fa-brands fa-whatsapp"></i>
+          Contact ISSA Academy
+
+        </a>
+
+        <a class="academy-btn outline"
+           href="#course-packages">
+
+          View Course Packages
+
+        </a>
+
+      </div>
 
     </div>
 
   </section>
 
+  <!-- FOOTER -->
+
+  <footer class="academy-footer">
+
+    © 2026 ISSA Academy | ISSA Digital Services
+
+    <br>
+
+    Learn. Grow. Succeed.
+
+  </footer>
+
+  <!-- =========================================
+       STICKY MOBILE ADMISSION BUTTON
+  ========================================== -->
+
+  <div class="mobile-admission-bar">
+
+    <div class="mobile-admission-price">
+
+      <small>Excel + Free Word</small>
+
+      <strong data-offer-active hidden>
+        ₹1,299
+      </strong>
+
+      <strong data-offer-expired
+              style="font-size:16px">
+        Enquire Now
+      </strong>
+
+    </div>
+
+    <a data-admission="excel"
+       href="https://wa.me/919746431460"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <i class="fa-brands fa-whatsapp"></i>
+      Join Now
+
+    </a>
+
+  </div>
+
 </div>
+
+<!-- =========================================
+     MARKETING AND OFFER CONTROLLER
+     NO FIREBASE READS OR WRITES
+========================================== -->
+
+<script>
+
+  (() => {
+
+    "use strict";
+
+    /* =========================================
+       OFFER CONFIGURATION
+       INDIA STANDARD TIME
+    ========================================= */
+
+    const OFFER_END = new Date(
+      "2026-12-04T00:00:00+05:30"
+    ).getTime();
+
+    const WHATSAPP_NUMBER = "919746431460";
+
+    let previousOfferStatus = null;
+
+    let offerTimer = null;
+
+    const activeElements = document.querySelectorAll(
+      "[data-offer-active]"
+    );
+
+    const expiredElements = document.querySelectorAll(
+      "[data-offer-expired]"
+    );
+
+    const admissionLinks = document.querySelectorAll(
+      "[data-admission]"
+    );
+
+    const countdownElements = {
+
+      days: document.getElementById("offerDays"),
+
+      hours: document.getElementById("offerHours"),
+
+      minutes: document.getElementById("offerMinutes"),
+
+      seconds: document.getElementById("offerSeconds")
+
+    };
+
+
+    /* =========================================
+       PACKAGE-SPECIFIC WHATSAPP MESSAGES
+    ========================================= */
+
+    function updateAdmissionLinks(offerActive) {
+
+      const messages = {
+
+        excel: offerActive
+
+          ? "Hi ISSA Academy, I am interested in the Excel + Free Word Bundle at ₹1,299. Please share the admission details."
+
+          : "Hi ISSA Academy, I am interested in the Excel + Word Bundle. Please share the current fee and admission details.",
+
+        career:
+
+          "Hi ISSA Academy, I am interested in the Career Development Bundle at ₹999, including Word, CV Creation, LinkedIn Setup and Cover Letter Preparation. Please share the admission details.",
+
+        elite:
+
+          "Hi ISSA Academy, I am interested in the Elite Package at ₹1,699. Please share the admission details.",
+
+        word:
+
+          "Hi ISSA Academy, I am interested in the standalone Microsoft Word Course. Please share the course fee and admission details.",
+
+        existing:
+
+          "Hi ISSA Academy, I am an existing Excel student. Please share the special price for the Career Development Course.",
+
+        general:
+
+          "Hi ISSA Academy, I would like to know more about your course packages and admission process."
+
+      };
+
+      admissionLinks.forEach(link => {
+
+        const packageName = link.dataset.admission;
+
+        const message = messages[packageName]
+          || messages.general;
+
+        link.href =
+
+          "https://wa.me/" +
+
+          WHATSAPP_NUMBER +
+
+          "?text=" +
+
+          encodeURIComponent(message);
+
+      });
+
+    }
+
+
+    /* =========================================
+       AUTOMATIC OFFER EXPIRY
+    ========================================= */
+
+    function updateOffer() {
+
+      const remaining = OFFER_END - Date.now();
+
+      const offerActive = remaining > 0;
+
+      if (previousOfferStatus !== offerActive) {
+
+        activeElements.forEach(element => {
+
+          element.hidden = !offerActive;
+
+        });
+
+        expiredElements.forEach(element => {
+
+          element.hidden = offerActive;
+
+        });
+
+        updateAdmissionLinks(offerActive);
+
+        previousOfferStatus = offerActive;
+
+      }
+
+      if (!offerActive) {
+
+        if (offerTimer !== null) {
+
+          clearInterval(offerTimer);
+
+          offerTimer = null;
+
+        }
+
+        return;
+
+      }
+
+      const totalSeconds = Math.floor(
+        remaining / 1000
+      );
+
+      const days = Math.floor(
+        totalSeconds / 86400
+      );
+
+      const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+      );
+
+      const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+      );
+
+      const seconds = totalSeconds % 60;
+
+      countdownElements.days.textContent =
+        String(days).padStart(2, "0");
+
+      countdownElements.hours.textContent =
+        String(hours).padStart(2, "0");
+
+      countdownElements.minutes.textContent =
+        String(minutes).padStart(2, "0");
+
+      countdownElements.seconds.textContent =
+        String(seconds).padStart(2, "0");
+
+    }
+
+
+    /* =========================================
+       INITIALIZE OFFER
+    ========================================= */
+
+    updateOffer();
+
+    if (Date.now() < OFFER_END) {
+
+      offerTimer = setInterval(
+        updateOffer,
+        1000
+      );
+
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+
+        if (!document.hidden) {
+
+          updateOffer();
+
+        }
+
+      }
+    );
+
+  })();
+
+</script>
 
 <!-- =========================================
      ORIGINAL PUBLIC RESOURCE CONTROLLER
