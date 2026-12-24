@@ -64,6 +64,38 @@ onAuthStateChanged(auth, async (user) => {
 
 });
 
+const BUNDLE_FALLBACK_COURSES = [
+    "microsoft-excel-mastery-basic-to-advanced",
+    "ms-word-basic-to-advanced",
+    "ms-powerpoint",
+    "ms-outlook"
+];
+
+function getEffectiveCoursePricing(courseData, now = new Date()) {
+    const regularPrice = Number(courseData.price ?? 999);
+    const rawOfferPrice = courseData.offerPrice;
+    const hasOfferPrice = rawOfferPrice !== undefined && rawOfferPrice !== null && rawOfferPrice !== "";
+
+    let offerExpired = false;
+    if (courseData.offerExpiresAt) {
+        const expiryDate = courseData.offerExpiresAt.toDate
+            ? courseData.offerExpiresAt.toDate()
+            : new Date(courseData.offerExpiresAt);
+        offerExpired = Number.isFinite(expiryDate.getTime()) && now > expiryDate;
+    }
+
+    const effectiveOfferPrice = hasOfferPrice && !offerExpired ? Number(rawOfferPrice) : null;
+    const effectivePrice = effectiveOfferPrice ?? regularPrice;
+
+    return {
+        price: regularPrice,
+        offerPrice: effectiveOfferPrice,
+        effectivePrice,
+        offerExpired
+    };
+}
+
+
 /* ==========================================================================
    LOAD COURSES
    ========================================================================== */
@@ -128,12 +160,40 @@ async function loadAllCourses(studentId) {
                 getDocs(query(collection(db, "lessons"), where("courseId", "==", courseId)))
             ]);
 
-            const course = {
-                id: courseId,
-                ...courseData,
-                totalModules: modulesSnap.size || courseData.totalModules || 0,
-                totalLessons: lessonsSnap.size || courseData.totalLessons || 0
-            };
+            const isBundle = courseData.isBundle === true || courseId === "ms-office-complete-bundle";
+const childIds = isBundle
+    ? (Array.isArray(courseData.bundleCourses) && courseData.bundleCourses.length
+        ? courseData.bundleCourses
+        : BUNDLE_FALLBACK_COURSES)
+    : [];
+
+let totalModules = modulesSnap.size || courseData.totalModules || 0;
+let totalLessons = lessonsSnap.size || courseData.totalLessons || 0;
+
+if (isBundle && childIds.length > 0) {
+    const childCounts = await Promise.all(
+        childIds.map(async (childId) => {
+            const [mSnap, lSnap] = await Promise.all([
+                getDocs(query(collection(db, "modules"), where("courseId", "==", childId))),
+                getDocs(query(collection(db, "lessons"), where("courseId", "==", childId)))
+            ]);
+            return { modules: mSnap.size, lessons: lSnap.size };
+        })
+    );
+    totalModules = childCounts.reduce((sum, c) => sum + c.modules, 0);
+    totalLessons = childCounts.reduce((sum, c) => sum + c.lessons, 0);
+}
+
+const pricing = getEffectiveCoursePricing(courseData);
+
+const course = {
+    id: courseId,
+    ...courseData,
+    price: pricing.price,
+    offerPrice: pricing.offerPrice,
+    totalModules,
+    totalLessons
+};
 
             const status = enrollmentMap.get(courseId);
 
@@ -270,52 +330,42 @@ window.enrollInCourse = async function (courseId) {
                 ? courseDocSnap.data()
                 : {};
 
+                const pricing = getEffectiveCoursePricing(courseData);
+
         await addDoc(
-
             collection(db, "enrollments"),
-
             {
-
                 studentId: user.uid,
-
                 studentName:
                     userData.name ||
                     user.displayName ||
                     "Student",
-
                 studentEmail:
                     user.email || "",
-
                 studentMobile:
                     userData.mobile ||
                     userData.phone ||
                     "N/A",
-
                 courseId,
-
                 courseName:
                     courseData.title ||
                     "Selected Course",
-
-                coursePrice:
-                    courseData.price || 999,
-
+                coursePrice: pricing.effectivePrice,
+                originalCoursePrice: pricing.price,
+                isBundleEnrollment:
+                    courseData.isBundle === true ||
+                    courseId === "ms-office-complete-bundle",
                 currency:
                     courseData.currency || "₹",
-
                 approvalStatus: "Pending",
-
                 createdAt: serverTimestamp(),
-
                 enrolledAt: serverTimestamp()
-
             }
-
         );
 
         hideLoader();
 
-        showPaymentModal(courseId);
+        showPaymentModal(courseId, pricing.effectivePrice, courseData.title);
 
     } catch (error) {
 

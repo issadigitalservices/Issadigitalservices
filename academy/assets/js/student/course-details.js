@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* ==========================================================
@@ -170,6 +169,53 @@ const COURSE_CONTENT = {
         finalDescription:
             "മികച്ച CVയും Professional Profileഉം സ്വന്തമായി തയ്യാറാക്കാനുള്ള കഴിവ് ഇന്നുതന്നെ നേടൂ."
 
+    },
+
+
+    /* MS OFFICE COMPLETE BUNDLE */
+
+    "ms-office-complete-bundle": {
+
+        theme: "excel",
+
+        headline:
+            "Excel, Word, PowerPoint, Outlook — 4 Courses in One Bundle!",
+
+        description:
+            "Dec 31, 2026 വരെ Rs. 1,499-ന് 4 കോഴ്‌സുകളും ഒന്നിച്ച് നേടാം. AI workflows, dashboards, documents, presentations, email management എന്നിവ 5 വർഷത്തെ ആക്‌സസോടെ പഠിക്കാം.",
+
+        outcomes: [
+
+            "MS Excel (Basic to Advanced) + AI Module & Dashboards",
+
+            "MS Word (Basic to Advanced) Documents & Reports",
+
+            "MS PowerPoint Presentations & Slide Design",
+
+            "MS Outlook Email, Calendar & Productivity",
+
+            "5-Year Course Access on Mobile & Desktop",
+
+            "Eligible Course Certificates & Practical Workflows"
+
+        ],
+
+        beginnerFAQ: {
+
+            question:
+                "ഈ Bundle-ൽ ഏതൊക്കെ Courses ആണ് ഉൾപ്പെടുന്നത്?",
+
+            answer:
+                "MS Excel, MS Word, MS PowerPoint, MS Outlook എന്നീ 4 കോഴ്‌സുകളും ഇതിൽ ഉൾപ്പെടുന്നു."
+
+        },
+
+        finalHeadline:
+            "4 കോഴ്‌സുകൾ, ഒരു ഓഫർ — Dec 31 വരെ!",
+
+        finalDescription:
+            "ഇന്നുതന്നെ Bundle Enroll ചെയ്ത് 5 വർഷത്തേക്ക് പഠനം ആരംഭിക്കൂ."
+
     }
 
 };
@@ -306,40 +352,60 @@ async function loadCourse(studentId) {
     };
 
 
+    const BUNDLE_FALLBACK_COURSES = [
+
+        "microsoft-excel-mastery-basic-to-advanced",
+
+        "ms-word-basic-to-advanced",
+
+        "ms-powerpoint",
+
+        "ms-outlook"
+
+    ];
+
+    const isBundle =
+        course.isBundle === true ||
+        courseId === "ms-office-complete-bundle";
+
+    const curriculumCourseIds = isBundle
+        ? (Array.isArray(course.bundleCourses) && course.bundleCourses.length
+            ? course.bundleCourses
+            : BUNDLE_FALLBACK_COURSES)
+        : [courseId];
+
     /* Fetch course curriculum and enrollment */
 
     const [
 
-        moduleSnapshot,
+        moduleSnapshots,
 
-        lessonSnapshot,
+        lessonSnapshots,
 
         enrollmentSnapshot
 
     ] = await Promise.all([
 
-        getDocs(
-
-            query(
-
-                collection(db, "modules"),
-
-                where("courseId", "==", courseId)
-
+        Promise.all(
+            curriculumCourseIds.map(id =>
+                getDocs(
+                    query(
+                        collection(db, "modules"),
+                        where("courseId", "==", id)
+                    )
+                )
             )
-
         ),
 
-        getDocs(
-
-            query(
-
-                collection(db, "lessons"),
-
-                where("courseId", "==", courseId)
-
+        Promise.all(
+            curriculumCourseIds.map(id =>
+                getDocs(
+                    query(
+                        collection(db, "lessons"),
+                        where("courseId", "==", id)
+                    )
+                )
             )
-
         ),
 
         getDocs(
@@ -358,10 +424,13 @@ async function loadCourse(studentId) {
 
     ]);
 
+    const moduleDocs = moduleSnapshots.flatMap(snap => snap.docs);
+    const lessonDocs = lessonSnapshots.flatMap(snap => snap.docs);
+
 
     /* Sort modules locally */
 
-    const modules = moduleSnapshot.docs.map(item => ({
+    const modules = moduleDocs.map(item => ({
 
         ...item.data(),
 
@@ -377,7 +446,7 @@ async function loadCourse(studentId) {
 
     /* Sort lessons locally */
 
-    const lessons = lessonSnapshot.docs.map(item => ({
+    const lessons = lessonDocs.map(item => ({
 
         ...item.data(),
 
@@ -570,6 +639,9 @@ function renderComboOffer(enrollments) {
 
     ]);
 
+    const isBundle =
+        courseId === "ms-office-complete-bundle";
+
     const isComboCourse = comboCourses.has(courseId);
 
     const isWordCourse =
@@ -608,7 +680,7 @@ function renderComboOffer(enrollments) {
     // Show promotional offers only when needed
 
     const showCombo =
-        isComboCourse && !alreadyEnrolled;
+        isComboCourse && !isBundle && !alreadyEnrolled;
 
     const showWordAlternative =
         isWordCourse && !alreadyEnrolled;
@@ -631,10 +703,19 @@ function renderComboOffer(enrollments) {
     const offerLabel =
         document.querySelector(".offer-label");
 
-    if (offerLabel && showCombo) {
+    if (offerLabel) {
 
-        offerLabel.textContent =
-            "2 Courses • One Special Price";
+        if (isBundle) {
+
+            offerLabel.textContent =
+                "4 Courses Bundle • Special Offer";
+
+        } else if (showCombo) {
+
+            offerLabel.textContent =
+                "2 Courses • One Special Price";
+
+        }
 
     }
 
@@ -644,10 +725,11 @@ function renderComboOffer(enrollments) {
     const finalPriceNote =
         document.querySelector(".final-price small");
 
-    if (finalPriceNote && showCombo) {
+    if (finalPriceNote && (showCombo || isBundle)) {
 
-        finalPriceNote.textContent =
-            "2 Courses • One-time Payment • 5-Year Access";
+        finalPriceNote.textContent = isBundle
+            ? "4 Courses • One-time Payment • 5-Year Access"
+            : "2 Courses • One-time Payment • 5-Year Access";
 
     }
 
@@ -657,10 +739,11 @@ function renderComboOffer(enrollments) {
     const mobilePriceLabel =
         document.querySelector(".mobile-price-area > small");
 
-    if (mobilePriceLabel && showCombo) {
+    if (mobilePriceLabel && (showCombo || isBundle)) {
 
-        mobilePriceLabel.textContent =
-            "Combo Offer Price";
+        mobilePriceLabel.textContent = isBundle
+            ? "Bundle Offer Price"
+            : "Combo Offer Price";
 
     }
 
@@ -678,13 +761,20 @@ function renderPricing(course) {
 
     );
 
+    const now = Date.now();
+    const expiryMs = course.offerExpiresAt?.toMillis
+        ? course.offerExpiresAt.toMillis()
+        : (course.offerExpiresAt ? new Date(course.offerExpiresAt).getTime() : null);
+    const offerExpired = Number.isFinite(expiryMs) && now > expiryMs;
+
+    const hasOffer =
+        !offerExpired &&
+        course.offerPrice !== undefined &&
+        course.offerPrice !== null &&
+        course.offerPrice !== "";
 
     const sellingPrice = Number(
-
-        course.offerPrice ||
-        course.price ||
-        0
-
+        hasOffer ? course.offerPrice : course.price || 0
     );
 
 

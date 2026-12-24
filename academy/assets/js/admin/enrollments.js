@@ -1351,6 +1351,89 @@ currency: wordCourse.currency || "INR",
 }
 
 
+/* ==========================================================================
+   BUNDLE COURSE EXPANSION
+   ========================================================================== */
+
+const BUNDLE_FALLBACK_COURSES = [
+    "microsoft-excel-mastery-basic-to-advanced",
+    "ms-word-basic-to-advanced",
+    "ms-powerpoint",
+    "ms-outlook"
+];
+
+async function expandBundleEnrollments(batch, sourceEnrollment, expiresAt) {
+    const courseId = sourceEnrollment.courseId;
+    if (!courseId || !sourceEnrollment.studentId) return 0;
+
+    const courseSnap = await getDoc(doc(db, "courses", courseId));
+    if (!courseSnap.exists()) return 0;
+
+    const courseData = courseSnap.data();
+    const isBundle = courseData.isBundle === true || courseId === "ms-office-complete-bundle";
+    if (!isBundle) return 0;
+
+    const childCourseIds = Array.isArray(courseData.bundleCourses) && courseData.bundleCourses.length > 0
+        ? courseData.bundleCourses
+        : BUNDLE_FALLBACK_COURSES;
+
+    let provisioned = 0;
+
+    for (const childCourseId of childCourseIds) {
+        if (!childCourseId || childCourseId === courseId) continue;
+
+        const existingSnap = await getDocs(
+            query(
+                collection(db, "enrollments"),
+                where("studentId", "==", sourceEnrollment.studentId),
+                where("courseId", "==", childCourseId)
+            )
+        );
+
+        const childCourseSnap = await getDoc(doc(db, "courses", childCourseId));
+        const childCourseTitle = childCourseSnap.exists()
+            ? (childCourseSnap.data().title || childCourseId)
+            : childCourseId;
+
+        const childPayload = {
+            studentId: sourceEnrollment.studentId,
+            studentName: sourceEnrollment.studentName || "",
+            studentEmail: sourceEnrollment.studentEmail || "",
+            studentMobile: sourceEnrollment.studentMobile || "",
+            courseId: childCourseId,
+            courseName: childCourseTitle,
+            coursePrice: 0,
+            price: 0,
+            currency: childCourseSnap.exists() ? (childCourseSnap.data().currency || "INR") : "INR",
+            enrollmentType: "Bundle Included",
+            sourceBundleCourseId: courseId,
+            paymentStatus: "Not Required",
+            paymentMethod: "Bundle",
+            approvalStatus: "Approved",
+            accessGranted: true,
+            approvedBy: auth.currentUser.uid,
+            approvedAt: serverTimestamp(),
+            expiresAt: expiresAt,
+            allowedModules: []
+        };
+
+        if (!existingSnap.empty) {
+            batch.update(existingSnap.docs[0].ref, childPayload);
+        } else {
+            const deterministicId = `bundle-${sourceEnrollment.studentId}-${childCourseId}`;
+            batch.set(doc(db, "enrollments", deterministicId), {
+                ...childPayload,
+                progress: 0,
+                createdAt: serverTimestamp()
+            });
+        }
+
+        provisioned++;
+    }
+
+    return provisioned;
+}
+
 /* ==========================================================
    GRANT BONUS TO EXISTING STUDENTS
    ========================================================== */
@@ -1686,46 +1769,37 @@ bonusProcessing = true;
 
         );
 
+        const bundledCount = await expandBundleEnrollments(
+            batch,
+            enrollment,
+            expiresAt
+        );
+
 
         // Save both changes together
 
         await batch.commit();
 
-
-        // Display approval result
-
-        if (bonusResult === "granted") {
-
+        if (bundledCount > 0) {
             showToast(
-
+                `Enrollment Approved + ${bundledCount} Bundle Courses Unlocked!`
+            );
+        } else if (bonusResult === "granted") {
+            showToast(
                 "Enrollment Approved + FREE MS Word Access Granted!"
-
             );
-
         } else if (bonusResult === "already-enrolled") {
-
             showToast(
-
                 "Enrollment Approved. Student already has Word access."
-
             );
-
         } else if (bonusResult === "manual-review") {
-
             showToast(
-
                 "Enrollment Approved. Existing Word record requires review."
-
             );
-
         } else {
-
             showToast(
-
                 "Enrollment Approved (5-Year Access Granted)."
-
             );
-
         }
 
         selectedEnrollmentId = null;

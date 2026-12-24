@@ -31,6 +31,7 @@ import {
    ========================================================================== */
 
 const WHATSAPP_NUMBER = "919746431460";
+const BUNDLE_COURSE_ID = "ms-office-complete-bundle";
 
 /* ==========================================================================
    DOM
@@ -147,6 +148,48 @@ async function loadStudent() {
 }
 
 /* ==========================================================================
+   PRICING & EXPIRATION HELPERS
+   ========================================================================== */
+
+function getActiveOfferPrice(courseData, now = Date.now()) {
+    const regularPrice = Number(courseData?.price ?? 0);
+    const rawOffer = courseData?.offerPrice;
+    const hasOffer =
+        rawOffer !== undefined &&
+        rawOffer !== null &&
+        rawOffer !== "";
+
+    if (!hasOffer) {
+        return {
+            regularPrice,
+            sellingPrice: regularPrice,
+            offerExpired: false
+        };
+    }
+
+    let offerExpired = false;
+    if (courseData.offerExpiresAt) {
+        const expiryMs = typeof courseData.offerExpiresAt?.toMillis === "function"
+            ? courseData.offerExpiresAt.toMillis()
+            : new Date(courseData.offerExpiresAt).getTime();
+        offerExpired = Number.isFinite(expiryMs) && now > expiryMs;
+    }
+
+    const offerNum = Number(rawOffer);
+    const validOffer = !offerExpired && Number.isFinite(offerNum) && offerNum >= 0;
+
+    return {
+        regularPrice,
+        sellingPrice: validOffer ? offerNum : regularPrice,
+        offerExpired
+    };
+}
+
+function isBundleCourse(courseData) {
+    return courseData?.isBundle === true || courseId === BUNDLE_COURSE_ID;
+}
+
+/* ==========================================================================
    COURSE
    ========================================================================== */
 
@@ -166,50 +209,47 @@ async function loadCourse() {
     course = snap.data();
 
     if (courseThumbnail) {
-    courseThumbnail.src =
-        course.thumbnail || "../assets/images/Issa-Logo.png";
+        courseThumbnail.src =
+            course.thumbnail || "../assets/images/Issa-Logo.png";
 
-    courseThumbnail.alt = course.title || "Course";
+        courseThumbnail.alt = course.title || "Course";
 
-    courseThumbnail.onerror = function () {
-        this.onerror = null;
-        this.src = "../assets/images/Issa-Logo.png";
-    };
-}
+        courseThumbnail.onerror = function () {
+            this.onerror = null;
+            this.src = "../assets/images/Issa-Logo.png";
+        };
+    }
 
     if (courseTitle) {
         courseTitle.textContent = course.title;
     }
 
     if (courseCategory) {
-        courseCategory.textContent = course.categoryId || "";
+        courseCategory.textContent = isBundleCourse(course)
+            ? "Complete Bundle"
+            : (course.categoryId || "");
     }
 
     if (courseDescription) {
-        courseDescription.textContent = course.description || "";
+        courseDescription.textContent =
+            course.description || course.shortDescription || "";
     }
 
     const currency = course.currency || "INR";
-const regularPrice = Number(course.price || 0);
-const sellingPrice = Number(
-    course.offerPrice || course.price || 0
-);
+    const { regularPrice, sellingPrice } = getActiveOfferPrice(course);
 
-if (coursePrice) {
-    coursePrice.textContent =
-        `${currency} ${sellingPrice}`;
-}
-
-if (originalPrice) {
-    if (regularPrice > sellingPrice) {
-        originalPrice.textContent =
-            `${currency} ${regularPrice}`;
-
-        originalPrice.style.display = "";
-    } else {
-        originalPrice.style.display = "none";
+    if (coursePrice) {
+        coursePrice.textContent = `${currency} ${sellingPrice}`;
     }
-}
+
+    if (originalPrice) {
+        if (regularPrice > sellingPrice) {
+            originalPrice.textContent = `${currency} ${regularPrice}`;
+            originalPrice.style.display = "";
+        } else {
+            originalPrice.style.display = "none";
+        }
+    }
 }
 
 /* ==========================================================================
@@ -238,7 +278,9 @@ async function checkEnrollment() {
 
     if (snapshot.empty) {
         enrollmentStatus.textContent = "Not Enrolled";
-        statusMessage.textContent = "You are not enrolled in this course.";
+        statusMessage.textContent = isBundleCourse(course)
+            ? "You are not enrolled in this 4-course bundle yet."
+            : "You are not enrolled in this course.";
         instructionText.textContent = "Click Continue to WhatsApp to submit your enrollment request.";
 
         if (dashboardBtn) dashboardBtn.classList.add("hidden");
@@ -257,9 +299,8 @@ async function checkEnrollment() {
 
     enrollment = snapshot.docs[0].data();
 
-    // Handle Expiration logic if approved
     const now = new Date();
-    const expiresAtDate = enrollment.expiresAt ? enrollment.expiresAt.toDate() : null;
+    const expiresAtDate = enrollment.expiresAt?.toDate ? enrollment.expiresAt.toDate() : null;
     const isExpired = expiresAtDate && now > expiresAtDate;
 
     switch (enrollment.approvalStatus) {
@@ -278,7 +319,6 @@ async function checkEnrollment() {
 
         case "Approved":
             if (isExpired) {
-                // ❌ Course Access Has Expired (1 year limit reached)
                 enrollmentStatus.textContent = "Access Expired";
                 statusMessage.textContent = `Your course access expired on ${expiresAtDate.toLocaleDateString()}.`;
                 instructionText.textContent = "Please contact support to renew your enrollment access.";
@@ -294,13 +334,12 @@ async function checkEnrollment() {
                     `;
                 }
             } else {
-                // ✅ Active Access
                 enrollmentStatus.textContent = "Approved";
-                
-                const validUntilText = expiresAtDate 
-                    ? ` (Access valid until ${expiresAtDate.toLocaleDateString()})` 
+
+                const validUntilText = expiresAtDate
+                    ? ` (Access valid until ${expiresAtDate.toLocaleDateString()})`
                     : "";
-                
+
                 statusMessage.textContent = `Your enrollment has been approved.${validUntilText}`;
                 instructionText.textContent = "You can now start learning.";
 
@@ -333,7 +372,7 @@ async function checkEnrollment() {
 if (enrollBtn) {
     enrollBtn.addEventListener("click", async () => {
         const now = new Date();
-        const expiresAtDate = enrollment?.expiresAt ? enrollment.expiresAt.toDate() : null;
+        const expiresAtDate = enrollment?.expiresAt?.toDate ? enrollment.expiresAt.toDate() : null;
         const isExpired = expiresAtDate && now > expiresAtDate;
 
         if (enrollment && enrollment.approvalStatus === "Approved" && !isExpired) {
@@ -367,7 +406,6 @@ if (enrollBtn) {
                 )
             );
 
-            // If enrollment exists, isn't approved, or isn't expired
             if (!existing.empty && !isExpired) {
                 hideLoader();
                 showToast(
@@ -376,7 +414,9 @@ if (enrollBtn) {
                 return;
             }
 
-            // Standard enrollment submission
+            const { regularPrice, sellingPrice } = getActiveOfferPrice(course);
+            const bundleFlag = isBundleCourse(course);
+
             if (existing.empty) {
                 await addDoc(
                     collection(
@@ -390,10 +430,9 @@ if (enrollBtn) {
                         studentMobile: student.mobile,
                         courseId: courseId,
                         courseName: course.title,
-                        coursePrice:
-                            course.offerPrice ||
-                            course.price ||
-                            0,
+                        coursePrice: sellingPrice,
+                        originalCoursePrice: regularPrice,
+                        isBundleEnrollment: bundleFlag,
                         currency:
                             course.currency ||
                             "INR",
@@ -412,13 +451,13 @@ if (enrollBtn) {
 
             const message = `Hello,
 
-I would like to ${isExpired ? "renew my access for" : "enroll in"} the following course.
+I would like to ${isExpired ? "renew my access for" : "enroll in"} the following ${bundleFlag ? "bundle" : "course"}.
 
 Course:
 ${course.title}
 
 Price:
-${course.currency || "INR"} ${course.offerPrice || course.price || 0}
+${course.currency || "INR"} ${sellingPrice}
 
 Student Name:
 ${student.name}

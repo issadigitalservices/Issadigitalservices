@@ -124,13 +124,20 @@ function renderCourses() {
 const categoryNames = {
     excel: "Microsoft Excel",
     word: "Microsoft Word",
-    powerpoint: "PowerPoint",
+    powerpoint: "Microsoft PowerPoint",
+    outlook: "Microsoft Outlook",
+    "office-productivity": "Office Productivity",
+    "career-development": "Career Development",
+    bundle: "Complete Bundle",
     tally: "Tally",
     accounting: "Accounting"
 };
 
+const rawCategory = (course.categoryId || course.category || "").toString().trim();
+const normalizedKey = rawCategory.toLowerCase().replace(/\s+/g, "-");
+
 card.querySelector(".course-category").textContent =
-    categoryNames[course.categoryId] || course.categoryId;
+    categoryNames[normalizedKey] || course.category || rawCategory || "Uncategorized";
 
     card.querySelector(".modules").textContent =
     course.totalModules || 0;
