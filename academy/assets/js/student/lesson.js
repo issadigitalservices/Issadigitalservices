@@ -39,7 +39,8 @@ import {
    DOM
    ========================================================================== */
 
-const lessonTitle = document.getElementById("lessonTitle");
+const courseName = document.getElementById("courseName");
+   const lessonTitle = document.getElementById("lessonTitle");
 const headerModuleTitle = document.getElementById("moduleTitle");
 const lessonVideo = document.getElementById("lessonVideo");
 const lessonDescription = document.getElementById("lessonDescription");
@@ -160,6 +161,12 @@ async function loadLesson() {
         showToast("Course not found.", "error");
         return;
     }
+
+    const resolvedCourseTitle = course.title || course.name || "Course";
+if (courseName) {
+    courseName.textContent = resolvedCourseTitle;
+}
+document.title = `${lesson.title || "Lesson"} | ${resolvedCourseTitle} | ISSA Academy`;
 
     moduleExamRequired = course.moduleExamRequired ?? isExcelCourse;
 
