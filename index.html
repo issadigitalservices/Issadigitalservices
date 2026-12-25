@@ -11,18 +11,18 @@
     gtag('config', 'G-YGEEY0QX0Y');
   </script>
   <meta name="google-site-verification" content="AR5t1Mg7u4S-Shm94R9An4yiA8l3UoWwPFOBrheWRpM" />
-<meta name="google-adsense-account" content="ca-pub-2400859869057788">
+  <meta name="google-adsense-account" content="ca-pub-2400859869057788">
 
   <meta charset="UTF-8" />
-  <meta name="description" content="ISSA Digital Services provides ATS Resume Writing, Microsoft Excel Mastery Course, Website Development and Mobile App Development services.">
-  <meta property="og:title" content="ISSA Digital Services | Skill Advancement & Professional Services" />
-  <meta property="og:description" content="Advance your career with ATS Resume Writing, Microsoft Excel Mastery, Website Development, and Mobile App Development from ISSA Digital Services.">
+  <meta name="description" content="ISSA Digital Services & ISSA Academy provide Microsoft Office with AI courses, ATS Resume Writing, Website Development, and Mobile App Development services.">
+  <meta property="og:title" content="ISSA Digital Services | Courses & Digital Solutions" />
+  <meta property="og:description" content="Master Microsoft Office with AI at ISSA Academy, or get professional ATS Resume Writing, Website Development, and Mobile App Development from ISSA Digital Services.">
   <meta property="og:image" content="https://www.issadigitalservices.com/academy/assets/images/Issa-Logo.png"/>
   <meta property="og:url" content="https://www.issadigitalservices.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ISSA Digital Services" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISSA Digital Services | Skill Advancement & Professional Services</title>
+  <title>ISSA Digital Services | ISSA Academy Courses & Digital Solutions</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -41,7 +41,7 @@
       --border-color: #cbd5e1;     /* Professional Crisp Border */
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-      --shadow-lg: 0 20px 35px -10px rgba(37, 99, 235, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.05); 
+      --shadow-lg: 0 20px 35px -10px rgba(37, 99, 235, 0.15), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
       --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -123,8 +123,34 @@
       box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
     }
 
+    /* Outline Button Style */
+    .btn-outline {
+      background-color: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: white;
+      padding: 0.45rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: white;
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      padding: 0.48rem 1rem;
+      font-size: 0.875rem;
+    }
+
     .section {
       padding: 4rem 0;
+    }
+
+    .section-alt {
+      background-color: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .section-title {
@@ -141,12 +167,14 @@
     .section-title p {
       font-size: 1rem;
       color: var(--text-light);
+      max-width: 650px;
+      margin: 0 auto;
     }
 
     .section-title::after {
       content: '';
       display: block;
-      width: 200px;
+      width: 140px;
       height: 3px;
       background: var(--primary-color);
       margin: 1rem auto 0;
@@ -165,9 +193,11 @@
 
     .header-container {
       display: flex;
-      justify-content: flex-start;
+      justify-content: space-between;
       align-items: center;
-      padding: 0.75rem 1rem;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -183,9 +213,9 @@
     }
 
     .logo-text h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: white;
-      margin-bottom: 0.1rem;
+      margin-bottom: 0.05rem;
     }
 
     .logo-text p {
@@ -193,11 +223,35 @@
       color: #94a3b8;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
     /* Hero Section */
     .hero {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: white;
-      padding: 4rem 0;
+      padding: 4.5rem 0;
       position: relative;
     }
 
@@ -210,20 +264,33 @@
 
     .hero-left {
       flex: 1;
+      max-width: 780px;
       text-align: left;
     }
 
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
     .hero h1 {
-      font-size: 2.5rem;
+      font-size: 2.55rem;
       line-height: 1.2;
       margin-bottom: 1rem;
       color: white;
     }
 
     .hero p {
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-      opacity: 0.9;
+      font-size: 1.08rem;
+      margin-bottom: 1.75rem;
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .hero-buttons {
@@ -232,48 +299,140 @@
       flex-wrap: wrap;
     }
 
-    .hero-right {
-      flex: 1;
+    .hero-btn-light {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .hero-btn-light:hover {
+      background-color: #f1f5f9;
+      color: var(--primary-dark);
+    }
+
+    /* Bundle Spotlight Card */
+    .bundle-banner {
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-lg);
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
     }
 
-    .hero-right img {
-      max-width: 100%;
-      width: 420px;
-      animation: float 4s ease-in-out infinite;
+    .bundle-info {
+      flex: 1;
+      min-width: 260px;
     }
 
-    @keyframes float {
-      0% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0); }
+    .bundle-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
-    /* Services Section */
-    .services-grid {
+    .bundle-info h3 {
+      color: #ffffff;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bundle-info p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 0.75rem;
+    }
+
+    .bundle-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .bundle-perks span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .bundle-cta {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      min-width: 220px;
+    }
+
+    .bundle-price {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .bundle-validity {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0.35rem 0 1rem;
+    }
+
+    .bundle-cta .btn {
+      width: 100%;
+      background-color: #ffffff;
+      color: #065f46;
+    }
+
+    .bundle-cta .btn:hover {
+      background-color: #f1f5f9;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Courses & Services Grids */
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .cards-grid-3 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.75rem;
     }
 
-    /* Enhanced Service Card Styling */
+    /* Enhanced Card Styling */
     .service-card {
       background: var(--card-bg);
       border-radius: 16px;
       overflow: hidden;
-      border: 4px solid var(--primary-color);
+      border: 3px solid var(--primary-color);
       box-shadow: var(--shadow);
       transition: var(--transition);
       display: flex;
       flex-direction: column;
     }
 
+    .service-card.course-card {
+      border-color: var(--secondary-color);
+    }
+
     .service-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-lg);
-      border-color: var(--primary-color);
     }
 
     .service-icon {
@@ -283,6 +442,10 @@
       display: flex;
       align-items: center;
       gap: 0.85rem;
+    }
+
+    .service-card.course-card .service-icon {
+      background: linear-gradient(135deg, var(--secondary-color), var(--secondary-dark));
     }
 
     .service-icon i {
@@ -326,29 +489,61 @@
     .service-features li i {
       color: var(--secondary-color);
       font-size: 0.85rem;
+      flex-shrink: 0;
     }
 
     .service-content .btn {
       width: 100%;
-      background-color: var(--secondary-color);
       margin-top: auto;
     }
 
-    .service-content .btn:hover {
+    .service-card:not(.course-card) .service-content .btn {
+      background-color: var(--primary-color);
+    }
+
+    .service-card:not(.course-card) .service-content .btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .service-card.course-card .service-content .btn {
+      background-color: var(--secondary-color);
+    }
+
+    .service-card.course-card .service-content .btn:hover {
       background-color: var(--secondary-dark);
     }
 
-    /* About Section */
-    .about-content {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
+    /* Why Choose Grid */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
     }
 
-    .about-text p {
-      margin-bottom: 1rem;
-      font-size: 1rem;
-      color: var(--text-color);
+    .trust-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .trust-box i {
+      font-size: 1.75rem;
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+    }
+
+    .trust-box h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .trust-box p {
+      font-size: 0.88rem;
+      color: var(--text-light);
     }
 
     /* Contact Section */
@@ -421,12 +616,36 @@
       transform: translateY(-3px);
     }
 
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      background-color: #25D366;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.5);
+    }
+
     /* Footer */
     footer {
       background-color: var(--dark-color);
       color: #94a3b8;
       padding: 3rem 0 1.5rem;
-      margin-top: 4rem;
+      margin-top: 2rem;
     }
 
     .footer-content {
@@ -523,6 +742,10 @@
 
     /* Responsive Queries */
     @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
       .hero-container {
         flex-direction: column;
         text-align: center;
@@ -540,13 +763,30 @@
         justify-content: center;
       }
 
-      .hero-right img {
-        width: 280px;
+      .bundle-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .bundle-perks {
+        justify-content: center;
+      }
+
+      .bundle-cta {
+        width: 100%;
       }
     }
 
     @media (min-width: 768px) {
-      .services-grid {
+      .cards-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cards-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .trust-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -557,7 +797,11 @@
     }
 
     @media (min-width: 1024px) {
-      .services-grid {
+      .cards-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .trust-grid {
         grid-template-columns: repeat(4, 1fr);
       }
     }
@@ -569,60 +813,155 @@
     <div class="spinner"></div>
   </div>
 
+  <!-- Header -->
   <header>
     <div class="header-container container">
-      <a href="#home" class="logo"> 
-        <img src="academy/assets/images/Issa-Logo.png" alt="ISSA Digital Services Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"> 
-        <span style="display:none; background: var(--primary-color); color: white; padding: 10px; border-radius: 50%; font-weight: bold; width: 40px; height: 40px; text-align: center; line-height: 20px;">IS</span> 
+      <a href="#home" class="logo">
+        <img src="academy/assets/images/Issa-Logo.png" alt="ISSA Digital Services Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none; background: var(--primary-color); color: white; padding: 10px; border-radius: 50%; font-weight: bold; width: 40px; height: 40px; text-align: center; line-height: 20px;">IS</span>
         <div class="logo-text">
           <h1>ISSA Digital Services</h1>
           <p>Innovative Services for Skill Advancement</p>
         </div>
       </a>
+
+      <ul class="nav-links">
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="/academy/student/login.html" class="btn btn-outline">Login</a>
+        <a href="/academy/student/register.html" class="btn btn-secondary btn-sm">Register</a>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="container hero-container">
         <div class="hero-left">
-          <h1>Build Your Career with Professional Digital Solutions</h1>
+          <span class="hero-badge">ISSA Academy &amp; Digital Solutions</span>
+          <h1>Build Your Career with Practical Courses &amp; Digital Solutions</h1>
+          <p>Master Microsoft Office with AI through recorded classes and 1-on-1 support, or grow your career and business with ATS CV Writing, Website Development, and Mobile App Development.</p>
           <div class="hero-buttons">
-            <a href="#services" class="btn">Explore Services</a>
-            <a href="academy/excel.html" class="btn btn-secondary">Explore Excel Mastery Course</a>
-            <a href="/academy/student/login.html" class="btn btn-secondary">Login</a>
-            <a href="/academy/student/register.html" class="btn btn-secondary">Register</a>
+            <a href="#courses" class="btn btn-secondary"><i class="fas fa-graduation-cap"></i> Explore Courses (ISSA Academy)</a>
+            <a href="#services" class="btn hero-btn-light"><i class="fas fa-briefcase"></i> Explore Digital Services</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <!-- Courses Section (ISSA Academy) -->
+    <section class="section" id="courses">
       <div class="container">
         <div class="section-title">
-          <h2>Our Services</h2>
+          <h2>Featured Courses — ISSA Academy</h2>
+          <p>Self-paced recorded video courses with practice files, 1-on-1 doubt support, and completion certificates.</p>
         </div>
-        
-        <div class="services-grid">
 
-          <!-- Card 1: Excel Mastery -->
-          <div class="service-card">
+        <!-- 4-Course Bundle Spotlight -->
+        <div class="bundle-banner">
+          <div class="bundle-info">
+            <span class="bundle-tag">Limited-Time Bundle Offer</span>
+            <h3>4-Course Microsoft Office Mastery Bundle</h3>
+            <p>Get complete access to MS Excel with AI Integration, MS Word, MS PowerPoint, and MS Outlook in one package.</p>
+            <div class="bundle-perks">
+              <span><i class="fas fa-check-circle"></i> Recorded Classes</span>
+              <span><i class="fas fa-check-circle"></i> 5-Year Access</span>
+              <span><i class="fas fa-check-circle"></i> 1-on-1 Doubt Support</span>
+              <span><i class="fas fa-check-circle"></i> Completion Certificate</span>
+            </div>
+          </div>
+          <div class="bundle-cta">
+            <div class="bundle-price">₹1,499</div>
+            <div class="bundle-validity">Offer valid through Dec 31, 2026</div>
+            <a href="academy/bundle.html" class="btn"><i class="fas fa-arrow-right"></i> Bundle Details</a>
+          </div>
+        </div>
+
+        <!-- Individual Course Cards -->
+        <div class="cards-grid-4">
+          <div class="service-card course-card">
             <div class="service-icon">
               <i class="fas fa-file-excel"></i>
-              <h3>Excel Mastery Class</h3>
+              <h3>MS Excel with AI</h3>
             </div>
             <div class="service-content">
               <ul class="service-features">
                 <li><i class="fas fa-check-circle"></i> Beginner to Advanced</li>
-                <li><i class="fas fa-check-circle"></i> Recorded Classes</li>
-                <li><i class="fas fa-check-circle"></i> Practice Files</li>
-                <li><i class="fas fa-check-circle"></i> Certificate Included</li>
+                <li><i class="fas fa-check-circle"></i> AI in Excel Module</li>
+                <li><i class="fas fa-check-circle"></i> Practice Files Included</li>
+                <li><i class="fas fa-check-circle"></i> Completion Certificate</li>
               </ul>
-              <a href="academy/excel.html" class="btn">Enroll Now</a>
+              <a href="academy/excel.html" class="btn">Course Details</a>
             </div>
           </div>
 
-          <!-- Card 2: CV Writing -->
+          <div class="service-card course-card">
+            <div class="service-icon">
+              <i class="fas fa-file-word"></i>
+              <h3>MS Word Mastery</h3>
+            </div>
+            <div class="service-content">
+              <ul class="service-features">
+                <li><i class="fas fa-check-circle"></i> Formatting &amp; Layouts</li>
+                <li><i class="fas fa-check-circle"></i> Reports &amp; Mail Merge</li>
+                <li><i class="fas fa-check-circle"></i> Recorded Step-by-Step</li>
+                <li><i class="fas fa-check-circle"></i> Completion Certificate</li>
+              </ul>
+              <a href="academy/word.html" class="btn">Course Details</a>
+            </div>
+          </div>
+
+          <div class="service-card course-card">
+            <div class="service-icon">
+              <i class="fas fa-file-powerpoint"></i>
+              <h3>MS PowerPoint</h3>
+            </div>
+            <div class="service-content">
+              <ul class="service-features">
+                <li><i class="fas fa-check-circle"></i> Basic to Advanced</li>
+                <li><i class="fas fa-check-circle"></i> Slide Master &amp; Morph</li>
+                <li><i class="fas fa-check-circle"></i> AI Presentation Tools</li>
+                <li><i class="fas fa-check-circle"></i> Completion Certificate</li>
+              </ul>
+              <a href="academy/powerpoint.html" class="btn">Course Details</a>
+            </div>
+          </div>
+
+          <div class="service-card course-card">
+            <div class="service-icon">
+              <i class="fas fa-envelope-open-text"></i>
+              <h3>MS Outlook</h3>
+            </div>
+            <div class="service-content">
+              <ul class="service-features">
+                <li><i class="fas fa-check-circle"></i> Email Productivity</li>
+                <li><i class="fas fa-check-circle"></i> Calendar &amp; Scheduling</li>
+                <li><i class="fas fa-check-circle"></i> Rules &amp; Automation</li>
+                <li><i class="fas fa-check-circle"></i> Completion Certificate</li>
+              </ul>
+              <a href="academy/outlook.html" class="btn">Course Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Services Section -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Digital Services</h2>
+          <p>Custom career documents, responsive websites, and mobile applications built for professionals and businesses.</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <!-- Card 1: CV Writing -->
           <div class="service-card">
             <div class="service-icon">
               <i class="fas fa-file-alt"></i>
@@ -631,15 +970,15 @@
             <div class="service-content">
               <ul class="service-features">
                 <li><i class="fas fa-check-circle"></i> ATS Friendly CV</li>
-                <li><i class="fas fa-check-circle"></i> Professional Design</li>
-                <li><i class="fas fa-check-circle"></i> Word & PDF Format</li>
+                <li><i class="fas fa-check-circle"></i> Cover Letter &amp; LinkedIn</li>
+                <li><i class="fas fa-check-circle"></i> Word &amp; PDF Format</li>
                 <li><i class="fas fa-check-circle"></i> Fast Delivery</li>
               </ul>
               <a href="/website/cv.html" class="btn">Order Now</a>
             </div>
           </div>
-           
-          <!-- Card 3: Website Development -->
+
+          <!-- Card 2: Website Development -->
           <div class="service-card">
             <div class="service-icon">
               <i class="fas fa-laptop-code"></i>
@@ -656,7 +995,7 @@
             </div>
           </div>
 
-          <!-- Card 4: App Development -->
+          <!-- Card 3: App Development -->
           <div class="service-card">
             <div class="service-icon">
               <i class="fas fa-mobile-screen-button"></i>
@@ -676,25 +1015,45 @@
       </div>
     </section>
 
+    <!-- Why Choose Us -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-title">
           <h2>Why Choose ISSA Digital Services</h2>
+          <p>Practical training for students and reliable digital delivery for clients.</p>
         </div>
-        <div class="about-content">
-          <div class="about-text">
-            <p>ISSA Digital Services helps students, job seekers, and professionals through ATS Resume Writing, Microsoft Excel Mastery Training, Website Development, and Mobile App Development. Our goal is to provide practical digital solutions that help you build your career and business.</p>
-            <a href="#contact" class="btn" style="margin-top: 1rem;">Need More Details</a>
+
+        <div class="trust-grid">
+          <div class="trust-box">
+            <i class="fas fa-video"></i>
+            <h4>Structured Recorded Lessons</h4>
+            <p>Learn at your own pace with clear step-by-step modules and real-world practice files.</p>
+          </div>
+          <div class="trust-box">
+            <i class="fas fa-headset"></i>
+            <h4>1-on-1 Doubt Support</h4>
+            <p>Direct WhatsApp support whenever you get stuck in a lesson or need project guidance.</p>
+          </div>
+          <div class="trust-box">
+            <i class="fas fa-certificate"></i>
+            <h4>Verified Certificates</h4>
+            <p>Receive QR-verified completion certificates after finishing your ISSA Academy courses.</p>
+          </div>
+          <div class="trust-box">
+            <i class="fas fa-bolt"></i>
+            <h4>Fast Custom Delivery</h4>
+            <p>Professional ATS resumes, websites, and Android apps tailored to your exact requirements.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-title">
           <h2>Contact Us</h2>
-          <p>Send us your details via WhatsApp for inquiries</p>
+          <p>Send us your details via WhatsApp for course enrollments or service inquiries</p>
         </div>
 
         <div class="contact-form">
@@ -710,11 +1069,13 @@
             </div>
 
             <div class="form-group">
-              <label for="service">Service Interested In</label>
+              <label for="service">Course or Service Interested In</label>
               <select id="service" class="form-control" required>
-                <option value="" disabled selected>-- Select a service --</option>
+                <option value="" disabled selected>-- Select an option --</option>
+                <option value="4-Course Office Mastery Bundle (₹1,499)">4-Course Office Mastery Bundle (₹1,499)</option>
+                <option value="MS Excel with AI Course">MS Excel with AI Course</option>
+                <option value="MS Word / PowerPoint / Outlook Course">MS Word / PowerPoint / Outlook Course</option>
                 <option value="CV Writing (ATS/Professional)">CV Writing (ATS/Professional)</option>
-                <option value="Excel Mastery Class">Excel Mastery Class</option>              
                 <option value="Website Development">Website Development</option>
                 <option value="App Development">App Development</option>
                 <option value="General Enquiry">General Enquiry</option>
@@ -726,7 +1087,7 @@
               <textarea id="message" class="form-control" placeholder="Tell us more about your needs..."></textarea>
             </div>
 
-            <button type="submit" class="btn" style="width: 100%; background-color: #25D366;"> 
+            <button type="submit" class="btn" style="width: 100%; background-color: #25D366;">
               <i class="fab fa-whatsapp"></i> Send via WhatsApp
             </button>
           </form>
@@ -750,12 +1111,17 @@
     </section>
   </main>
 
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919746431460" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
   <footer>
     <div class="container">
       <div class="footer-content">
         <div class="footer-column">
           <h3>ISSA Digital Services</h3>
-          <p>Your trusted partner for ATS Resume Writing, Microsoft Excel Mastery, Website Development, and Mobile App Development.</p>
+          <p>Your trusted partner for ISSA Academy Microsoft Office &amp; AI courses, ATS Resume Writing, Website Development, and Mobile App Development.</p>
         </div>
 
         <div class="footer-column">
@@ -802,7 +1168,7 @@
       }
 
       const whatsappNumber = '919746431460';
-      let whatsappMessage = `Hi ISSA Digital Services,\n\nI'm interested in the *${service}* service/class.\n\n*Name:* ${name}\n*Phone:* ${phone}\n`;
+      let whatsappMessage = `Hi ISSA Digital Services,\n\nI'm interested in the *${service}*.\n\n*Name:* ${name}\n*Phone:* ${phone}\n`;
 
       if (message) {
         whatsappMessage += `\n*Details:* ${message}`;
@@ -834,10 +1200,10 @@
     const loader = document.getElementById('loader-overlay');
 
     function showLoader() {
-        if(loader) loader.classList.add('show');
+        if (loader) loader.classList.add('show');
     }
     function hideLoader() {
-        if(loader) loader.classList.remove('show');
+        if (loader) loader.classList.remove('show');
     }
 
     document.querySelectorAll('a[href]').forEach(link => {
@@ -849,11 +1215,11 @@
                 const isInternalPageLink = !href.startsWith('http') && !href.startsWith('//') && href.includes('.html');
 
                 if (isInternalPageLink || !href.startsWith('http')) {
-                        e.preventDefault();
-                        showLoader();
-                        setTimeout(() => {
-                            window.location.href = href;
-                        }, 150);
+                    e.preventDefault();
+                    showLoader();
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 150);
                 }
             });
         }

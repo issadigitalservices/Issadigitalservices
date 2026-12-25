@@ -5,13 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Learn Microsoft Excel with AI, Microsoft Word, CV Creation, LinkedIn Profile Setup and Cover Letter Preparation in Malayalam with ISSA Academy. Explore our courses and free learning resources.">
+  <meta name="description" content="Learn Microsoft Excel with AI, Microsoft Word, PowerPoint, Outlook, CV Creation, LinkedIn Profile Setup and Cover Letter Preparation in Malayalam with ISSA Academy. Explore our courses and free learning resources.">
 
-  <title>Online Courses & Free Resources | ISSA Academy</title>
+  <title>Online Courses &amp; Free Resources | ISSA Academy</title>
 
   <link rel="icon" href="assets/images/Issa-Logo.png">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
 
@@ -38,6 +39,7 @@
 
     body {
       margin: 0;
+      font-family: 'Poppins', 'Noto Sans Malayalam', sans-serif;
     }
 
     .resources-page {
@@ -121,6 +123,9 @@
       background: #0b1736;
       border-bottom: 1px solid rgba(255,255,255,.1);
       padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 200;
     }
 
     .academy-nav-inner {
@@ -128,6 +133,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      flex-wrap: wrap;
     }
 
     .academy-brand {
@@ -161,7 +167,8 @@
     .academy-nav-links {
       display: flex;
       align-items: center;
-      gap: 25px;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     .academy-nav-links a {
@@ -172,6 +179,18 @@
 
     .academy-nav-links a:hover {
       color: #86efac;
+    }
+
+    .nav-auth-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff !important;
+    }
+
+    .nav-auth-btn.green {
+      background: #15803d;
+      border-color: #15803d;
     }
 
     /* =========================================
@@ -212,7 +231,7 @@
 
     .academy-hero h1 {
       font-size: clamp(32px, 4.5vw, 53px);
-      line-height: 1.4;
+      line-height: 1.35;
       font-weight: 850;
       margin: 0 0 20px;
       color: white;
@@ -226,7 +245,7 @@
     .hero-description {
       color: #dbeafe;
       font-size: 16px;
-      line-height: 2;
+      line-height: 1.95;
       margin: 0 0 25px;
       max-width: 620px;
     }
@@ -357,39 +376,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
+      gap: 12px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
-    .offer-excel,
-    .offer-word {
-      width: 65px;
-      height: 65px;
-      border-radius: 15px;
+    .offer-badge-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       color: white;
-      font-size: 34px;
+      font-size: 26px;
       box-shadow: 0 8px 20px rgba(15,23,42,.1);
     }
 
-    .offer-excel {
-      background: #15803d;
-    }
-
-    .offer-word {
-      background: #2563eb;
-    }
-
-    .offer-plus {
-      color: #64748b;
-      font-size: 25px;
-      font-weight: 800;
-    }
+    .offer-excel { background: #15803d; }
+    .offer-word { background: #2563eb; }
+    .offer-ppt { background: #ea580c; }
+    .offer-outlook { background: #0284c7; }
 
     .preview-top h2 {
-      font-size: 25px;
-      line-height: 1.4;
+      font-size: 24px;
+      line-height: 1.35;
       margin: 0 0 10px;
       color: #0f172a;
     }
@@ -439,7 +449,7 @@
     .offer-price strong {
       color: #15803d;
       font-size: 48px;
-      line-height: 1.3;
+      line-height: 1.2;
       font-weight: 850;
     }
 
@@ -570,7 +580,7 @@
 
     .packages-section {
       background: #f8fafc;
-      scroll-margin-top: 25px;
+      scroll-margin-top: 75px;
     }
 
     .packages-grid {
@@ -651,7 +661,7 @@
     }
 
     .package-card h3 {
-      font-size: 23px;
+      font-size: 22px;
       color: #0f172a;
       margin: 0 0 10px;
     }
@@ -659,7 +669,7 @@
     .package-description {
       color: #64748b;
       font-size: 13px;
-      line-height: 1.9;
+      line-height: 1.85;
       min-height: 75px;
       margin: 0 0 15px;
     }
@@ -667,9 +677,9 @@
     .package-price {
       margin: 5px 0 8px;
       color: #0f172a;
-      font-size: 39px;
+      font-size: 38px;
       font-weight: 850;
-      line-height: 1.4;
+      line-height: 1.3;
     }
 
     .package-price del {
@@ -725,8 +735,17 @@
       margin: 25px 0 0;
     }
 
+    .section-cta {
+      text-align: center;
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     /* =========================================
-       BENEFITS AND CAREER SECTION
+       BENEFITS & CURRICULUM
     ========================================= */
 
     .benefits-section {
@@ -774,12 +793,8 @@
       margin: 0;
       color: #64748b;
       font-size: 13px;
-      line-height: 1.9;
+      line-height: 1.85;
     }
-
-    /* =========================================
-       COURSE CURRICULUM
-    ========================================= */
 
     .curriculum-section {
       background: #eff6ff;
@@ -787,7 +802,7 @@
 
     .curriculum-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(3, minmax(0,1fr));
       gap: 17px;
     }
 
@@ -826,11 +841,6 @@
       line-height: 1.7;
     }
 
-    .section-cta {
-      text-align: center;
-      margin-top: 32px;
-    }
-
     /* =========================================
        ADMISSION BANNER
     ========================================= */
@@ -847,7 +857,7 @@
     .admission-banner h2 {
       color: white;
       font-size: clamp(25px, 3vw, 36px);
-      line-height: 1.5;
+      line-height: 1.45;
       margin: 0 0 14px;
     }
 
@@ -902,13 +912,12 @@
     }
 
     /* =========================================
-       FREE RESOURCES
-       ORIGINAL RESOURCE STYLES RETAINED
+       FREE RESOURCES (ORIGINAL IDS & CATEGORIES)
     ========================================= */
 
     .resources-section {
       padding: 85px 0 70px;
-      scroll-margin-top: 25px;
+      scroll-margin-top: 75px;
       background: white;
     }
 
@@ -1194,7 +1203,7 @@
     .final-cta h2 {
       color: white;
       font-size: clamp(26px, 3.5vw, 38px);
-      line-height: 1.5;
+      line-height: 1.45;
       margin: 0 0 16px;
     }
 
@@ -1214,10 +1223,6 @@
       line-height: 1.8;
     }
 
-    /* =========================================
-       STICKY MOBILE ADMISSION BAR
-    ========================================= */
-
     .mobile-admission-bar {
       display: none;
     }
@@ -1227,191 +1232,32 @@
     ========================================= */
 
     @media (max-width: 1000px) {
-
-      .hero-layout {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .academy-hero {
-        padding: 55px 0;
-      }
-
-      .packages-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-      }
-
-      .benefits-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-      }
-
-      .resources-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-      }
-
-      .issa-promo {
-        grid-template-columns: 1fr;
-      }
-
+      .hero-layout { grid-template-columns: 1fr; gap: 35px; }
+      .academy-hero { padding: 55px 0; }
+      .packages-grid, .benefits-grid, .curriculum-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .resources-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .issa-promo { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-
-      body {
-        padding-bottom: calc(85px + env(safe-area-inset-bottom));
-      }
-
-      .top-offer-bar {
-        font-size: 11px;
-        line-height: 1.7;
-      }
-
-      .academy-nav-inner {
-        gap: 10px;
-      }
-
-      .academy-brand strong {
-        font-size: 14px;
-      }
-
-      .academy-brand img {
-        width: 36px;
-        height: 36px;
-      }
-
-      .academy-nav-links {
-        gap: 12px;
-      }
-
-      .academy-nav-links a {
-        font-size: 11px;
-      }
-
-      .academy-nav-links .nav-faq {
-        display: none;
-      }
-
-      .academy-hero {
-        padding: 40px 0;
-      }
-
-      .academy-hero h1 {
-        font-size: 30px;
-        line-height: 1.5;
-      }
-
-      .hero-description {
-        font-size: 14px;
-      }
-
-      .hero-bonus {
-        padding: 14px;
-      }
-
-      .hero-bonus strong {
-        font-size: 14px;
-      }
-
-      .hero-features {
-        gap: 13px 9px;
-      }
-
-      .hero-features span {
-        font-size: 11px;
-      }
-
-      .academy-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .academy-actions .academy-btn {
-        width: 100%;
-      }
-
-      .academy-section {
-        padding: 48px 0;
-      }
-
-      .section-heading {
-        margin-bottom: 25px;
-      }
-
-      .section-heading h2 {
-        font-size: 25px;
-      }
-
-      .section-heading p {
-        font-size: 13px;
-      }
-
-      .trust-grid {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-        gap: 12px;
-      }
-
-      .trust-item strong {
-        font-size: 16px;
-      }
-
-      .packages-grid,
-      .benefits-grid,
-      .curriculum-grid,
-      .resources-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .package-card {
-        padding: 23px;
-      }
-
-      .package-description {
-        min-height: auto;
-      }
-
-      .course-preview {
-        border-radius: 17px;
-      }
-
-      .preview-body {
-        padding: 20px;
-      }
-
-      .offer-price strong {
-        font-size: 43px;
-      }
-
-      .category-wrapper {
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 8px;
-      }
-
-      .category-btn {
-        flex-shrink: 0;
-      }
-
-      .resource-card {
-        padding: 18px;
-      }
-
-      .admission-banner {
-        padding: 35px 20px;
-      }
-
-      .issa-promo {
-        margin-bottom: 40px;
-      }
-
-      .academy-faq summary {
-        padding: 16px;
-        font-size: 13px;
-      }
-
-      .academy-faq details p {
-        font-size: 13px;
-      }
+      body { padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
+      .top-offer-bar { font-size: 11px; line-height: 1.7; }
+      .academy-brand strong { font-size: 14px; }
+      .academy-brand img { width: 36px; height: 36px; }
+      .academy-nav-links { gap: 10px; }
+      .academy-nav-links a { font-size: 11px; }
+      .academy-nav-links .nav-faq { display: none; }
+      .academy-hero { padding: 40px 0; }
+      .academy-hero h1 { font-size: 30px; }
+      .hero-features { gap: 13px 9px; }
+      .academy-actions { flex-direction: column; align-items: stretch; }
+      .academy-actions .academy-btn { width: 100%; }
+      .trust-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+      .packages-grid, .benefits-grid, .curriculum-grid, .resources-grid { grid-template-columns: 1fr; }
+      .package-description { min-height: auto; }
+      .offer-price strong { font-size: 43px; }
+      .category-wrapper { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; }
+      .category-btn { flex-shrink: 0; }
 
       .mobile-admission-bar {
         display: flex;
@@ -1430,47 +1276,13 @@
         padding-bottom: calc(12px + env(safe-area-inset-bottom));
       }
 
-      .mobile-admission-price small {
-        display: block;
-        color: #64748b;
-        font-size: 11px;
-      }
-
-      .mobile-admission-price strong {
-        display: block;
-        color: #15803d;
-        font-size: 25px;
-        font-weight: 800;
-      }
-
+      .mobile-admission-price small { display: block; color: #64748b; font-size: 11px; }
+      .mobile-admission-price strong { display: block; color: #15803d; font-size: 25px; font-weight: 800; }
       .mobile-admission-bar a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: #15803d;
-        color: white;
-        padding: 13px 18px;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: #15803d; color: white; padding: 13px 18px; border-radius: 10px;
+        font-size: 13px; font-weight: 800;
       }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      html {
-        scroll-behavior: auto;
-      }
-
-      .academy-btn,
-      .benefit-card,
-      .package-card,
-      .resource-card {
-        transition: none;
-      }
-
     }
 
   </style>
@@ -1481,1834 +1293,510 @@
 
 <div class="resources-page">
 
-  <!-- =========================================
-       SPECIAL OFFER ANNOUNCEMENT
-  ========================================== -->
-
+  <!-- SPECIAL OFFER ANNOUNCEMENT -->
   <div class="top-offer-bar" data-offer-active hidden>
-
     <i class="fa-solid fa-bolt"></i>
-
-    SPECIAL OFFER: Excel with AI + FREE Word at ₹1,299
-
-    | Ends December 3
-
+    YEAR-END OFFER: 4-Course Office Bundle (Excel + AI, Word, PPT, Outlook) at ₹1,499 | Ends December 31, 2026
     <a href="#course-packages">Join Now</a>
-
   </div>
 
-  <!-- =========================================
-       NAVIGATION
-  ========================================== -->
-
+  <!-- NAVIGATION -->
   <nav class="academy-navigation">
-
     <div class="academy-container academy-nav-inner">
-
-      <div class="academy-brand">
-
-        <img src="assets/images/Issa-Logo.png"
-             alt="ISSA Academy">
-
+      <a href="../index.html" class="academy-brand">
+        <img src="assets/images/Issa-Logo.png" alt="ISSA Academy">
         <div>
           <strong>ISSA Academy</strong>
           <small>Learn. Grow. Succeed.</small>
         </div>
-
-      </div>
+      </a>
 
       <div class="academy-nav-links">
-
         <a href="#course-packages">Courses</a>
-
         <a href="#free-resources">Free Resources</a>
-
         <a href="#academy-faq" class="nav-faq">FAQ</a>
-
+        <a href="student/login.html" class="nav-auth-btn">Login</a>
+        <a href="student/register.html" class="nav-auth-btn green">Register</a>
       </div>
-
     </div>
-
   </nav>
 
-  <!-- =========================================
-       MAIN HERO
-  ========================================== -->
-
+  <!-- MAIN HERO -->
   <section class="academy-hero">
-
     <div class="academy-container hero-layout">
 
       <div>
-
         <div class="academy-eyebrow">
           <i class="fa-solid fa-graduation-cap"></i>
-          ISSA ACADEMY | CAREER-FOCUSED LEARNING
+          ISSA ACADEMY | 1,000+ LEARNERS
         </div>
 
         <h1>
-          Excel പഠിക്കാം.
+          Office Skills പഠിക്കാം.
           <span>Career Upgrade ചെയ്യാം!</span>
         </h1>
 
         <p class="hero-description">
-
-          നല്ലൊരു ജോലി നേടാനും നിലവിലുള്ള ജോലിയിൽ
-          കൂടുതൽ മികവ് പുലർത്താനും ആവശ്യമായ
-          Professional Skills സ്വന്തമാക്കൂ.
-
-          Excel Basic പോലും അറിയാത്തവർക്ക്
-          Advanced Level & AI in Excel വരെ മലയാളത്തിൽ
-          എളുപ്പത്തിൽ പഠിക്കാം.
-
+          Excel Basic മുതൽ AI in Excel, Word, PowerPoint, Outlook വരെ മലയാളത്തിൽ എളുപ്പത്തിൽ പഠിക്കാം.
+          Recorded classes, 5-year access, പിന്നെ 1-on-1 doubt support.
         </p>
 
         <div class="hero-bonus">
-
-          <i class="fa-solid fa-gift"></i>
-
+          <i class="fa-solid fa-layer-group"></i>
           <div>
-            <strong>Microsoft Word Course – FREE!</strong>
-            <small>Excel Course Admission-നൊപ്പം സൗജന്യമായി.</small>
+            <strong>4-Course Office Mastery Bundle – ₹1,499!</strong>
+            <small>Excel with AI + Word + PowerPoint + Outlook — Dec 31, 2026 വരെ.</small>
           </div>
-
         </div>
 
         <div class="hero-features">
-
-          <span>
-            <i class="fa-solid fa-circle-check"></i>
-            Basic to Advanced + AI
-          </span>
-
-          <span>
-            <i class="fa-solid fa-circle-check"></i>
-            Malayalam Classes
-          </span>
-
-          <span>
-            <i class="fa-solid fa-circle-check"></i>
-            5-Year Course Access
-          </span>
-
-          <span>
-            <i class="fa-solid fa-circle-check"></i>
-            Excel Certificate*
-          </span>
-
-          <span>
-            <i class="fa-solid fa-circle-check"></i>
-            Practical Training
-          </span>
-
-          <span>
-            <i class="fa-solid fa-circle-check"></i>
-            Practice Files
-          </span>
-
+          <span><i class="fa-solid fa-circle-check"></i> Excel + AI, Word, PPT, Outlook</span>
+          <span><i class="fa-solid fa-circle-check"></i> Recorded Classes + Practice Files</span>
+          <span><i class="fa-solid fa-circle-check"></i> 5-Year Course Access</span>
+          <span><i class="fa-solid fa-circle-check"></i> 1-on-1 WhatsApp Doubt Support</span>
+          <span><i class="fa-solid fa-circle-check"></i> QR-Verified Certificate*</span>
+          <span><i class="fa-solid fa-circle-check"></i> Free Templates Below</span>
         </div>
 
         <div class="academy-actions">
-
-          <a class="academy-btn green"
-             data-admission="excel"
-             href="https://wa.me/919746431460"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <i class="fa-brands fa-whatsapp"></i>
-            Join Now – WhatsApp
-
+          <a class="academy-btn green" data-admission="bundle" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i> Join Bundle – ₹1,499
           </a>
-
-          <a class="academy-btn outline"
-             href="#course-packages">
-
-            <i class="fa-solid fa-book-open"></i>
-            Explore All Courses
-
+          <a class="academy-btn outline" href="bundle.html">
+            <i class="fa-solid fa-circle-info"></i> Bundle Details
           </a>
-
-          <a class="academy-btn outline"
-             href="#free-resources">
-
-            <i class="fa-solid fa-download"></i>
-            Free Resources
-
+          <a class="academy-btn outline" href="#free-resources">
+            <i class="fa-solid fa-download"></i> Free Resources
           </a>
-
         </div>
 
         <p class="hero-small-note">
-
-          <i class="fa-solid fa-headset"></i>
-
-          Admission enquiries: +91 97464 31460
-
+          <i class="fa-solid fa-headset"></i> Admission enquiries: +91 97464 31460
         </p>
-
       </div>
 
       <!-- COURSE OFFER CARD -->
-
       <div class="course-preview">
-
         <div class="preview-top">
-
           <div class="offer-course-icons">
-
-            <div class="offer-excel">
-              <i class="fa-solid fa-file-excel"></i>
-            </div>
-
-            <span class="offer-plus">+</span>
-
-            <div class="offer-word">
-              <i class="fa-solid fa-file-word"></i>
-            </div>
-
+            <div class="offer-badge-ico offer-excel"><i class="fa-solid fa-file-excel"></i></div>
+            <div class="offer-badge-ico offer-word"><i class="fa-solid fa-file-word"></i></div>
+            <div class="offer-badge-ico offer-ppt"><i class="fa-solid fa-file-powerpoint"></i></div>
+            <div class="offer-badge-ico offer-outlook"><i class="fa-solid fa-envelope-open-text"></i></div>
           </div>
 
-          <h2>Excel with AI + Microsoft Word</h2>
-
-          <p>Two Courses. One Payment. Five Years of Access.</p>
-
+          <h2>4-Course Office Mastery Bundle</h2>
+          <p>Excel with AI • Word • PowerPoint • Outlook</p>
         </div>
 
         <div class="preview-body">
-
           <div class="course-offer-box">
-
-            <div class="offer-free-label">
-              WORD COURSE INCLUDED FREE
-            </div>
+            <div class="offer-free-label">ALL 4 COURSES IN ONE LOGIN</div>
 
             <div data-offer-active hidden>
-
               <div class="offer-price">
-
-                <del>₹5,000</del>
-
-                <strong>₹1,299</strong>
-
+                <del>₹7,999</del>
+                <strong>₹1,499</strong>
               </div>
-
-              <span class="offer-saving">
-                SAVE ₹3,701
-              </span>
-
+              <span class="offer-saving">YEAR-END OFFER</span>
               <p class="offer-expiry">
-
-                <i class="fa-solid fa-clock"></i>
-
-                Special Offer Ends December 3, 2026
-
+                <i class="fa-solid fa-clock"></i> Offer Ends December 31, 2026
               </p>
 
               <div class="offer-countdown">
-
-                <div class="countdown-item">
-                  <strong id="offerDays">00</strong>
-                  <small>DAYS</small>
-                </div>
-
-                <div class="countdown-item">
-                  <strong id="offerHours">00</strong>
-                  <small>HOURS</small>
-                </div>
-
-                <div class="countdown-item">
-                  <strong id="offerMinutes">00</strong>
-                  <small>MINUTES</small>
-                </div>
-
-                <div class="countdown-item">
-                  <strong id="offerSeconds">00</strong>
-                  <small>SECONDS</small>
-                </div>
-
+                <div class="countdown-item"><strong id="offerDays">00</strong><small>DAYS</small></div>
+                <div class="countdown-item"><strong id="offerHours">00</strong><small>HOURS</small></div>
+                <div class="countdown-item"><strong id="offerMinutes">00</strong><small>MINUTES</small></div>
+                <div class="countdown-item"><strong id="offerSeconds">00</strong><small>SECONDS</small></div>
               </div>
-
             </div>
 
             <div data-offer-expired>
-
               <h3>Contact Us for Current Fee</h3>
-
             </div>
 
-            <p class="offer-payment-note">
-              One-time payment • 5-year access
-            </p>
-
+            <p class="offer-payment-note">One-time payment • 5-year access</p>
           </div>
 
-          <div class="preview-label">
-            WHAT YOU WILL LEARN
-          </div>
+          <div class="preview-label">WHAT YOU WILL LEARN</div>
+          <div class="preview-item"><i class="fa-solid fa-check-circle"></i> Excel Basics, Lookups, Pivot Tables &amp; Dashboards</div>
+          <div class="preview-item"><i class="fa-solid fa-check-circle"></i> AI in Excel (Smart Formulas &amp; Automation)</div>
+          <div class="preview-item"><i class="fa-solid fa-check-circle"></i> MS Word Reports, Styles &amp; Mail Merge</div>
+          <div class="preview-item"><i class="fa-solid fa-check-circle"></i> MS PowerPoint Slide Master, Morph &amp; AI Decks</div>
+          <div class="preview-item"><i class="fa-solid fa-check-circle"></i> MS Outlook Rules, Calendar &amp; Email Control</div>
 
-          <div class="preview-item">
-            <i class="fa-solid fa-check-circle"></i>
-            Excel Basics & Essential Tools
-          </div>
-
-          <div class="preview-item">
-            <i class="fa-solid fa-check-circle"></i>
-            Formulas & Lookup Functions
-          </div>
-
-          <div class="preview-item">
-            <i class="fa-solid fa-check-circle"></i>
-            Pivot Tables & Slicers
-          </div>
-
-          <div class="preview-item">
-            <i class="fa-solid fa-check-circle"></i>
-            Reports & Dashboards
-          </div>
-
-          <div class="preview-item">
-            <i class="fa-solid fa-check-circle"></i>
-            AI in Excel (Smart Formulas & Automation)
-          </div>
-
-          <div class="preview-item">
-            <i class="fa-solid fa-check-circle"></i>
-            Practical Office Applications
-          </div>
-
-          <a class="academy-btn green"
-             data-admission="excel"
-             href="https://wa.me/919746431460"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <i class="fa-brands fa-whatsapp"></i>
-            Start Your Admission
-
+          <a class="academy-btn green" data-admission="bundle" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i> Start Your Admission
           </a>
-
         </div>
-
       </div>
 
     </div>
-
   </section>
 
-  <!-- =========================================
-       TRUST INDICATORS
-  ========================================== -->
-
+  <!-- TRUST INDICATORS -->
   <section class="academy-trust-strip">
-
     <div class="academy-container trust-grid">
-
-      <div class="trust-item">
-
-        <i class="fa-solid fa-calendar-check"></i>
-        <strong>5 Years</strong>
-        <span>Course Access</span>
-
-      </div>
-
-      <div class="trust-item">
-
-        <i class="fa-solid fa-language"></i>
-        <strong>Malayalam</strong>
-        <span>Easy Learning</span>
-
-      </div>
-
-      <div class="trust-item">
-
-        <i class="fa-solid fa-award"></i>
-        <strong>Certificate*</strong>
-        <span>Excel Course</span>
-
-      </div>
-
-      <div class="trust-item">
-
-        <i class="fa-solid fa-laptop"></i>
-        <strong>Learn Anytime</strong>
-        <span>Self-Paced Learning</span>
-
-      </div>
-
+      <div class="trust-item"><i class="fa-solid fa-users"></i><strong>1,000+</strong><span>Learners Trained</span></div>
+      <div class="trust-item"><i class="fa-solid fa-calendar-check"></i><strong>5 Years</strong><span>Course Access</span></div>
+      <div class="trust-item"><i class="fa-solid fa-headset"></i><strong>1-on-1</strong><span>Doubt Support</span></div>
+      <div class="trust-item"><i class="fa-solid fa-award"></i><strong>Certificate*</strong><span>QR-Verified</span></div>
     </div>
-
   </section>
 
-  <!-- =========================================
-       ALL COURSE PACKAGES
-  ========================================== -->
-
-  <section class="academy-section packages-section"
-           id="course-packages">
-
+  <!-- COURSE PACKAGES -->
+  <section class="academy-section packages-section" id="course-packages">
     <div class="academy-container">
 
       <div class="section-heading">
-
-        <div class="section-kicker">
-          CHOOSE YOUR LEARNING PACKAGE
-        </div>
-
-        <h2>
-          നിങ്ങളുടെ Career-ന് അനുയോജ്യമായ
-          Course തിരഞ്ഞെടുക്കൂ
-        </h2>
-
-        <p>
-          Professional Skills വികസിപ്പിക്കാൻ
-          മൂന്ന് മികച്ച Course Packages.
-          എല്ലാ Packages-നും 5 വർഷത്തെ Access.
-        </p>
-
+        <div class="section-kicker">CHOOSE YOUR LEARNING PACKAGE</div>
+        <h2>നിങ്ങളുടെ Career-ന് അനുയോജ്യമായ Option തിരഞ്ഞെടുക്കൂ</h2>
+        <p>4-Course Bundle-ൽ എല്ലാ Office tools-ഉം ഒന്നിച്ച് പഠിക്കാം, അല്ലെങ്കിൽ individual course pages കാണാം.</p>
       </div>
 
       <div class="packages-grid">
 
-        <!-- EXCEL + WORD PACKAGE -->
-
+        <!-- 4-COURSE BUNDLE -->
         <article class="package-card excel-package">
-
-          <div class="package-tag">
-            EXCEL MASTERY + AI
-          </div>
-
-          <div class="package-icon">
-            <i class="fa-solid fa-file-excel"></i>
-          </div>
-
-          <h3>Excel with AI + Word Bundle</h3>
-
+          <div class="package-tag">MOST POPULAR • 4-IN-1</div>
+          <div class="package-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>4-Course Office Bundle</h3>
           <p class="package-description">
-            Office ജോലികൾക്കും Accounting,
-            Reporting, Data Analysis, AI Automation എന്നിവയ്ക്കും
-            ആവശ്യമായ Practical Skills പഠിക്കാം.
+            MS Excel with AI, MS Word, MS PowerPoint, MS Outlook — ഒറ്റ login-ൽ 5 വർഷത്തെ access.
           </p>
 
-          <div class="package-price"
-               data-offer-active hidden>
-
+          <div class="package-price" data-offer-active hidden>
             <del>₹5,000</del>
-            ₹1,299
-
+            ₹1,499
+          </div>
+          <div class="package-price" data-offer-expired>
+            <span style="font-size:21px">Enquire Now</span>
           </div>
 
-          <div class="package-price"
-               data-offer-expired>
-
-            <span style="font-size:21px">
-              Enquire Now
-            </span>
-
-          </div>
-
-          <div class="package-access">
-            One-time payment | 5-year access
-          </div>
+          <div class="package-access">One-time payment | 5-year access</div>
 
           <ul class="package-features">
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Microsoft Excel – Basic to Advanced
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Module 7: AI in Excel Included
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Microsoft Word – FREE Bonus
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Formulas, Lookup, Pivot Tables & Dashboards
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Practical Exercises & Files
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Excel Course Certificate*
-            </li>
-
+            <li><i class="fa-solid fa-check-circle"></i> Microsoft Excel – Basic to Advanced + AI</li>
+            <li><i class="fa-solid fa-check-circle"></i> Microsoft Word Mastery &amp; Mail Merge</li>
+            <li><i class="fa-solid fa-check-circle"></i> Microsoft PowerPoint + AI Slides</li>
+            <li><i class="fa-solid fa-check-circle"></i> Microsoft Outlook Rules &amp; Calendar</li>
+            <li><i class="fa-solid fa-check-circle"></i> 1-on-1 WhatsApp Doubt Support</li>
+            <li><i class="fa-solid fa-check-circle"></i> Completion Certificate Eligibility*</li>
           </ul>
 
-          <a class="academy-btn green"
-             data-admission="excel"
-             href="https://wa.me/919746431460"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <i class="fa-brands fa-whatsapp"></i>
-            Join Excel Bundle
-
+          <a class="academy-btn green" data-admission="bundle" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i> Join 4-Course Bundle
           </a>
-
         </article>
 
-        <!-- CAREER DEVELOPMENT PACKAGE -->
-
+        <!-- INDIVIDUAL COURSES -->
         <article class="package-card">
-
-          <div class="package-tag">
-            CAREER DEVELOPMENT
-          </div>
-
-          <div class="package-icon">
-            <i class="fa-solid fa-briefcase"></i>
-          </div>
-
-          <h3>Career Development Bundle</h3>
-
+          <div class="package-tag">INDIVIDUAL COURSES</div>
+          <div class="package-icon"><i class="fa-solid fa-book-open"></i></div>
+          <h3>Word, PPT &amp; Outlook Pages</h3>
           <p class="package-description">
-            Professional CV സ്വന്തമായി തയ്യാറാക്കാനും
-            LinkedIn Profile മെച്ചപ്പെടുത്താനും
-            Job Applications കൂടുതൽ മികച്ചതാക്കാനും പഠിക്കാം.
+            ഓരോ course-ന്റെയും syllabus, outcomes, bundle comparison എന്നിവ detail ആയി കാണാം.
           </p>
-
-          <div class="package-price">
-            ₹999
-          </div>
-
-          <div class="package-access">
-            One-time payment | 5-year access
-          </div>
+          <div class="package-price"><span style="font-size:24px">Details</span></div>
+          <div class="package-access">Self-paced recorded modules</div>
 
           <ul class="package-features">
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Microsoft Word Course
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              ATS-Friendly CV Creation
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Professional CV Formatting
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              LinkedIn Profile Setup
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Cover Letter Preparation
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Job-Specific CV Customization
-            </li>
-
+            <li><i class="fa-solid fa-check-circle"></i> <a href="excel.html" style="color:#2563eb;font-weight:600;">MS Excel with AI Course Details</a></li>
+            <li><i class="fa-solid fa-check-circle"></i> <a href="word.html" style="color:#2563eb;font-weight:600;">MS Word Mastery Course Details</a></li>
+            <li><i class="fa-solid fa-check-circle"></i> <a href="powerpoint.html" style="color:#2563eb;font-weight:600;">MS PowerPoint Course Details</a></li>
+            <li><i class="fa-solid fa-check-circle"></i> <a href="outlook.html" style="color:#2563eb;font-weight:600;">MS Outlook Course Details</a></li>
           </ul>
 
-          <a class="academy-btn blue"
-             data-admission="career"
-             href="https://wa.me/919746431460"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <i class="fa-brands fa-whatsapp"></i>
-            Join Career Bundle
-
+          <a class="academy-btn blue" href="bundle.html">
+            <i class="fa-solid fa-arrow-right"></i> Compare in Bundle Page
           </a>
-
         </article>
 
-        <!-- ELITE PACKAGE -->
-
+        <!-- CAREER & CV SUPPORT -->
         <article class="package-card elite-package">
-
-          <div class="package-tag">
-            COMPLETE LEARNING PACKAGE
-          </div>
-
-          <div class="package-icon">
-            <i class="fa-solid fa-crown"></i>
-          </div>
-
-          <h3>Elite Package</h3>
-
+          <div class="package-tag">CAREER &amp; STUDENT SUPPORT</div>
+          <div class="package-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h3>Student Portal &amp; CV Help</h3>
           <p class="package-description">
-            Office Skills, AI in Excel മുതൽ Professional CV,
-            LinkedIn Profile വരെ എല്ലാം
-            ഒരൊറ്റ Package-ൽ പഠിക്കാം.
+            Existing students-ന് login ചെയ്യാം; ATS CV writing, LinkedIn setup എന്നിവയ്ക്കും contact ചെയ്യാം.
           </p>
-
-          <div class="package-price">
-            ₹1,699
-          </div>
-
-          <div class="package-access">
-            One-time payment | 5-year access
-          </div>
+          <div class="package-price"><span style="font-size:24px">Portal</span></div>
+          <div class="package-access">Student dashboard &amp; WhatsApp help</div>
 
           <ul class="package-features">
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Microsoft Excel – Basic to Advanced + AI in Excel
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Microsoft Word – Basic to Advanced
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Professional CV Creation
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              LinkedIn Profile Setup
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Cover Letter Preparation
-            </li>
-
-            <li>
-              <i class="fa-solid fa-check-circle"></i>
-              Excel Course Certificate*
-            </li>
-
+            <li><i class="fa-solid fa-check-circle"></i> Watch lessons &amp; track module progress</li>
+            <li><i class="fa-solid fa-check-circle"></i> QR-verified certificate verification</li>
+            <li><i class="fa-solid fa-check-circle"></i> ATS-friendly CV &amp; cover letter guidance</li>
+            <li><i class="fa-solid fa-check-circle"></i> Direct WhatsApp support (+91 97464 31460)</li>
           </ul>
 
-          <a class="academy-btn green"
-             data-admission="elite"
-             href="https://wa.me/919746431460"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            <i class="fa-brands fa-whatsapp"></i>
-            Join Elite Package
-
+          <a class="academy-btn green" href="student/login.html">
+            <i class="fa-solid fa-right-to-bracket"></i> Student Login
           </a>
-
         </article>
 
       </div>
 
       <p class="package-note">
-
-        *Excel Certificate is issued after successful
-        completion of the required examinations and
-        certificate approval.
-
-        <br>
-
-        Microsoft Word standalone course enquiries
-        are also welcome.
-
+        *Certificate is issued after meeting the required course completion and approval criteria.
       </p>
 
       <div class="section-cta">
-
-        <a class="academy-btn blue"
-           data-admission="word"
-           href="https://wa.me/919746431460"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <i class="fa-solid fa-file-word"></i>
-          Enquire About Word Course
-
+        <a class="academy-btn blue" data-admission="general" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> Enquire About Admission
         </a>
-
       </div>
 
     </div>
-
   </section>
 
-  <!-- =========================================
-       EXISTING STUDENT SPECIAL OFFER
-  ========================================== -->
-
+  <!-- EXISTING STUDENT SPECIAL OFFER -->
   <div class="academy-container">
-
     <section class="admission-banner">
-
-      <h2>
-        നിങ്ങൾ ISSA Academy-യിലെ
-        Existing Excel Student ആണോ?
-      </h2>
-
+      <h2>നിങ്ങൾ ISSA Academy-യിലെ Existing Student ആണോ?</h2>
       <p>
-        CV Creation, LinkedIn Profile Setup,
-        Cover Letter Preparation എന്നിവ ഉൾപ്പെടുന്ന
-        Career Development Course-ന്റെ
-        Special Student Price അറിയാൻ
-        ഞങ്ങളുമായി ബന്ധപ്പെടൂ.
+        New modules, bundle upgrades, അല്ലെങ്കിൽ CV / LinkedIn guidance എന്നിവയ്ക്ക് WhatsApp-ൽ message അയക്കൂ.
       </p>
-
-      <a class="academy-btn white"
-         data-admission="existing"
-         href="https://wa.me/919746431460"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <i class="fa-brands fa-whatsapp"></i>
-        Get Existing Student Offer
-
+      <a class="academy-btn white" data-admission="existing" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i> Chat with Support
       </a>
-
     </section>
-
   </div>
 
-  <!-- =========================================
-       WHO SHOULD JOIN
-  ========================================== -->
-
-  <section class="academy-section benefits-section">
-
+  <!-- CURRICULUM -->
+  <section class="academy-section curriculum-section" id="excel-course">
     <div class="academy-container">
-
       <div class="section-heading">
-
-        <div class="section-kicker">
-          INVEST IN YOUR FUTURE
-        </div>
-
-        <h2>ഈ കോഴ്സുകൾ ആർക്കൊക്കെ പഠിക്കാം?</h2>
-
-        <p>
-          നിങ്ങളുടെ Career ഏതായാലും
-          Practical Computer Skills
-          ഒരു മികച്ച Professional Advantage ആണ്.
-        </p>
-
-      </div>
-
-      <div class="benefits-grid">
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-user-graduate"></i>
-          </div>
-
-          <h3>Students & Freshers</h3>
-
-          <p>
-            ആദ്യ ജോലിക്ക് ആവശ്യമായ Practical
-            Computer Skills സ്വന്തമാക്കാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-calculator"></i>
-          </div>
-
-          <h3>Accountants</h3>
-
-          <p>
-            Accounting, Reports, Calculations എന്നിവ
-            കൂടുതൽ കാര്യക്ഷമമായി ചെയ്യാൻ പഠിക്കാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-briefcase"></i>
-          </div>
-
-          <h3>Working Professionals</h3>
-
-          <p>
-            Office Work എളുപ്പമാക്കാനും
-            Productivity മെച്ചപ്പെടുത്താനും പഠിക്കാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-user-tie"></i>
-          </div>
-
-          <h3>Job Seekers</h3>
-
-          <p>
-            CV, LinkedIn Profile, Cover Letter
-            എന്നിവ Professional ആയി തയ്യാറാക്കാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-store"></i>
-          </div>
-
-          <h3>Business Owners</h3>
-
-          <p>
-            Sales, Expenses, Inventory, Reports
-            എന്നിവ കാര്യക്ഷമമായി Manage ചെയ്യാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-earth-asia"></i>
-          </div>
-
-          <h3>Gulf Job Aspirants</h3>
-
-          <p>
-            Gulf Office Jobs-ന് ഉപകാരപ്പെടുന്ന
-            Excel, Word, Professional Skills വികസിപ്പിക്കാം.
-          </p>
-
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- =========================================
-       EXCEL COURSE CURRICULUM
-  ========================================== -->
-
-  <section class="academy-section curriculum-section"
-           id="excel-course">
-
-    <div class="academy-container">
-
-      <div class="section-heading">
-
-        <div class="section-kicker">
-          MICROSOFT EXCEL MASTERY
-        </div>
-
-        <h2>Basic മുതൽ Advanced & AI വരെ</h2>
-
-        <p>
-          Excel-ലെ പ്രധാന Tools, Formulas,
-          Functions, AI Tools, Practical Applications
-          എന്നിവ ഘട്ടം ഘട്ടമായി പഠിക്കാം.
-        </p>
-
+        <div class="section-kicker">CORE MODULES</div>
+        <h2>Excel + AI Highlights</h2>
+        <p>Bundle-ലെ flagship course-ന്റെ പ്രധാന modules.</p>
       </div>
 
       <div class="curriculum-grid">
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">01</div>
-
-          <div>
-            <h3>Excel Fundamentals</h3>
-            <p>
-              Workbooks, worksheets, formatting,
-              tables, shortcuts and basic calculations.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">02</div>
-
-          <div>
-            <h3>Essential Formulas</h3>
-            <p>
-              SUM, COUNT, AVERAGE, IF, SUMIF,
-              COUNTIF and other useful functions.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">03</div>
-
-          <div>
-            <h3>Lookup & Logical Functions</h3>
-            <p>
-              VLOOKUP, HLOOKUP, XLOOKUP,
-              INDEX, MATCH and logical calculations.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">04</div>
-
-          <div>
-            <h3>Data Management</h3>
-            <p>
-              Sorting, filtering, data validation,
-              conditional formatting and data cleaning.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">05</div>
-
-          <div>
-            <h3>Pivot Tables & Slicers</h3>
-            <p>
-              Summarize datasets, build Pivot Tables
-              and create interactive data filters.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">06</div>
-
-          <div>
-            <h3>Reports & Dashboards</h3>
-            <p>
-              Create charts, summary reports
-              and useful Excel dashboards.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">07</div>
-
-          <div>
-            <h3>AI in Excel</h3>
-            <p>
-              Generate formulas, clean data, analyze insights
-              and automate repetitive tasks using AI tools.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">08</div>
-
-          <div>
-            <h3>Office & Accounting Applications</h3>
-            <p>
-              Attendance tracking, salary calculations,
-              sales reports and business examples.
-            </p>
-          </div>
-
-        </article>
-
-        <article class="curriculum-card">
-
-          <div class="curriculum-number">09</div>
-
-          <div>
-            <h3>Advanced Excel Practice</h3>
-            <p>
-              Combine formulas, analytical tools
-              and practical exercises to improve productivity.
-            </p>
-          </div>
-
-        </article>
-
+        <article class="curriculum-card"><div class="curriculum-number">01</div><div><h3>Excel Fundamentals</h3><p>Workbooks, formatting, tables &amp; shortcuts.</p></div></article>
+        <article class="curriculum-card"><div class="curriculum-number">02</div><div><h3>Formulas &amp; Logic</h3><p>SUM, COUNT, IF, SUMIF, COUNTIF.</p></div></article>
+        <article class="curriculum-card"><div class="curriculum-number">03</div><div><h3>Lookup Functions</h3><p>VLOOKUP, XLOOKUP, INDEX &amp; MATCH.</p></div></article>
+        <article class="curriculum-card"><div class="curriculum-number">04</div><div><h3>Pivot Tables &amp; Slicers</h3><p>Summarize data &amp; interactive filters.</p></div></article>
+        <article class="curriculum-card"><div class="curriculum-number">05</div><div><h3>Dashboards</h3><p>Charts, KPI summaries &amp; ageing reports.</p></div></article>
+        <article class="curriculum-card"><div class="curriculum-number">06</div><div><h3>AI in Excel</h3><p>Generate formulas, clean data &amp; automate.</p></div></article>
       </div>
-
-      <div class="section-cta">
-
-        <a class="academy-btn green"
-           data-admission="excel"
-           href="https://wa.me/919746431460"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <i class="fa-brands fa-whatsapp"></i>
-          Get Complete Course Details
-
-        </a>
-
-      </div>
-
     </div>
-
   </section>
 
-  <!-- =========================================
-       WHY ISSA ACADEMY
-  ========================================== -->
-
-  <section class="academy-section benefits-section">
-
-    <div class="academy-container">
-
-      <div class="section-heading">
-
-        <div class="section-kicker">
-          WHY ISSA ACADEMY?
-        </div>
-
-        <h2>പഠനം എളുപ്പമാക്കുന്ന Online Classes</h2>
-
-        <p>
-          നിങ്ങളുടെ സമയത്തിനും സൗകര്യത്തിനും
-          അനുസരിച്ച് പഠിക്കാം.
-        </p>
-
-      </div>
-
-      <div class="benefits-grid">
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-language"></i>
-          </div>
-
-          <h3>Malayalam Training</h3>
-
-          <p>
-            പ്രധാന Concepts മലയാളത്തിൽ
-            എളുപ്പത്തിൽ മനസ്സിലാക്കാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-calendar-check"></i>
-          </div>
-
-          <h3>5-Year Access</h3>
-
-          <p>
-            അഞ്ച് വർഷത്തേക്ക് ക്ലാസുകൾ
-            വീണ്ടും കാണാനും പഠിക്കാനും അവസരം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-laptop-code"></i>
-          </div>
-
-          <h3>Practical Learning</h3>
-
-          <p>
-            യഥാർത്ഥ Office Work-ന്
-            ഉപകാരപ്പെടുന്ന Practical Examples.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-clock"></i>
-          </div>
-
-          <h3>Learn at Your Own Pace</h3>
-
-          <p>
-            ജോലി ചെയ്യുന്നവർക്കും വിദ്യാർത്ഥികൾക്കും
-            സൗകര്യപ്രദമായ സമയത്ത് പഠിക്കാം.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-file-arrow-down"></i>
-          </div>
-
-          <h3>Practice Files</h3>
-
-          <p>
-            പഠിച്ച കാര്യങ്ങൾ Practice ചെയ്യാൻ
-            ആവശ്യമായ Learning Resources.
-          </p>
-
-        </article>
-
-        <article class="benefit-card">
-
-          <div class="benefit-icon">
-            <i class="fa-solid fa-award"></i>
-          </div>
-
-          <h3>Excel Certificate</h3>
-
-          <p>
-            ആവശ്യമായ പരീക്ഷകൾ വിജയിച്ച്
-            Approval ലഭിച്ചാൽ Course Certificate നേടാം.
-          </p>
-
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- =========================================
-       FREE RESOURCES
-       ORIGINAL STRUCTURE RETAINED
-       DO NOT CHANGE IDS OR DATA-CATEGORIES
-  ========================================== -->
-
+  <!-- FREE RESOURCES (ORIGINAL IDS & DATA-CATEGORIES RETAINED) -->
   <section class="resources-section" id="free-resources">
-
     <div class="academy-container">
-
       <div class="section-heading">
-
-        <div class="free-label">
-
-          <i class="fa-solid fa-gift"></i>
-          FREE LEARNING RESOURCES
-
-        </div>
-
-        <h2>Download Free Practice Files & Templates</h2>
-
-        <p>
-
-          Explore useful Excel files, Word templates,
-          CV resources, PDFs and other materials.
-
-          Download, practice and improve your skills.
-
-        </p>
-
+        <div class="free-label"><i class="fa-solid fa-gift"></i> FREE LEARNING RESOURCES</div>
+        <h2>Download Free Practice Files &amp; Templates</h2>
+        <p>Explore useful Excel files, Word templates, CV resources, PDFs and other materials.</p>
       </div>
-
     </div>
 
     <main class="resources-container">
-
-      <!-- EXISTING CATEGORY FILTERS -->
-
       <div class="category-wrapper" id="categoryFilters">
-
-        <button class="category-btn active" data-category="All">
-          All
-        </button>
-
-        <button class="category-btn" data-category="Excel">
-          <i class="fa-solid fa-file-excel"></i>
-          Excel
-        </button>
-
-        <button class="category-btn" data-category="Word">
-          <i class="fa-solid fa-file-word"></i>
-          Word
-        </button>
-
-        <button class="category-btn" data-category="CV">
-          <i class="fa-solid fa-file-lines"></i>
-          CV / Resume
-        </button>
-
-        <button class="category-btn" data-category="PowerPoint">
-          <i class="fa-solid fa-file-powerpoint"></i>
-          PowerPoint
-        </button>
-
-        <button class="category-btn" data-category="PDF">
-          <i class="fa-solid fa-file-pdf"></i>
-          PDF
-        </button>
-
-        <button class="category-btn" data-category="Images">
-          <i class="fa-solid fa-image"></i>
-          Images
-        </button>
-
-        <button class="category-btn" data-category="Other">
-          <i class="fa-solid fa-folder"></i>
-          Other
-        </button>
-
+        <button class="category-btn active" data-category="All">All</button>
+        <button class="category-btn" data-category="Excel"><i class="fa-solid fa-file-excel"></i> Excel</button>
+        <button class="category-btn" data-category="Word"><i class="fa-solid fa-file-word"></i> Word</button>
+        <button class="category-btn" data-category="CV"><i class="fa-solid fa-file-lines"></i> CV / Resume</button>
+        <button class="category-btn" data-category="PowerPoint"><i class="fa-solid fa-file-powerpoint"></i> PowerPoint</button>
+        <button class="category-btn" data-category="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+        <button class="category-btn" data-category="Images"><i class="fa-solid fa-image"></i> Images</button>
+        <button class="category-btn" data-category="Other"><i class="fa-solid fa-folder"></i> Other</button>
       </div>
-
-      <!-- EXISTING RESOURCE GRID -->
 
       <div class="resources-grid" id="resourcesGrid">
-
         <div class="resources-message">
-
           <i class="fa-solid fa-spinner fa-spin"></i>
-
           Loading free resources...
-
         </div>
-
       </div>
-
-      <!-- EXISTING INFORMATION -->
 
       <div class="resources-note">
-
         <i class="fa-solid fa-circle-info"></i>
-
-        New practice files, templates and useful
-        resources will be added regularly.
-
+        New practice files, templates and useful resources will be added regularly.
       </div>
-
     </main>
-
   </section>
 
-  <!-- =========================================
-       FREQUENTLY ASKED QUESTIONS
-  ========================================== -->
-
-  <section class="academy-section faq-section"
-           id="academy-faq">
-
+  <!-- FAQ -->
+  <section class="academy-section faq-section" id="academy-faq">
     <div class="academy-container">
-
       <div class="section-heading">
-
-        <div class="section-kicker">
-          HAVE QUESTIONS?
-        </div>
-
+        <div class="section-kicker">HAVE QUESTIONS?</div>
         <h2>Frequently Asked Questions</h2>
-
-        <p>
-          Admission എടുക്കുന്നതിന് മുമ്പ്
-          അറിയേണ്ട പ്രധാന കാര്യങ്ങൾ.
-        </p>
-
       </div>
 
       <div class="academy-faq">
-
         <details>
-
-          <summary>
-            Excel Basic പോലും അറിയില്ല.
-            എനിക്ക് പഠിക്കാൻ കഴിയുമോ?
-          </summary>
-
-          <p>
-            തീർച്ചയായും. Basic മുതൽ Advanced & AI in Excel വരെ
-            ഘട്ടം ഘട്ടമായി പഠിക്കാൻ കഴിയുന്ന
-            രീതിയിലാണ് ക്ലാസുകൾ തയ്യാറാക്കിയിരിക്കുന്നത്.
-          </p>
-
+          <summary>₹1,499 Bundle-ൽ ഏതൊക്കെ courses ഉണ്ട്?</summary>
+          <p>MS Excel with AI, MS Word, MS PowerPoint, MS Outlook — 4 courses-ഉം ഒറ്റ login-ൽ 5 വർഷത്തെ access-ഓടെ ലഭിക്കും.</p>
         </details>
-
         <details>
-
-          <summary>
-            ക്ലാസുകൾ മലയാളത്തിലാണോ?
-          </summary>
-
-          <p>
-            അതെ. പ്രധാന Course Concepts
-            മലയാളത്തിലാണ് വിശദീകരിക്കുന്നത്.
-          </p>
-
+          <summary>Offer എന്നുവരെയാണ്?</summary>
+          <p>December 31, 2026 വരെ ഈ year-end bundle offer ലഭ്യമാണ്.</p>
         </details>
-
         <details>
-
-          <summary>
-            എത്ര വർഷം Course Access ലഭിക്കും?
-          </summary>
-
-          <p>
-            എല്ലാ Course Packages-നും
-            Admission മുതൽ 5 വർഷത്തെ Access ലഭിക്കും.
-          </p>
-
+          <summary>Recorded classes ആണോ? 1-on-1 support ഉണ്ടോ?</summary>
+          <p>അതെ. Self-paced recorded classes-നൊപ്പം WhatsApp-ൽ 1-on-1 doubt-clearing support ഉണ്ടാകും.</p>
         </details>
-
-        <details>
-
-          <summary>
-            Microsoft Word Course സൗജന്യമാണോ?
-          </summary>
-
-          <p>
-            Excel Bundle-ൽ Admission എടുക്കുന്നവർക്ക്
-            Microsoft Word Course Bonus ആയി ലഭിക്കും.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Certificate ലഭിക്കുമോ?
-          </summary>
-
-          <p>
-            Excel Course പൂർത്തിയാക്കി ആവശ്യമായ
-            Module Exams, Final Exam എന്നിവ വിജയിക്കുകയും
-            Certificate Approval ലഭിക്കുകയും ചെയ്താൽ
-            Excel Certificate ലഭിക്കും.
-            മറ്റ് Courses-ന് നിലവിൽ Certificate ഇല്ല.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            ജോലി ചെയ്യുന്നവർക്ക് പഠിക്കാൻ കഴിയുമോ?
-          </summary>
-
-          <p>
-            തീർച്ചയായും. നിങ്ങളുടെ സമയത്തിനും
-            സൗകര്യത്തിനും അനുസരിച്ച്
-            ക്ലാസുകൾ കാണാനും പഠിക്കാനും കഴിയും.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Career Development Course-ൽ എന്തൊക്കെയാണ്?
-          </summary>
-
-          <p>
-            ATS-Friendly CV Creation,
-            Professional CV Formatting,
-            LinkedIn Profile Setup,
-            Cover Letter Preparation,
-            Job-Specific CV Customization എന്നിവ പഠിക്കാം.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Elite Package-ൽ എന്തൊക്കെ ലഭിക്കും?
-          </summary>
-
-          <p>
-            Microsoft Excel (including AI in Excel), Microsoft Word,
-            CV Creation, LinkedIn Profile Setup,
-            Cover Letter Preparation എന്നിവ
-            ഒരൊറ്റ Package-ൽ ലഭിക്കും.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            Existing Excel Students-ന് Special Price ഉണ്ടോ?
-          </summary>
-
-          <p>
-            Career Development Course-ന്റെ
-            Existing Student Offer അറിയാൻ
-            WhatsApp വഴി ഞങ്ങളുമായി ബന്ധപ്പെടുക.
-          </p>
-
-        </details>
-
-        <details>
-
-          <summary>
-            എങ്ങനെയാണ് Admission എടുക്കേണ്ടത്?
-          </summary>
-
-          <p>
-            നിങ്ങൾക്ക് അനുയോജ്യമായ Course Package-ന്റെ
-            Join Now ബട്ടൺ ക്ലിക്ക് ചെയ്ത്
-            WhatsApp വഴി ഞങ്ങളുമായി ബന്ധപ്പെടുക.
-            Admission സംബന്ധിച്ച വിവരങ്ങൾ നൽകുന്നതാണ്.
-          </p>
-
-        </details>
-
       </div>
-
     </div>
-
   </section>
 
-  <!-- =========================================
-       ADDITIONAL SERVICES
-  ========================================== -->
-
+  <!-- ADDITIONAL SERVICES -->
   <section class="issa-promo">
-
     <div class="promo-card course">
-
-      <div class="promo-icon">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-
+      <div class="promo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
       <h2>ISSA Academy – Online Courses</h2>
-
-      <p>
-        Develop practical office skills and
-        career-focused knowledge with our
-        Malayalam online training courses.
-      </p>
-
+      <p>4-Course Bundle, individual course pages, and student portal access.</p>
       <div class="promo-points">
-
-        <span class="promo-point">Microsoft Excel</span>
-
-        <span class="promo-point">AI in Excel</span>
-
-        <span class="promo-point">Microsoft Word</span>
-
-        <span class="promo-point">CV Creation</span>
-
-        <span class="promo-point">LinkedIn Setup</span>
-
-        <span class="promo-point">Cover Letter</span>
-
+        <span class="promo-point">Excel + AI</span>
+        <span class="promo-point">Word</span>
+        <span class="promo-point">PowerPoint</span>
+        <span class="promo-point">Outlook</span>
       </div>
-
       <div class="promo-actions">
-
-        <a href="#course-packages"
-           class="academy-btn blue">
-
-          <i class="fa-solid fa-book-open"></i>
-          Explore All Courses
-
-        </a>
-
+        <a href="bundle.html" class="academy-btn blue"><i class="fa-solid fa-book-open"></i> Bundle Details</a>
       </div>
-
-      <p class="promo-note">
-        WhatsApp: +91 97464 31460
-      </p>
-
+      <p class="promo-note">WhatsApp: +91 97464 31460</p>
     </div>
-
-    <!-- EXISTING CV WRITING PROMOTION -->
 
     <div class="promo-card cv">
-
-      <div class="promo-icon">
-        <i class="fa-solid fa-file-lines"></i>
-      </div>
-
+      <div class="promo-icon"><i class="fa-solid fa-file-lines"></i></div>
       <h2>Professional CV Writing Services</h2>
-
-      <p>
-
-        Get a professional CV prepared for your
-        job applications with both ATS-friendly
-        and professionally designed CV options.
-
-      </p>
-
+      <p>ATS-friendly and professionally designed CVs for job applications.</p>
       <div class="promo-points">
-
         <span class="promo-point">ATS Friendly CV</span>
-
-        <span class="promo-point">Designed CV</span>
-
-        <span class="promo-point">Professional Format</span>
-
-        <span class="promo-point">Job Application Ready</span>
-
+        <span class="promo-point">Cover Letter</span>
+        <span class="promo-point">LinkedIn Setup</span>
       </div>
-
       <div class="promo-actions">
-
-        <a
-          href="https://wa.me/919746431460?text=Hi%20ISSA%20Digital%20Services%2C%20I%20am%20interested%20in%20your%20CV%20Writing%20Services."
-          class="promo-btn whatsapp"
-          target="_blank"
-          rel="noopener noreferrer">
-
-          <i class="fa-brands fa-whatsapp"></i>
-          WhatsApp Us
-
+        <a href="https://wa.me/919746431460?text=Hi%20ISSA%20Digital%20Services%2C%20I%20am%20interested%20in%20your%20CV%20Writing%20Services." class="promo-btn whatsapp" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
         </a>
-
       </div>
-
-      <p class="promo-note">
-        WhatsApp: +91 97464 31460
-      </p>
-
+      <p class="promo-note">WhatsApp: +91 97464 31460</p>
     </div>
-
   </section>
 
-  <!-- =========================================
-       FINAL ADMISSION CTA
-  ========================================== -->
-
+  <!-- FINAL ADMISSION CTA -->
   <section class="final-cta">
-
     <div class="academy-container">
-
-      <h2>
-        നിങ്ങളുടെ Career-ലേക്കുള്ള
-        അടുത്ത ചുവടുവെപ്പ് ഇന്നുതന്നെ തുടങ്ങൂ!
-      </h2>
-
-      <p>
-        പുതിയ Skills പഠിക്കാൻ ഇനി കാത്തിരിക്കേണ്ട.
-        നിങ്ങൾക്ക് അനുയോജ്യമായ Course Package
-        തിരഞ്ഞെടുക്കൂ. കൂടുതൽ വിവരങ്ങൾക്കും
-        Admission-നും ഞങ്ങളുമായി ബന്ധപ്പെടൂ.
-      </p>
-
-      <div class="academy-actions"
-           style="justify-content:center">
-
-        <a class="academy-btn green"
-           data-admission="general"
-           href="https://wa.me/919746431460"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <i class="fa-brands fa-whatsapp"></i>
-          Contact ISSA Academy
-
+      <h2>നിങ്ങളുടെ Career-ലേക്കുള്ള അടുത്ത ചുവടുവെപ്പ് ഇന്നുതന്നെ തുടങ്ങൂ!</h2>
+      <p>4-Course Office Mastery Bundle at ₹1,499 — Offer ends December 31, 2026.</p>
+      <div class="academy-actions" style="justify-content:center">
+        <a class="academy-btn green" data-admission="bundle" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> Join Bundle on WhatsApp
         </a>
-
-        <a class="academy-btn outline"
-           href="#course-packages">
-
-          View Course Packages
-
-        </a>
-
+        <a class="academy-btn outline" href="../index.html">Back to Main Site</a>
       </div>
-
     </div>
-
   </section>
-
-  <!-- FOOTER -->
 
   <footer class="academy-footer">
-
-    © 2026 ISSA Academy | ISSA Digital Services
-
-    <br>
-
+    © 2026 ISSA Academy | ISSA Digital Services<br>
     Learn. Grow. Succeed.
-
   </footer>
 
-  <!-- =========================================
-       STICKY MOBILE ADMISSION BUTTON
-  ========================================== -->
-
+  <!-- STICKY MOBILE ADMISSION BUTTON -->
   <div class="mobile-admission-bar">
-
     <div class="mobile-admission-price">
-
-      <small>Excel + AI + Free Word</small>
-
-      <strong data-offer-active hidden>
-        ₹1,299
-      </strong>
-
-      <strong data-offer-expired
-              style="font-size:16px">
-        Enquire Now
-      </strong>
-
+      <small>4-Course Bundle</small>
+      <strong data-offer-active hidden>₹1,499</strong>
+      <strong data-offer-expired style="font-size:16px">Enquire Now</strong>
     </div>
-
-    <a data-admission="excel"
-       href="https://wa.me/919746431460"
-       target="_blank"
-       rel="noopener noreferrer">
-
-      <i class="fa-brands fa-whatsapp"></i>
-      Join Now
-
+    <a data-admission="bundle" href="https://wa.me/919746431460" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-whatsapp"></i> Join Now
     </a>
-
   </div>
 
 </div>
 
-<!-- =========================================
-     MARKETING AND OFFER CONTROLLER
-     NO FIREBASE READS OR WRITES
-========================================== -->
-
+<!-- MARKETING AND OFFER CONTROLLER (NO FIREBASE READS OR WRITES) -->
 <script>
-
   (() => {
-
     "use strict";
 
-    /* =========================================
-       OFFER CONFIGURATION
-       INDIA STANDARD TIME
-    ========================================= */
-
-    const OFFER_END = new Date(
-      "2026-12-04T00:00:00+05:30"
-    ).getTime();
-
+    const OFFER_END = new Date("2026-12-31T23:59:59+05:30").getTime();
     const WHATSAPP_NUMBER = "919746431460";
 
     let previousOfferStatus = null;
-
     let offerTimer = null;
 
-    const activeElements = document.querySelectorAll(
-      "[data-offer-active]"
-    );
-
-    const expiredElements = document.querySelectorAll(
-      "[data-offer-expired]"
-    );
-
-    const admissionLinks = document.querySelectorAll(
-      "[data-admission]"
-    );
+    const activeElements = document.querySelectorAll("[data-offer-active]");
+    const expiredElements = document.querySelectorAll("[data-offer-expired]");
+    const admissionLinks = document.querySelectorAll("[data-admission]");
 
     const countdownElements = {
-
       days: document.getElementById("offerDays"),
-
       hours: document.getElementById("offerHours"),
-
       minutes: document.getElementById("offerMinutes"),
-
       seconds: document.getElementById("offerSeconds")
-
     };
 
-
-    /* =========================================
-       PACKAGE-SPECIFIC WHATSAPP MESSAGES
-    ========================================= */
-
     function updateAdmissionLinks(offerActive) {
-
       const messages = {
-
-        excel: offerActive
-
-          ? "Hi ISSA Academy, I am interested in the Excel with AI + Free Word Bundle at ₹1,299. Please share the admission details."
-
-          : "Hi ISSA Academy, I am interested in the Excel with AI + Word Bundle. Please share the current fee and admission details.",
-
-        career:
-
-          "Hi ISSA Academy, I am interested in the Career Development Bundle at ₹999, including Word, CV Creation, LinkedIn Setup and Cover Letter Preparation. Please share the admission details.",
-
-        elite:
-
-          "Hi ISSA Academy, I am interested in the Elite Package at ₹1,699. Please share the admission details.",
-
-        word:
-
-          "Hi ISSA Academy, I am interested in the standalone Microsoft Word Course. Please share the course fee and admission details.",
-
+        bundle: offerActive
+          ? "Hi ISSA Academy, I am interested in the 4-Course Office Mastery Bundle (Excel + AI, Word, PowerPoint, Outlook) at ₹1,499. Please share admission details."
+          : "Hi ISSA Academy, I am interested in the 4-Course Office Mastery Bundle. Please share the current fee and admission details.",
         existing:
-
-          "Hi ISSA Academy, I am an existing Excel student. Please share the special price for the Career Development Course.",
-
+          "Hi ISSA Academy, I am an existing student. Please share details for upgrades / support.",
         general:
-
-          "Hi ISSA Academy, I would like to know more about your course packages and admission process."
-
+          "Hi ISSA Academy, I would like to know more about your courses and admission process."
       };
 
       admissionLinks.forEach(link => {
-
-        const packageName = link.dataset.admission;
-
-        const message = messages[packageName]
-          || messages.general;
-
-        link.href =
-
-          "https://wa.me/" +
-
-          WHATSAPP_NUMBER +
-
-          "?text=" +
-
-          encodeURIComponent(message);
-
+        const key = link.dataset.admission;
+        const message = messages[key] || messages.general;
+        link.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
       });
-
     }
 
-
-    /* =========================================
-       AUTOMATIC OFFER EXPIRY
-    ========================================= */
-
     function updateOffer() {
-
       const remaining = OFFER_END - Date.now();
-
       const offerActive = remaining > 0;
 
       if (previousOfferStatus !== offerActive) {
-
-        activeElements.forEach(element => {
-
-          element.hidden = !offerActive;
-
-        });
-
-        expiredElements.forEach(element => {
-
-          element.hidden = offerActive;
-
-        });
-
+        activeElements.forEach(el => { el.hidden = !offerActive; });
+        expiredElements.forEach(el => { el.hidden = offerActive; });
         updateAdmissionLinks(offerActive);
-
         previousOfferStatus = offerActive;
-
       }
 
       if (!offerActive) {
-
         if (offerTimer !== null) {
-
           clearInterval(offerTimer);
-
           offerTimer = null;
-
         }
-
         return;
-
       }
 
-      const totalSeconds = Math.floor(
-        remaining / 1000
-      );
-
-      const days = Math.floor(
-        totalSeconds / 86400
-      );
-
-      const hours = Math.floor(
-        (totalSeconds % 86400) / 3600
-      );
-
-      const minutes = Math.floor(
-        (totalSeconds % 3600) / 60
-      );
-
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      countdownElements.days.textContent =
-        String(days).padStart(2, "0");
-
-      countdownElements.hours.textContent =
-        String(hours).padStart(2, "0");
-
-      countdownElements.minutes.textContent =
-        String(minutes).padStart(2, "0");
-
-      countdownElements.seconds.textContent =
-        String(seconds).padStart(2, "0");
-
+      countdownElements.days.textContent = String(days).padStart(2, "0");
+      countdownElements.hours.textContent = String(hours).padStart(2, "0");
+      countdownElements.minutes.textContent = String(minutes).padStart(2, "0");
+      countdownElements.seconds.textContent = String(seconds).padStart(2, "0");
     }
-
-
-    /* =========================================
-       INITIALIZE OFFER
-    ========================================= */
 
     updateOffer();
-
     if (Date.now() < OFFER_END) {
-
-      offerTimer = setInterval(
-        updateOffer,
-        1000
-      );
-
+      offerTimer = setInterval(updateOffer, 1000);
     }
 
-    document.addEventListener(
-      "visibilitychange",
-      () => {
-
-        if (!document.hidden) {
-
-          updateOffer();
-
-        }
-
-      }
-    );
-
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateOffer();
+    });
   })();
-
 </script>
 
-<!-- =========================================
-     ORIGINAL PUBLIC RESOURCE CONTROLLER
-     DO NOT CHANGE
-========================================== -->
-
-<script
-  type="module"
-  src="assets/js/free-resources.js">
-</script>
+<!-- ORIGINAL PUBLIC RESOURCE CONTROLLER -->
+<script type="module" src="assets/js/free-resources.js"></script>
 
 </body>
 </html>
