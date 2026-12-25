@@ -2,241 +2,126 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Module | ISSA Academy</title>
+    <link rel="icon" href="../assets/images/Issa-Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin/add-module.css">
+    <link rel="stylesheet" href="../assets/css/layout/admin-layout.css">
+    <style>
+        .exam-checkbox-row {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 10px;
+            width: auto !important;
+            margin: 0;
+            cursor: pointer;
+        }
 
-    <link rel="icon"
-          href="../assets/images/Issa-Logo.png">
-
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <link rel="stylesheet"
-          href="../assets/css/main.css">
-
-    <link rel="stylesheet"
-          href="../assets/css/admin/add-module.css">
-
-          <link rel="stylesheet" href="../assets/css/layout/admin-layout.css">
-
+        .exam-checkbox-row input[type="checkbox"] {
+            width: 18px !important;
+            height: 18px !important;
+            min-width: 18px;
+            margin: 0;
+            flex: 0 0 auto;
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="admin-layout">
-
-    <aside
-    class="sidebar"
-    id="adminSidebar">
-</aside>
+    <aside class="sidebar" id="adminSidebar"></aside>
 
     <main class="main-content">
-
         <header class="topbar">
-
             <div style="display: flex; align-items: center; gap: 1rem;">
-        <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <span style="font-weight: 700; font-size: 1.25rem; color: #111827;">ISSA Academy</span>
-        </div>
-    </div>
+                <button type="button" id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span style="font-weight: 700; font-size: 1.25rem; color: #111827;">ISSA Academy</span>
+                </div>
+            </div>
 
             <div>
-
                 <h1>Edit Module</h1>
-
                 <p>Update module details.</p>
-
             </div>
 
-            <a href="modules.html"
-               class="btn btn-secondary">
-
+            <a href="modules.html" class="btn btn-secondary">
                 <i class="fa-solid fa-arrow-left"></i>
-
                 Back
-
             </a>
-
         </header>
 
-        <form id="moduleForm"
-              class="form-card">
-
+        <form id="moduleForm" class="form-card">
             <div class="form-grid">
-
                 <div class="form-group">
-
-                    <label>
-
-                        Course
-
-                    </label>
-
-                    <select
-                        id="courseId"
-                        required>
-
-                        <option value="">
-
-                            Loading...
-
-                        </option>
-
+                    <label for="courseId">Course</label>
+                    <select id="courseId" required>
+                        <option value="">Loading...</option>
                     </select>
-
                 </div>
 
                 <div class="form-group">
-
-                    <label>
-
-                        Module Order
-
-                    </label>
-
-                    <input
-                        id="order"
-                        type="number"
-                        min="1"
-                        required>
-
+                    <label for="order">Module Order</label>
+                    <input id="order" type="number" min="1" required>
                 </div>
-
             </div>
 
             <div class="form-group">
-
-                <label>
-
-                    Module Title
-
-                </label>
-
-                <input
-                    id="title"
-                    type="text"
-                    required>
-
+                <label for="title">Module Title</label>
+                <input id="title" type="text" required>
             </div>
 
             <div class="form-group">
-
-                <label>
-
-                    Description
-
-                </label>
-
-                <textarea
-                    id="description"
-                    rows="6">
-
-                </textarea>
-
+                <label for="description">Description</label>
+                <textarea id="description" rows="6"></textarea>
             </div>
 
             <div class="form-group">
-
-                <label>
-
-                    Status
-
-                </label>
-
+                <label for="status">Status</label>
                 <select id="status">
-
-                    <option value="draft">
-
-                        Draft
-
-                    </option>
-
-                    <option value="published">
-
-                        Published
-
-                    </option>
-
+                    <option value="draft">Draft</option>
+                    <option value="published">Published</option>
                 </select>
+            </div>
 
+            <div class="form-group">
+                <label for="moduleExamRequired" class="exam-checkbox-row">
+                    <input type="checkbox" id="moduleExamRequired" checked>
+                    <span>Require Module Exam</span>
+                </label>
             </div>
 
             <div class="form-actions">
-
-                <button
-                    class="btn btn-primary"
-                    type="submit">
-
+                <button class="btn btn-primary" type="submit">
                     <i class="fa-solid fa-floppy-disk"></i>
-
                     Update Module
-
                 </button>
-
             </div>
-
         </form>
-
     </main>
-
 </div>
 
-<div
-    id="pageLoader"
-    class="page-loader hidden">
-
+<div id="pageLoader" class="page-loader hidden">
     <div class="loader-card">
-
-        <img
-            src="../assets/images/Issa-Logo.png"
-            alt="ISSA Academy">
-
+        <img src="../assets/images/Issa-Logo.png" alt="ISSA Academy">
         <div class="loader-spinner"></div>
-
-        <p>
-
-            Loading Module...
-
-        </p>
-
+        <p>Loading Module...</p>
     </div>
-
 </div>
 
-<div
-    id="toastContainer"
-    class="toast-container">
+<div id="toastContainer" class="toast-container"></div>
 
-</div>
-
-<script
-    src="../assets/js/admin/admin-sidebar.js">
-</script>
-
-<script
-    type="module"
-    src="../assets/js/admin/edit-module.js">
-
-</script>
+<script src="../assets/js/admin/admin-sidebar.js"></script>
+<script type="module" src="../assets/js/admin/edit-module.js"></script>
 
 </body>
-
 </html>
