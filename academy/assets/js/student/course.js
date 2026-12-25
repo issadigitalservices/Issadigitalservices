@@ -433,6 +433,15 @@ async function renderBundleCourses(studentId, childCourseIds, meta = {}) {
 }
 
 /* ==========================================================================
+   MODULE EXAM HELPER
+   ========================================================================== */
+
+function isModuleExamRequired(moduleData) {
+    if (!moduleExamRequired) return false;
+    return moduleData?.examRequired !== false;
+}
+
+/* ==========================================================================
    LOAD MODULES (BULK FETCHED FOR INSTANT LOADING)
    ========================================================================== */
 
@@ -516,19 +525,20 @@ async function loadModules(canWatchAnyLesson = false) {
 
     moduleSnapshot.docs.forEach(moduleDoc => {
         const module = moduleDoc.data();
+        const thisModuleNeedsExam = isModuleExamRequired(module);
 
         const locked = moduleExamRequired
             ? module.order > unlockedOrder
             : !previousModulesCompleted;
 
         const moduleLessons = lessonsByModule[moduleDoc.id] || [];
-        const exam = moduleExamRequired ? examsByModule[moduleDoc.id] : null;
+        const exam = thisModuleNeedsExam ? examsByModule[moduleDoc.id] : null;
+
+        const moduleCompleted =
+            moduleLessons.length > 0 &&
+            moduleLessons.every(lesson => completedLessons.has(lesson.id));
 
         if (!moduleExamRequired) {
-            const moduleCompleted =
-                moduleLessons.length > 0 &&
-                moduleLessons.every(lesson => completedLessons.has(lesson.id));
-
             previousModulesCompleted = previousModulesCompleted && moduleCompleted;
         }
 
@@ -545,7 +555,7 @@ async function loadModules(canWatchAnyLesson = false) {
                         <span class="lesson-lock">Locked</span>
                     </a>`;
             });
-            examHTML = moduleExamRequired ? `
+            examHTML = thisModuleNeedsExam ? `
                 <div class="assessment-card locked">
                     <div class="assessment-icon"><i class="fa-solid fa-lock"></i></div>
                     <div class="assessment-content">
@@ -773,6 +783,9 @@ async function loadFinalExam(
     );
 
     const modulesCompleted = moduleSnapshot.docs.every(moduleDoc => {
+        const moduleData = moduleDoc.data();
+        if (!isModuleExamRequired(moduleData)) return true;
+
         const examDoc = allExamsSnapshot.docs.find(examDoc => {
             const exam = examDoc.data();
             return exam.moduleId === moduleDoc.id && exam.type === "module";
