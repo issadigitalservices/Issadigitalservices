@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    ISSA Academy
-   Student Course
+   Student Course (Bundle-Aware, Fast & Cached)
    ========================================================================== */
 
 import {
@@ -27,8 +27,14 @@ import {
     limit
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
+import {
+    resolveStudentCourseAccess,
+    getCourseCached,
+    getBundleChildIds
+} from "../core/bundle-access.js";
+
 /* ==========================================================================
-   DOM
+   DOM & CACHE CONFIG
    ========================================================================== */
 
 const courseTitle = document.getElementById("courseTitle");
@@ -58,6 +64,8 @@ const continueLearningTitle =
 const continueLearningSubtitle =
     document.getElementById("continueLearningSubtitle");
 
+const COURSE_CACHE_TTL_MS = 60 * 1000;
+
 let unlockedOrder = 1;
 let isFinalExamAdminUnlocked = false;
 
@@ -70,6 +78,86 @@ let finalExamRequired = false;
    ========================================================================== */
 
 let completedLessons = new Set();
+
+function getCourseCacheKey(studentId, cid) {
+    return `issa_course_${studentId}_${cid}`;
+}
+
+function readCourseCache(studentId, cid) {
+    try {
+        const raw = sessionStorage.getItem(getCourseCacheKey(studentId, cid));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || Date.now() - parsed.ts > COURSE_CACHE_TTL_MS) return null;
+        return parsed;
+    } catch {
+        return null;
+    }
+}
+
+function writeCourseCache(studentId, cid, payload) {
+    try {
+        sessionStorage.setItem(
+            getCourseCacheKey(studentId, cid),
+            JSON.stringify({ ts: Date.now(), ...payload })
+        );
+    } catch {
+        // Ignore quota / private-mode errors
+    }
+}
+
+function applyCachedCourseUI(cached) {
+    if (!cached) return;
+    if (courseTitle && cached.title) courseTitle.textContent = cached.title;
+    if (bannerTitle && cached.title) bannerTitle.textContent = cached.title;
+    if (courseCategory) courseCategory.textContent = cached.category || "";
+    if (courseDescription) courseDescription.textContent = cached.description || "";
+    if (courseThumbnail && cached.thumbnail) courseThumbnail.src = cached.thumbnail;
+
+    if (moduleCount) moduleCount.textContent = cached.moduleCount ?? "0";
+    if (lessonCountCard) lessonCountCard.textContent = cached.lessonCount ?? "0";
+    if (lessonCount) lessonCount.textContent = cached.lessonCount ?? "0";
+    if (progressText) progressText.textContent = cached.progressText ?? "0%";
+    if (overallProgress) overallProgress.textContent = cached.progressText ?? "0%";
+    if (overallProgressBar) overallProgressBar.style.width = cached.progressWidth ?? "0%";
+
+    const completedEl = document.getElementById("completedLessons");
+    const totalEl = document.getElementById("lessonCountProgress");
+    if (completedEl) completedEl.textContent = cached.completedLessons ?? "0";
+    if (totalEl) totalEl.textContent = cached.lessonCount ?? "0";
+
+    if (certificateStatus && cached.certificateHtml != null) {
+        certificateStatus.innerHTML = cached.certificateHtml;
+    }
+
+    if (moduleList && cached.moduleHtml != null) {
+        moduleList.innerHTML = cached.moduleHtml;
+        moduleList.querySelectorAll(".module-header").forEach(header => {
+            header.addEventListener("click", () => {
+                if (header.nextElementSibling) {
+                    header.nextElementSibling.classList.toggle("show");
+                }
+            });
+        });
+    }
+
+    if (finalExamContainer && cached.finalExamHtml != null) {
+        finalExamContainer.innerHTML = cached.finalExamHtml;
+        finalExamContainer.style.display = cached.finalExamHtml ? "" : "none";
+    }
+
+    if (
+        cached.nextLearningTarget &&
+        continueLearningCard &&
+        continueLearningTitle &&
+        continueLearningSubtitle
+    ) {
+        continueLearningCard.href = cached.nextLearningTarget.url;
+        continueLearningTitle.textContent = cached.nextLearningTarget.title;
+        continueLearningSubtitle.textContent = cached.nextLearningTarget.subtitle;
+        continueLearningCard.style.display = "flex";
+    }
+}
 
 /* ==========================================================================
    URL
@@ -95,61 +183,79 @@ onAuthStateChanged(auth, async user => {
         return;
     }
 
-    showLoader();
-    await loadCourse(user.uid);
+    const cached = courseId ? readCourseCache(user.uid, courseId) : null;
+    if (cached) {
+        applyCachedCourseUI(cached);
+    } else {
+        showLoader();
+    }
+
+    try {
+        await loadCourse(user.uid, { background: Boolean(cached) });
+    } catch (error) {
+        console.error("Failed to load course:", error);
+        if (!cached) {
+            showToast("Failed to load course details.", "error");
+        }
+    } finally {
+        hideLoader();
+    }
 });
 
 /* ==========================================================================
    LOAD COURSE
    ========================================================================== */
 
-async function loadCourse(studentId) {
-    const [courseSnap, enrollment, snapshot] = await Promise.all([
-        getDoc(doc(db, "courses", courseId)),
+async function loadCourse(studentId, { background = false } = {}) {
+    const isExcelCourse =
+        courseId === "microsoft-excel-mastery-basic-to-advanced";
+
+    const [courseDoc, directEnrollmentSnap] = await Promise.all([
+        getCourseCached(courseId),
         getDocs(query(
             collection(db, "enrollments"),
             where("studentId", "==", studentId),
             where("courseId", "==", courseId),
-            where("approvalStatus", "==", "Approved")
-        )),
-        getCountFromServer(query(
-    collection(db, "moduleProgress"),
-    where("studentId", "==", studentId),
-    where("courseId", "==", courseId)
-))
+            where("approvalStatus", "==", "Approved"),
+            limit(1)
+        ))
     ]);
 
-    if (!courseSnap.exists()) {
-        showToast("Course not found.", "error");
+    if (!courseDoc) {
+        if (!background) showToast("Course not found.", "error");
         return;
     }
 
-    const course = courseSnap.data();
+    const course = courseDoc;
+    const bundleChildren = getBundleChildIds(course);
+    const isBundleCourse = course.isBundle === true || bundleChildren.length > 0;
 
-const isExcelCourse =
-    courseId === "microsoft-excel-mastery-basic-to-advanced";
+    certificateAvailable = course.certificate ?? isExcelCourse;
+    moduleExamRequired = course.moduleExamRequired ?? isExcelCourse;
+    finalExamRequired = course.finalExamRequired ?? isExcelCourse;
+    isFinalExamAdminUnlocked = course.isFinalExamUnlocked === true;
 
-certificateAvailable =
-    course.certificate ?? isExcelCourse;
+    const thumbSrc = course.thumbnail || "../assets/images/courses/excel-masterclass.jpg";
 
-moduleExamRequired =
-    course.moduleExamRequired ?? isExcelCourse;
+    if (courseTitle) courseTitle.textContent = course.title;
+    if (bannerTitle) bannerTitle.textContent = course.title;
+    if (courseCategory) courseCategory.textContent = course.category || "";
+    if (courseDescription) courseDescription.textContent = course.description || "";
+    if (courseThumbnail) courseThumbnail.src = thumbSrc;
 
-finalExamRequired =
-    course.finalExamRequired ?? isExcelCourse;
+    let activeEnrollment = null;
+    if (!directEnrollmentSnap.empty) {
+        const docSnap = directEnrollmentSnap.docs[0];
+        activeEnrollment = { id: docSnap.id, ...docSnap.data() };
+    } else {
+        const access = await resolveStudentCourseAccess(studentId);
+        activeEnrollment =
+            access.directEnrollments.get(courseId) ||
+            access.grantedByBundle.get(courseId)?.enrollment ||
+            null;
+    }
 
-isFinalExamAdminUnlocked =
-    course.isFinalExamUnlocked === true;
-
-    courseTitle.textContent = course.title;
-    bannerTitle.textContent = course.title;
-    courseCategory.textContent = course.category || "";
-    courseDescription.textContent = course.description || "";
-    courseThumbnail.src =
-    course.thumbnail ||
-    "../assets/images/courses/excel-masterclass.jpg";
-
-    if (enrollment.empty) {
+    if (!activeEnrollment) {
         showToast("You are not enrolled in this course.", "error");
         setTimeout(() => {
             location.href = "my-courses.html";
@@ -157,40 +263,173 @@ isFinalExamAdminUnlocked =
         return;
     }
 
-    unlockedOrder = snapshot.data().count + 1;
+    if (isBundleCourse) {
+        await renderBundleCourses(studentId, bundleChildren, {
+            title: course.title,
+            category: course.category || "",
+            description: course.description || "",
+            thumbnail: thumbSrc
+        });
+        return;
+    }
 
-    
+    const moduleProgressPromise = moduleExamRequired
+        ? getCountFromServer(query(
+            collection(db, "moduleProgress"),
+            where("studentId", "==", studentId),
+            where("courseId", "==", courseId)
+        ))
+        : Promise.resolve(null);
 
-    hideLoader();
+    const certPromise = certificateAvailable
+        ? loadCertificateStatus(studentId)
+        : Promise.resolve().then(() => {
+            const titleEl = document.getElementById("certificateCardTitle");
+            const iconEl = document.getElementById("certificateCardIcon");
+            if (titleEl) titleEl.textContent = "Completed Lessons";
+            if (iconEl) iconEl.className = "fa-solid fa-circle-check";
+            if (certificateStatus) certificateStatus.textContent = "0 / 0";
+        });
 
-    // Trigger UI builders simultaneously
-    const canWatchAnyLesson = enrollment.docs.some(enrollmentDoc => {
-    const data = enrollmentDoc.data();
+    const canWatchAnyLesson =
+        activeEnrollment.allowAllLessons === true &&
+        (!("expiresAt" in activeEnrollment) ||
+            activeEnrollment.expiresAt?.toMillis() > Date.now());
 
-    return data.allowAllLessons === true &&
-        (!("expiresAt" in data) ||
-            data.expiresAt?.toMillis() > Date.now());
-});
+    const [moduleProgressSnap, moduleResult] = await Promise.all([
+        moduleProgressPromise,
+        loadModules(canWatchAnyLesson)
+    ]);
 
-if (certificateAvailable) {
+    if (moduleProgressSnap) {
+        unlockedOrder = moduleProgressSnap.data().count + 1;
+    }
 
-    loadCertificateStatus(studentId);
+    await certPromise;
 
-} else {
-
-    document.getElementById(
-        "certificateCardTitle"
-    ).textContent = "Completed Lessons";
-
-    document.getElementById(
-        "certificateCardIcon"
-    ).className = "fa-solid fa-circle-check";
-
-    certificateStatus.textContent = "0 / 0";
-
+    writeCourseCache(studentId, courseId, {
+        title: course.title,
+        category: course.category || "",
+        description: course.description || "",
+        thumbnail: thumbSrc,
+        moduleCount: moduleResult?.moduleCount ?? "0",
+        lessonCount: moduleResult?.lessonCount ?? "0",
+        completedLessons: moduleResult?.completedLessons ?? "0",
+        progressText: moduleResult?.progressText ?? "0%",
+        progressWidth: moduleResult?.progressWidth ?? "0%",
+        certificateHtml: certificateStatus ? certificateStatus.innerHTML : "",
+        moduleHtml: moduleList ? moduleList.innerHTML : "",
+        finalExamHtml: finalExamContainer ? finalExamContainer.innerHTML : "",
+        nextLearningTarget: moduleResult?.nextLearningTarget ?? null
+    });
 }
 
-await loadModules(canWatchAnyLesson);   
+/* ==========================================================================
+   RENDER BUNDLE COURSES (PARALLELIZED)
+   ========================================================================== */
+
+async function renderBundleCourses(studentId, childCourseIds, meta = {}) {
+    moduleList.innerHTML = "";
+
+    if (continueLearningCard) continueLearningCard.style.display = "none";
+    if (finalExamContainer) {
+        finalExamContainer.innerHTML = "";
+        finalExamContainer.style.display = "none";
+    }
+
+    const certTitle = document.getElementById("certificateCardTitle");
+    const certIcon = document.getElementById("certificateCardIcon");
+    if (certTitle) certTitle.textContent = "Completed Lessons";
+    if (certIcon) certIcon.className = "fa-solid fa-circle-check";
+
+    if (!childCourseIds.length) {
+        moduleList.innerHTML = "<h3>No courses linked to this bundle yet.</h3>";
+        if (moduleCount) moduleCount.textContent = "0";
+        if (lessonCountCard) lessonCountCard.textContent = "0";
+        if (lessonCount) lessonCount.textContent = "0";
+        if (certificateStatus) certificateStatus.textContent = "0 / 0";
+        return;
+    }
+
+    const childResults = await Promise.all(
+        childCourseIds.map(async childId => {
+            const [childCourse, lessonsSnap, completedSnap] = await Promise.all([
+                getCourseCached(childId),
+                getDocs(query(collection(db, "lessons"), where("courseId", "==", childId))),
+                getDocs(
+                    query(
+                        collection(db, "lessonProgress"),
+                        where("studentId", "==", studentId),
+                        where("courseId", "==", childId),
+                        where("completed", "==", true)
+                    )
+                )
+            ]);
+            return { childId, childCourse, lessonsSnap, completedSnap };
+        })
+    );
+
+    let totalLessonsAll = 0;
+    let totalCompletedAll = 0;
+    let cardsHTML = "";
+
+    for (const { childId, childCourse, lessonsSnap, completedSnap } of childResults) {
+        if (!childCourse) continue;
+
+        const lessonsTotal = lessonsSnap.size;
+        const completedTotal = completedSnap.size;
+        const pct = lessonsTotal > 0
+            ? Math.round((completedTotal / lessonsTotal) * 100)
+            : 0;
+
+        totalLessonsAll += lessonsTotal;
+        totalCompletedAll += completedTotal;
+
+        cardsHTML += `
+            <div class="module-card">
+                <div class="module-header" style="cursor: default;">
+                    <div>
+                        <div class="module-title">${childCourse.title || childId}</div>
+                        <small style="color:#6b7280;">${completedTotal} / ${lessonsTotal} lessons completed (${pct}%)</small>
+                    </div>
+                    <a href="course.html?id=${childId}" class="assessment-btn">Open Course</a>
+                </div>
+            </div>
+        `;
+    }
+
+    moduleList.innerHTML = cardsHTML;
+
+    if (moduleCount) moduleCount.textContent = String(childCourseIds.length);
+    if (lessonCountCard) lessonCountCard.textContent = String(totalLessonsAll);
+    if (lessonCount) lessonCount.textContent = String(totalLessonsAll);
+
+    const overallPct = totalLessonsAll > 0
+        ? Math.round((totalCompletedAll / totalLessonsAll) * 100)
+        : 0;
+
+    if (progressText) progressText.textContent = `${overallPct}%`;
+    if (overallProgress) overallProgress.textContent = `${overallPct}%`;
+    if (overallProgressBar) overallProgressBar.style.width = `${overallPct}%`;
+    if (certificateStatus) certificateStatus.textContent = `${totalCompletedAll} / ${totalLessonsAll}`;
+
+    const completedEl = document.getElementById("completedLessons");
+    const totalEl = document.getElementById("lessonCountProgress");
+    if (completedEl) completedEl.textContent = String(totalCompletedAll);
+    if (totalEl) totalEl.textContent = String(totalLessonsAll);
+
+    writeCourseCache(studentId, courseId, {
+        ...meta,
+        moduleCount: String(childCourseIds.length),
+        lessonCount: String(totalLessonsAll),
+        completedLessons: String(totalCompletedAll),
+        progressText: `${overallPct}%`,
+        progressWidth: `${overallPct}%`,
+        certificateHtml: `${totalCompletedAll} / ${totalLessonsAll}`,
+        moduleHtml: cardsHTML,
+        finalExamHtml: "",
+        nextLearningTarget: null
+    });
 }
 
 /* ==========================================================================
@@ -198,64 +437,51 @@ await loadModules(canWatchAnyLesson);
    ========================================================================== */
 
 async function loadModules(canWatchAnyLesson = false) {
-    moduleList.innerHTML = "";
+    const requiresExams = moduleExamRequired || finalExamRequired;
 
-    // Step 1: Bulk fetch EVERYTHING for this course in only 4 queries max
-    const requiresExams =
-    moduleExamRequired || finalExamRequired;
-
-const [
-    lessonProgressSnapshot,
-    moduleSnapshot,
-    allLessonsSnapshot,
-    allExamsSnapshot,
-    allAttemptsSnapshot
-] = await Promise.all([
-
-    getDocs(query(
-        collection(db, "lessonProgress"),
-        where("studentId", "==", auth.currentUser.uid),
-        where("courseId", "==", courseId)
-    )),
-
-    getDocs(query(
-        collection(db, "modules"),
-        where("courseId", "==", courseId),
-        orderBy("order")
-    )),
-
-    getDocs(query(
-        collection(db, "lessons"),
-        where("courseId", "==", courseId),
-        orderBy("order")
-    )),
-
-    requiresExams
-        ? getDocs(query(
-            collection(db, "exams"),
-            where("courseId", "==", courseId)
-        ))
-        : Promise.resolve([]),
-
-    requiresExams
-        ? getDocs(query(
-            collection(db, "examAttempts"),
+    const [
+        lessonProgressSnapshot,
+        moduleSnapshot,
+        allLessonsSnapshot,
+        allExamsSnapshot,
+        allAttemptsSnapshot
+    ] = await Promise.all([
+        getDocs(query(
+            collection(db, "lessonProgress"),
             where("studentId", "==", auth.currentUser.uid),
-            where("passed", "==", true)
-        ))
-        : Promise.resolve([])
-
-]);
+            where("courseId", "==", courseId)
+        )),
+        getDocs(query(
+            collection(db, "modules"),
+            where("courseId", "==", courseId),
+            orderBy("order")
+        )),
+        getDocs(query(
+            collection(db, "lessons"),
+            where("courseId", "==", courseId),
+            orderBy("order")
+        )),
+        requiresExams
+            ? getDocs(query(collection(db, "exams"), where("courseId", "==", courseId)))
+            : Promise.resolve([]),
+        requiresExams
+            ? getDocs(query(
+                collection(db, "examAttempts"),
+                where("studentId", "==", auth.currentUser.uid),
+                where("passed", "==", true)
+            ))
+            : Promise.resolve([])
+    ]);
 
     completedLessons.clear();
-    lessonProgressSnapshot.forEach(doc => {
-        if (doc.data().completed) completedLessons.add(doc.data().lessonId);
+    lessonProgressSnapshot.forEach(docSnap => {
+        if (docSnap.data().completed) completedLessons.add(docSnap.data().lessonId);
     });
 
     const passedExamIds = new Set();
     const passedExamData = {};
-    allAttemptsSnapshot.forEach(doc => {
-        const data = doc.data();
+    allAttemptsSnapshot.forEach(docSnap => {
+        const data = docSnap.data();
         passedExamIds.add(data.examId);
         passedExamData[data.examId] = data;
     });
@@ -263,12 +489,11 @@ const [
     const totalModules = moduleSnapshot.size;
     if (moduleSnapshot.empty) {
         moduleList.innerHTML = "<h3>No modules found.</h3>";
-        moduleCount.textContent = "0";
-        lessonCountCard.textContent = "0";
-        return;
+        if (moduleCount) moduleCount.textContent = "0";
+        if (lessonCountCard) lessonCountCard.textContent = "0";
+        return { moduleCount: "0", lessonCount: "0", completedLessons: "0", progressText: "0%", progressWidth: "0%" };
     }
 
-    // Step 2: Map fetched data in memory without network delays
     const lessonsByModule = {};
     allLessonsSnapshot.forEach(docSnap => {
         const lesson = { id: docSnap.id, ...docSnap.data() };
@@ -283,50 +508,29 @@ const [
     });
 
     let totalLessonsCount = 0;
-let modulesHTML = "";
+    let modulesHTML = "";
+    let previousModulesCompleted = true;
+    let nextLearningTarget = null;
 
-let previousModulesCompleted = true;
-
-let nextLearningTarget = null;
-
-if (continueLearningCard) {
-    continueLearningCard.style.display = "none";
-}
+    if (continueLearningCard) continueLearningCard.style.display = "none";
 
     moduleSnapshot.docs.forEach(moduleDoc => {
         const module = moduleDoc.data();
 
-const hasModule6Access =
-            auth.currentUser?.uid === "3BtITlJ57AXq9x7Pph7KOzRe0GI2" &&
-            courseId === "microsoft-excel-mastery-basic-to-advanced" &&
-            Number(module.order) === 6;
-
         const locked = moduleExamRequired
+            ? module.order > unlockedOrder
+            : !previousModulesCompleted;
 
-    ? module.order > unlockedOrder &&
-      !hasModule6Access
+        const moduleLessons = lessonsByModule[moduleDoc.id] || [];
+        const exam = moduleExamRequired ? examsByModule[moduleDoc.id] : null;
 
-    : !previousModulesCompleted;
-        const moduleLessons =
-    lessonsByModule[moduleDoc.id] || [];
+        if (!moduleExamRequired) {
+            const moduleCompleted =
+                moduleLessons.length > 0 &&
+                moduleLessons.every(lesson => completedLessons.has(lesson.id));
 
-const exam = moduleExamRequired
-    ? examsByModule[moduleDoc.id]
-    : null;
-
-if (!moduleExamRequired) {
-
-    const moduleCompleted =
-        moduleLessons.length > 0 &&
-        moduleLessons.every(
-            lesson => completedLessons.has(lesson.id)
-        );
-
-    previousModulesCompleted =
-        previousModulesCompleted &&
-        moduleCompleted;
-
-}
+            previousModulesCompleted = previousModulesCompleted && moduleCompleted;
+        }
 
         totalLessonsCount += moduleLessons.length;
 
@@ -342,46 +546,28 @@ if (!moduleExamRequired) {
                     </a>`;
             });
             examHTML = moduleExamRequired ? `
-    <div class="assessment-card locked">
-
-        <div class="assessment-icon">
-            <i class="fa-solid fa-lock"></i>
-        </div>
-
-        <div class="assessment-content">
-            <h4>Module Exam</h4>
-            <p>
-                Complete the previous Module Exam
-                to unlock this module.
-            </p>
-        </div>
-
-        <div class="assessment-btn disabled">
-            Locked
-        </div>
-
-    </div>
-` : "";
+                <div class="assessment-card locked">
+                    <div class="assessment-icon"><i class="fa-solid fa-lock"></i></div>
+                    <div class="assessment-content">
+                        <h4>Module Exam</h4>
+                        <p>Complete the previous Module Exam to unlock this module.</p>
+                    </div>
+                    <div class="assessment-btn disabled">Locked</div>
+                </div>` : "";
         } else {
             moduleLessons.forEach((lesson, index) => {
                 const lessonLocked =
-    !canWatchAnyLesson &&
-    index > 0 &&
-    !completedLessons.has(moduleLessons[index - 1].id);
+                    !canWatchAnyLesson &&
+                    index > 0 &&
+                    !completedLessons.has(moduleLessons[index - 1].id);
 
-    if (
-    !nextLearningTarget &&
-    !lessonLocked &&
-    !completedLessons.has(lesson.id)
-) {
-    nextLearningTarget = {
-        url: `lesson.html?id=${lesson.id}`,
-        title: completedLessons.size === 0
-            ? "Start Learning"
-            : "Continue Learning",
-        subtitle: `Up next: ${lesson.title}`
-    };
-}
+                if (!nextLearningTarget && !lessonLocked && !completedLessons.has(lesson.id)) {
+                    nextLearningTarget = {
+                        url: `lesson.html?id=${lesson.id}`,
+                        title: completedLessons.size === 0 ? "Start Learning" : "Continue Learning",
+                        subtitle: `Up next: ${lesson.title}`
+                    };
+                }
 
                 lessonsHTML += `
                     <a href="${lessonLocked ? "#" : `lesson.html?id=${lesson.id}`}" class="lesson-item ${lessonLocked ? "locked" : ""}">
@@ -393,7 +579,9 @@ if (!moduleExamRequired) {
                     </a>`;
             });
 
-            const allLessonsCompleted = moduleLessons.length > 0 && moduleLessons.every(lesson => completedLessons.has(lesson.id));
+            const allLessonsCompleted =
+                moduleLessons.length > 0 &&
+                moduleLessons.every(lesson => completedLessons.has(lesson.id));
 
             if (exam) {
                 if (!locked && passedExamIds.has(exam.id)) {
@@ -402,30 +590,28 @@ if (!moduleExamRequired) {
                         <div class="assessment-card passed">
                             <div class="assessment-icon"><i class="fa-solid fa-circle-check"></i></div>
                             <div class="assessment-content">
-    <h4>${exam.title}</h4>
-    <p>
-        Score: ${attempt.score}/${attempt.totalMarks} (${attempt.percentage}%)
-        <br>
-        <strong style="color:#16a34a;">✅ Passed</strong>
-    </p>
-</div>
-
-<a
-    href="exam-result.html?id=${exam.id}&score=${attempt.score}&total=${attempt.totalMarks}&percentage=${attempt.percentage}&passed=true"
-    class="assessment-btn">
-    <i class="fa-solid fa-eye"></i>
-    Review Answers
-</a>
+                                <h4>${exam.title}</h4>
+                                <p>
+                                    Score: ${attempt.score}/${attempt.totalMarks} (${attempt.percentage}%)
+                                    <br>
+                                    <strong style="color:#16a34a;">✅ Passed</strong>
+                                </p>
+                            </div>
+                            <a
+                                href="exam-result.html?id=${exam.id}&score=${attempt.score}&total=${attempt.totalMarks}&percentage=${attempt.percentage}&passed=true"
+                                class="assessment-btn">
+                                <i class="fa-solid fa-eye"></i>
+                                Review Answers
+                            </a>
                         </div>`;
                 } else if (!locked && allLessonsCompleted) {
-
                     if (!nextLearningTarget) {
-    nextLearningTarget = {
-        url: `start-assessment.html?id=${exam.id}&courseId=${courseId}`,
-        title: "Continue Learning",
-        subtitle: `Up next: ${exam.title || "Module Exam"}`
-    };
-}
+                        nextLearningTarget = {
+                            url: `start-assessment.html?id=${exam.id}&courseId=${courseId}`,
+                            title: "Continue Learning",
+                            subtitle: `Up next: ${exam.title || "Module Exam"}`
+                        };
+                    }
                     examHTML = `
                         <div class="assessment-card">
                             <div class="assessment-icon"><i class="fa-solid fa-file-circle-question"></i></div>
@@ -464,96 +650,91 @@ if (!moduleExamRequired) {
 
     moduleList.innerHTML = modulesHTML;
 
-    // Update UI Counters
-    moduleCount.textContent = totalModules;
-    lessonCountCard.textContent = totalLessonsCount;
-    lessonCount.textContent = totalLessonsCount;
-
     const completedLessonCount = lessonProgressSnapshot.docs.filter(
-        doc => doc.data().completed === true
+        docSnap => docSnap.data().completed === true
     ).length;
 
-    const percentage = totalLessonsCount > 0 ? Math.round((completedLessonCount / totalLessonsCount) * 100) : 0;
-    progressText.textContent = `${percentage}%`;
-    overallProgress.textContent = `${percentage}%`;
-    overallProgressBar.style.width = `${percentage}%`;
+    const percentage = totalLessonsCount > 0
+        ? Math.round((completedLessonCount / totalLessonsCount) * 100)
+        : 0;
 
-    document.getElementById("completedLessons").textContent = completedLessonCount;
-    document.getElementById("lessonCountProgress").textContent = totalLessonsCount;
+    if (moduleCount) moduleCount.textContent = totalModules;
+    if (lessonCountCard) lessonCountCard.textContent = totalLessonsCount;
+    if (lessonCount) lessonCount.textContent = totalLessonsCount;
+    if (progressText) progressText.textContent = `${percentage}%`;
+    if (overallProgress) overallProgress.textContent = `${percentage}%`;
+    if (overallProgressBar) overallProgressBar.style.width = `${percentage}%`;
 
-    if (!certificateAvailable) {
+    const completedEl = document.getElementById("completedLessons");
+    const totalEl = document.getElementById("lessonCountProgress");
+    if (completedEl) completedEl.textContent = completedLessonCount;
+    if (totalEl) totalEl.textContent = totalLessonsCount;
 
-    certificateStatus.textContent =
-        `${completedLessonCount} / ${totalLessonsCount}`;
+    if (!certificateAvailable && certificateStatus) {
+        certificateStatus.textContent = `${completedLessonCount} / ${totalLessonsCount}`;
+    }
 
-}
-
-    document.querySelectorAll(".module-header").forEach(header => {
+    moduleList.querySelectorAll(".module-header").forEach(header => {
         header.addEventListener("click", () => {
-            header.nextElementSibling.classList.toggle("show");
+            if (header.nextElementSibling) {
+                header.nextElementSibling.classList.toggle("show");
+            }
         });
     });
 
     if (finalExamRequired) {
-
-    await loadFinalExam(
-    moduleSnapshot,
-    allExamsSnapshot,
-    allAttemptsSnapshot
-);
-
-} else {
-
-    finalExamContainer.innerHTML = "";
-    finalExamContainer.style.display = "none";
-
-}
-
-// Check whether the Final Exam is available
-if (!nextLearningTarget && finalExamRequired) {
-
-    const finalExamLink = finalExamContainer.querySelector(
-        'a.assessment-btn[href^="start-assessment.html"]'
-    );
-
-    if (finalExamLink) {
-        nextLearningTarget = {
-            url: finalExamLink.getAttribute("href"),
-            title: "Continue Learning",
-            subtitle: "Up next: Final Exam"
-        };
+        await loadFinalExam(moduleSnapshot, allExamsSnapshot, allAttemptsSnapshot);
+    } else if (finalExamContainer) {
+        finalExamContainer.innerHTML = "";
+        finalExamContainer.style.display = "none";
     }
-}
 
-// Display Continue Learning
-if (
-    nextLearningTarget &&
-    continueLearningCard &&
-    continueLearningTitle &&
-    continueLearningSubtitle
-) {
-    continueLearningCard.href = nextLearningTarget.url;
+    if (!nextLearningTarget && finalExamRequired && finalExamContainer) {
+        const finalExamLink = finalExamContainer.querySelector(
+            'a.assessment-btn[href^="start-assessment.html"]'
+        );
+        if (finalExamLink) {
+            nextLearningTarget = {
+                url: finalExamLink.getAttribute("href"),
+                title: "Continue Learning",
+                subtitle: "Up next: Final Exam"
+            };
+        }
+    }
 
-    continueLearningTitle.textContent =
-        nextLearningTarget.title;
+    if (
+        nextLearningTarget &&
+        continueLearningCard &&
+        continueLearningTitle &&
+        continueLearningSubtitle
+    ) {
+        continueLearningCard.href = nextLearningTarget.url;
+        continueLearningTitle.textContent = nextLearningTarget.title;
+        continueLearningSubtitle.textContent = nextLearningTarget.subtitle;
+        continueLearningCard.style.display = "flex";
+    }
 
-    continueLearningSubtitle.textContent =
-        nextLearningTarget.subtitle;
-
-    continueLearningCard.style.display = "flex";
-}
-
+    return {
+        moduleCount: String(totalModules),
+        lessonCount: String(totalLessonsCount),
+        completedLessons: String(completedLessonCount),
+        progressText: `${percentage}%`,
+        progressWidth: `${percentage}%`,
+        nextLearningTarget
+    };
 }
 
 async function loadCertificateStatus(studentId) {
     const snapshot = await getDocs(
-    query(
-        collection(db, "certificates"),
-        where("studentId", "==", studentId),
-        where("courseId", "==", courseId),
-        limit(1)
-    )
-);
+        query(
+            collection(db, "certificates"),
+            where("studentId", "==", studentId),
+            where("courseId", "==", courseId),
+            limit(1)
+        )
+    );
+
+    if (!certificateStatus) return;
 
     if (snapshot.empty) {
         certificateStatus.textContent = "Locked";
@@ -576,64 +757,38 @@ async function loadFinalExam(
     allExamsSnapshot,
     allAttemptsSnapshot
 ) {
-
+    if (!finalExamContainer) return;
     finalExamContainer.innerHTML = "";
 
     const finalExamDoc = allExamsSnapshot.docs.find(
         examDoc => examDoc.data().type === "final"
     );
 
-    if (!finalExamDoc) {
-        return;
-    }
+    if (!finalExamDoc) return;
 
     const finalExam = finalExamDoc.data();
 
     const passedExamIds = new Set(
-        allAttemptsSnapshot.docs.map(
-            attemptDoc => attemptDoc.data().examId
-        )
+        allAttemptsSnapshot.docs.map(attemptDoc => attemptDoc.data().examId)
     );
 
-    const modulesCompleted = moduleSnapshot.docs.every(
-        moduleDoc => {
-
-            const examDoc = allExamsSnapshot.docs.find(
-                examDoc => {
-
-                    const exam = examDoc.data();
-
-                    return exam.moduleId === moduleDoc.id &&
-                        exam.type === "module";
-
-                }
-            );
-
-            return examDoc
-                ? passedExamIds.has(examDoc.id)
-                : false;
-
-        }
-    );
+    const modulesCompleted = moduleSnapshot.docs.every(moduleDoc => {
+        const examDoc = allExamsSnapshot.docs.find(examDoc => {
+            const exam = examDoc.data();
+            return exam.moduleId === moduleDoc.id && exam.type === "module";
+        });
+        return examDoc ? passedExamIds.has(examDoc.id) : false;
+    });
 
     const finalAttemptDoc = allAttemptsSnapshot.docs.find(
-        attemptDoc =>
-            attemptDoc.data().examId === finalExamDoc.id
+        attemptDoc => attemptDoc.data().examId === finalExamDoc.id
     );
 
-    const attemptSnapshot = {
-        empty: !finalAttemptDoc,
-        docs: finalAttemptDoc ? [finalAttemptDoc] : []
-    };
-
-    if (!attemptSnapshot.empty) {
-        const attempt = attemptSnapshot.docs[0].data();
-
+    if (finalAttemptDoc) {
+        const attempt = finalAttemptDoc.data();
         finalExamContainer.innerHTML = `
             <div class="assessment-card passed">
-                <div class="assessment-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+                <div class="assessment-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                 <div class="assessment-content">
                     <h4>${finalExam.title}</h4>
                     <p>
@@ -647,12 +802,10 @@ async function loadFinalExam(
         return;
     }
 
-    if (modulesCompleted) {
+    if (modulesCompleted || isFinalExamAdminUnlocked) {
         finalExamContainer.innerHTML = `
             <div class="assessment-card">
-                <div class="assessment-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
+                <div class="assessment-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                 <div class="assessment-content">
                     <h4>${finalExam.title}</h4>
                     <p>Complete the Final Exam to complete your course.</p>
@@ -665,16 +818,12 @@ async function loadFinalExam(
     } else {
         finalExamContainer.innerHTML = `
             <div class="assessment-card locked">
-                <div class="assessment-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
+                <div class="assessment-icon"><i class="fa-solid fa-lock"></i></div>
                 <div class="assessment-content">
                     <h4>Final Certification Exam</h4>
                     <p>Complete all Module Exams to unlock the Final Exam.</p>
                 </div>
-                <div class="assessment-btn disabled">
-                    Locked
-                </div>
+                <div class="assessment-btn disabled">Locked</div>
             </div>
         `;
     }
@@ -684,16 +833,24 @@ async function loadFinalExam(
    LOGOUT & HELPERS
    ========================================================================== */
 
-logoutBtn.addEventListener("click", async event => {
-    event.preventDefault();
-    await signOut(auth);
-    location.href = "login.html";
-});
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", async event => {
+        event.preventDefault();
+        await signOut(auth);
+        location.href = "login.html";
+    });
+}
 
-function showLoader() { loader.classList.remove("hidden"); }
-function hideLoader() { loader.classList.add("hidden"); }
+function showLoader() {
+    if (loader) loader.classList.remove("hidden");
+}
+
+function hideLoader() {
+    if (loader) loader.classList.add("hidden");
+}
 
 function showToast(message, type = "success") {
+    if (!toastContainer) return;
     const toast = document.createElement("div");
     toast.className = `toast ${type}`;
     toast.textContent = message;

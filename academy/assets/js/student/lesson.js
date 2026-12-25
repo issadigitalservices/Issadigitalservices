@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    ISSA Academy
-   Student Lesson
+   Student Lesson (Fast, Bundle-Aware & Plyr Auto-Recovery)
    ========================================================================== */
 
 import {
@@ -29,6 +29,11 @@ import {
     limit,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+import {
+    resolveStudentCourseAccess,
+    getCourseCached
+} from "../core/bundle-access.js";
 
 /* ==========================================================================
    DOM
@@ -87,7 +92,7 @@ onAuthStateChanged(
         }
 
         studentId = user.uid;
-                showLoader();
+        showLoader();
 
         try {
             await loadLesson();
@@ -105,6 +110,11 @@ onAuthStateChanged(
    ========================================================================== */
 
 async function loadLesson() {
+    if (!lessonId) {
+        showToast("Lesson not found", "error");
+        return;
+    }
+
     // 1. Fetch main lesson document immediately
     const lessonSnap = await getDoc(doc(db, "lessons", lessonId));
 
@@ -115,63 +125,61 @@ async function loadLesson() {
 
     lessonData = lessonSnap.data();
     const lesson = lessonData;
-    const courseSnap = await getDoc(
-    doc(db, "courses", lesson.courseId)
-);
 
-if (!courseSnap.exists()) {
-    showToast("Course not found.", "error");
-    return;
-}
-
-const course = courseSnap.data();
-
-const isExcelCourse =
-    lesson.courseId ===
-    "microsoft-excel-mastery-basic-to-advanced";
-
-moduleExamRequired =
-    course.moduleExamRequired ?? isExcelCourse;
-
-if (!moduleExamRequired) {
-
-    const modulesSnapshot = await getDocs(
-        query(
-            collection(db, "modules"),
-            where("courseId", "==", lesson.courseId)
-        )
-    );
-
-    courseModules = modulesSnapshot.docs.map(
-        docSnap => ({
-            ...docSnap.data(),
-            id: docSnap.id
-        })
-    );
-
-    courseModules.sort(
-        (a, b) => Number(a.order) - Number(b.order)
-    );
-
-    currentModuleIndex = courseModules.findIndex(
-        module => module.id === lesson.moduleId
-    );
-
-}
+    const isExcelCourse =
+        lesson.courseId === "microsoft-excel-mastery-basic-to-advanced";
 
     // Default UI State
     isCompleted = false;
     watchMarked = false;
-    lessonStatusText.textContent = "In Progress";
-    lessonStatus.classList.remove("status-success");
-    lessonStatus.classList.add("status-warning");
-    nextLesson.disabled = true;
+    if (lessonStatusText) lessonStatusText.textContent = "In Progress";
+    if (lessonStatus) {
+        lessonStatus.classList.remove("status-success");
+        lessonStatus.classList.add("status-warning");
+    }
+    if (nextLesson) nextLesson.disabled = true;
+    if (lessonTitle) lessonTitle.textContent = lesson.title;
+    if (lessonDescription) lessonDescription.textContent = lesson.description || "";
 
-    lessonTitle.textContent = lesson.title;
-    lessonDescription.textContent = lesson.description || "";
+    // 2. Fetch course, module, lessons, enrollments, and lessonProgress in parallel
+    const [
+        course,
+        moduleSnap,
+        lessonsSnapshot,
+        enrollmentSnapshot,
+        allProgressSnapshot
+    ] = await Promise.all([
+        getCourseCached(lesson.courseId),
+        getDoc(doc(db, "modules", lesson.moduleId)),
+        getDocs(query(collection(db, "lessons"), where("moduleId", "==", lesson.moduleId), orderBy("order"))),
+        getDocs(query(collection(db, "enrollments"), where("studentId", "==", studentId), where("courseId", "==", lesson.courseId))),
+        getDocs(query(collection(db, "lessonProgress"), where("studentId", "==", studentId), where("courseId", "==", lesson.courseId)))
+    ]);
 
-    // 2. Prepare Video Worker Task
-    const videoTask = (async () => {
+    if (!course) {
+        showToast("Course not found.", "error");
+        return;
+    }
+
+    moduleExamRequired = course.moduleExamRequired ?? isExcelCourse;
+
+    // Fetch modules only when non-exam course needs Next Module label
+    if (!moduleExamRequired) {
+        const modulesSnapshot = await getDocs(
+            query(collection(db, "modules"), where("courseId", "==", lesson.courseId))
+        );
+
+        courseModules = modulesSnapshot.docs.map(docSnap => ({
+            ...docSnap.data(),
+            id: docSnap.id
+        }));
+
+        courseModules.sort((a, b) => Number(a.order) - Number(b.order));
+        currentModuleIndex = courseModules.findIndex(m => m.id === lesson.moduleId);
+    }
+
+    // 3. Start Video Worker concurrently (fire-and-forget)
+    (async () => {
         if (!lesson.videoUrl) return;
 
         try {
@@ -181,16 +189,14 @@ if (!moduleExamRequired) {
             let videoKey = lesson.videoKey || "";
             if (!videoKey) {
                 try {
-                    const videoUrl = new URL(lesson.videoUrl);
-                    videoKey = decodeURIComponent(videoUrl.pathname.replace(/^\/+/, ""));
-                } catch (e) {}
+                    const parsedUrl = new URL(lesson.videoUrl);
+                    videoKey = decodeURIComponent(parsedUrl.pathname.replace(/^\/+/, ""));
+                } catch (_) {}
             }
 
-            // Explicitly attach inline WebKit video attributes for iOS Safari
             lessonVideo.setAttribute("playsinline", "true");
             lessonVideo.setAttribute("webkit-playsinline", "true");
 
-            // Helper function to fetch a fresh video stream URL token
             async function getStreamUrl() {
                 const idToken = await currentUser.getIdToken();
                 const sessionResponse = await fetch("https://video.issadigitalservices.com/video-session", {
@@ -200,7 +206,7 @@ if (!moduleExamRequired) {
                         "Authorization": `Bearer ${idToken}`,
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ courseId: lesson.courseId, videoKey: videoKey })
+                    body: JSON.stringify({ courseId: lesson.courseId, videoKey })
                 });
 
                 const sessionData = await sessionResponse.json();
@@ -229,12 +235,15 @@ if (!moduleExamRequired) {
                 sources: [{ src: protectedVideoUrl, type: "video/mp4" }]
             };
 
-            // Clean event listeners allowing native iOS Safari buffering without restarts
             player.off("error");
             player.off("stalled");
             player.off("waiting");
+            player.off("playing");
+            player.off("ready");
+            player.off("loadedmetadata");
+            player.off("timeupdate");
 
-            player.on("error", (err) => {
+            player.on("error", err => {
                 console.warn("Video playback error encountered:", err);
             });
 
@@ -242,10 +251,9 @@ if (!moduleExamRequired) {
                 hideLoader();
             });
 
-            player.off("ready");
             player.on("ready", () => {
                 const container = player.elements.container;
-                if (!container.querySelector(".plyr-watermark")) {
+                if (container && !container.querySelector(".plyr-watermark")) {
                     const watermark = document.createElement("div");
                     watermark.className = "plyr-watermark";
                     watermark.innerHTML = `<img src="../assets/images/Issa-Logo.png" alt="ISSA Logo"><span>ISSA Academy</span>`;
@@ -254,8 +262,6 @@ if (!moduleExamRequired) {
                 updateDurationUI();
             });
 
-            player.off("loadedmetadata");
-            player.off("timeupdate");
             player.on("loadedmetadata", updateDurationUI);
             player.on("timeupdate", async () => {
                 const durationVal = player.duration || lessonVideo.duration;
@@ -267,62 +273,63 @@ if (!moduleExamRequired) {
                     await completeLesson();
                 }
             });
-
         } catch (error) {
             console.error("Video error:", error);
             showToast(error.message || "Unable to load video.", "error");
         }
     })();
 
-    // Start video worker concurrently without awaiting inside Promise.all
-           // The async IIFE above starts immediately; do not call videoTask.
-
-    // 3. Execute ALL Firestore Queries SIMULTANEOUSLY in parallel
-    const [
-        moduleSnap,
-        lessonsSnapshot,
-        enrollmentSnapshot,
-        allProgressSnapshot
-    ] = await Promise.all([
-        getDoc(doc(db, "modules", lesson.moduleId)),
-        getDocs(query(collection(db, "lessons"), where("moduleId", "==", lesson.moduleId), orderBy("order"))),
-        getDocs(query(collection(db, "enrollments"), where("studentId", "==", studentId), where("courseId", "==", lesson.courseId))),
-        getDocs(query(collection(db, "lessonProgress"), where("studentId", "==", studentId), where("courseId", "==", lesson.courseId)))
-    ]);
-
     /* ================= APPLY UI DATA & LESSON ORDER ================= */
-    if (moduleSnap.exists()) {
+    if (moduleSnap.exists() && headerModuleTitle) {
         headerModuleTitle.textContent = moduleSnap.data().title;
     }
 
-    lessons = [];
-    lessonsSnapshot.forEach(docSnap => {
-        lessons.push({ id: docSnap.id, ...docSnap.data() });
-    });
-
+    lessons = lessonsSnapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
     currentIndex = lessons.findIndex(item => item.id === lessonId);
-    lessonNumber.textContent = `${currentIndex + 1} of ${lessons.length}`;
+    if (lessonNumber) {
+        lessonNumber.textContent = `${currentIndex + 1} of ${lessons.length}`;
+    }
 
-    if (currentIndex === 0) {
+    if (currentIndex === 0 && previousLesson) {
         previousLesson.disabled = true;
     }
 
-    /* ================= ENFORCE LESSON LOCK SYSTEM ================= */
+    /* ================= RESOLVE DIRECT OR BUNDLE ENROLLMENT ================= */
     const completedLessonIds = new Set();
     allProgressSnapshot.forEach(docSnap => {
         completedLessonIds.add(docSnap.data().lessonId);
     });
 
+    let activeEnrollment = null;
+    if (!enrollmentSnapshot.empty) {
+        enrollmentId = enrollmentSnapshot.docs[0].id;
+        enrollmentData = enrollmentSnapshot.docs[0].data();
+        activeEnrollment = enrollmentData;
+    } else {
+        const access = await resolveStudentCourseAccess(studentId);
+        const bundleGrant = access.grantedByBundle.get(lesson.courseId);
+        if (bundleGrant?.enrollment) {
+            enrollmentId = bundleGrant.enrollment.id || null;
+            enrollmentData = bundleGrant.enrollment;
+            activeEnrollment = bundleGrant.enrollment;
+        }
+    }
+
     const canWatchAnyLesson = enrollmentSnapshot.docs.some(enrollmentDoc => {
-    const data = enrollmentDoc.data();
+        const data = enrollmentDoc.data();
+        return data.approvalStatus === "Approved" &&
+            data.allowAllLessons === true &&
+            (!("expiresAt" in data) ||
+                data.expiresAt?.toMillis() > Date.now());
+    }) || Boolean(
+        activeEnrollment &&
+        activeEnrollment.approvalStatus === "Approved" &&
+        activeEnrollment.allowAllLessons === true &&
+        (!("expiresAt" in activeEnrollment) ||
+            activeEnrollment.expiresAt?.toMillis() > Date.now())
+    );
 
-    return data.approvalStatus === "Approved" &&
-        data.allowAllLessons === true &&
-        (!("expiresAt" in data) ||
-            data.expiresAt?.toMillis() > Date.now());
-});
-
-if (currentIndex > 0 && !canWatchAnyLesson) {
+    if (currentIndex > 0 && !canWatchAnyLesson) {
         const previousLessonId = lessons[currentIndex - 1].id;
         if (!completedLessonIds.has(previousLessonId)) {
             showToast("Please complete the previous lesson first.", "warning");
@@ -332,40 +339,43 @@ if (currentIndex > 0 && !canWatchAnyLesson) {
     }
 
     /* ================= ENROLLMENT & COMPLETION STATUS ================= */
-    if (!enrollmentSnapshot.empty) {
-        enrollmentId = enrollmentSnapshot.docs[0].id;
-        enrollmentData = enrollmentSnapshot.docs[0].data();
+    if (enrollmentData) {
         const progress = enrollmentData.progress || 0;
-        progressPercent.textContent = `${progress}%`;
-        progressBar.style.width = `${progress}%`;
+        if (progressPercent) progressPercent.textContent = `${progress}%`;
+        if (progressBar) progressBar.style.width = `${progress}%`;
     }
 
     if (completedLessonIds.has(lessonId)) {
         isCompleted = true;
-        lessonStatus.innerHTML = `
-            <i class="fa-solid fa-circle-check"></i>
-            <div><small>Lesson Status</small><strong>Completed</strong></div>
-        `;
-        lessonStatus.classList.remove("status-warning");
-        lessonStatus.classList.add("status-success");
-        lessonStatusText.textContent = "Completed";
-        nextLesson.disabled = false;
+        if (lessonStatus) {
+            lessonStatus.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                <div><small>Lesson Status</small><strong>Completed</strong></div>
+            `;
+            lessonStatus.classList.remove("status-warning");
+            lessonStatus.classList.add("status-success");
+        }
+        if (lessonStatusText) lessonStatusText.textContent = "Completed";
+        if (nextLesson) nextLesson.disabled = false;
     }
-updateNextLessonButton();
-    // Attachment link setup
-    if (lesson.practiceFileUrl) {
-        downloadBtn.href = lesson.practiceFileUrl;
-        downloadBtn.style.display = "inline-flex";
-        downloadBtn.setAttribute("download", "");
-    } else {
-        downloadBtn.style.display = "none";
+
+    updateNextLessonButton();
+
+    if (downloadBtn) {
+        if (lesson.practiceFileUrl) {
+            downloadBtn.href = lesson.practiceFileUrl;
+            downloadBtn.style.display = "inline-flex";
+            downloadBtn.setAttribute("download", "");
+        } else {
+            downloadBtn.style.display = "none";
+        }
     }
 }
 
 function updateNextLessonButton() {
+    if (!nextLesson) return;
 
     if (currentIndex < lessons.length - 1) {
-
         nextLesson.innerHTML = `
             <div>
                 <small>Next Lesson</small>
@@ -373,9 +383,7 @@ function updateNextLessonButton() {
             </div>
             <i class="fa-solid fa-arrow-right"></i>
         `;
-
     } else if (moduleExamRequired) {
-
         nextLesson.innerHTML = `
             <div>
                 <small>Next Step</small>
@@ -383,12 +391,10 @@ function updateNextLessonButton() {
             </div>
             <i class="fa-solid fa-file-circle-check"></i>
         `;
-
     } else if (
         currentModuleIndex >= 0 &&
         currentModuleIndex < courseModules.length - 1
     ) {
-
         nextLesson.innerHTML = `
             <div>
                 <small>Next Step</small>
@@ -396,9 +402,7 @@ function updateNextLessonButton() {
             </div>
             <i class="fa-solid fa-arrow-right"></i>
         `;
-
     } else {
-
         nextLesson.innerHTML = `
             <div>
                 <small>Next Step</small>
@@ -406,9 +410,7 @@ function updateNextLessonButton() {
             </div>
             <i class="fa-solid fa-circle-check"></i>
         `;
-
     }
-
 }
 
 function updateDurationUI() {
@@ -429,101 +431,65 @@ function updateDurationUI() {
    PREVIOUS
    ========================================================================== */
 
-previousLesson.addEventListener("click", () => {
-    if (currentIndex <= 0) {
-        showToast("This is the first lesson.", "warning");
-        return;
-    }
-    location.href = `lesson.html?id=${lessons[currentIndex - 1].id}`;
-});
+if (previousLesson) {
+    previousLesson.addEventListener("click", () => {
+        if (currentIndex <= 0) {
+            showToast("This is the first lesson.", "warning");
+            return;
+        }
+        location.href = `lesson.html?id=${lessons[currentIndex - 1].id}`;
+    });
+}
 
 /* ==========================================================================
    NEXT
    ========================================================================== */
 
-nextLesson.addEventListener("click", async () => {
-
-    if (!isCompleted) {
-
-        showToast(
-            "Please complete this lesson before continuing.",
-            "warning"
-        );
-
-        return;
-
-    }
-
-    try {
-
-        // Continue to the next lesson in the same module
-
-        if (currentIndex < lessons.length - 1) {
-
-            location.href =
-                `lesson.html?id=${lessons[currentIndex + 1].id}`;
-
+if (nextLesson) {
+    nextLesson.addEventListener("click", async () => {
+        if (!isCompleted) {
+            showToast("Please complete this lesson before continuing.", "warning");
             return;
-
         }
 
-        // Existing examination logic for Excel
-
-        if (moduleExamRequired) {
-
-            const examSnapshot = await getDocs(
-                query(
-                    collection(db, "exams"),
-                    where("moduleId", "==", lessonData.moduleId),
-                    limit(1)
-                )
-            );
-
-            if (examSnapshot.empty) {
-
-                showToast(
-                    "Module Exam not found.",
-                    "error"
-                );
-
+        try {
+            if (currentIndex < lessons.length - 1) {
+                location.href = `lesson.html?id=${lessons[currentIndex + 1].id}`;
                 return;
-
             }
 
-            location.href =
-                `start-assessment.html?id=${examSnapshot.docs[0].id}&courseId=${lessonData.courseId}`;
+            if (moduleExamRequired) {
+                const examSnapshot = await getDocs(
+                    query(
+                        collection(db, "exams"),
+                        where("moduleId", "==", lessonData.moduleId),
+                        limit(1)
+                    )
+                );
 
-            return;
+                if (examSnapshot.empty) {
+                    showToast("Module Exam not found.", "error");
+                    return;
+                }
 
+                location.href = `start-assessment.html?id=${examSnapshot.docs[0].id}&courseId=${lessonData.courseId}`;
+                return;
+            }
+
+            location.href = `course.html?id=${lessonData.courseId}`;
+        } catch (error) {
+            console.error("Next lesson error:", error);
+            showToast("Unable to continue. Please try again.", "error");
         }
-
-        // Courses without module examinations
-
-        // Return to course page so existing module locking
-        // and student progress can be checked.
-
-        location.href =
-            `course.html?id=${lessonData.courseId}`;
-
-    } catch (error) {
-
-        console.error("Next lesson error:", error);
-
-        showToast(
-            "Unable to continue. Please try again.",
-            "error"
-        );
-
-    }
-
-});
+    });
+}
 
 /* ==========================================================================
    COMPLETE
    ========================================================================== */
 
 async function completeLesson() {
-    if (!enrollmentId || isCompleted) {
+    if (isCompleted) {
         return;
     }
 
@@ -531,68 +497,67 @@ async function completeLesson() {
         await addDoc(
             collection(db, "lessonProgress"),
             {
-                studentId: studentId,
+                studentId,
                 courseId: lessonData.courseId,
                 moduleId: lessonData.moduleId,
-                lessonId: lessonId,
+                lessonId,
                 completed: true,
                 completedAt: serverTimestamp()
             }
         );
 
         isCompleted = true;
-        lessonStatusText.textContent = "Completed";
+        if (lessonStatusText) lessonStatusText.textContent = "Completed";
 
-        // Count total and completed lessons without downloading documents
-const [totalLessons, completedLessons] = await Promise.all([
-    getCountFromServer(query(
-        collection(db, "lessons"),
-        where("courseId", "==", lessonData.courseId)
-    )),
-    getCountFromServer(query(
-        collection(db, "lessonProgress"),
-        where("studentId", "==", studentId),
-        where("courseId", "==", lessonData.courseId)
-    ))
-]);
+        const [totalLessons, completedLessons] = await Promise.all([
+            getCountFromServer(query(
+                collection(db, "lessons"),
+                where("courseId", "==", lessonData.courseId)
+            )),
+            getCountFromServer(query(
+                collection(db, "lessonProgress"),
+                where("studentId", "==", studentId),
+                where("courseId", "==", lessonData.courseId)
+            ))
+        ]);
 
         const totalLessonCount = totalLessons.data().count;
-const completedLessonCount = completedLessons.data().count;
+        const completedLessonCount = completedLessons.data().count;
 
-const progress = totalLessonCount > 0
-    ? Math.round(
-        (completedLessonCount / totalLessonCount) * 100
-    )
-    : 0;
+        const progress = totalLessonCount > 0
+            ? Math.round((completedLessonCount / totalLessonCount) * 100)
+            : 0;
 
-        await updateDoc(
-            doc(db, "enrollments", enrollmentId),
-            { progress: progress }
-        );
+        if (enrollmentId) {
+            await updateDoc(doc(db, "enrollments", enrollmentId), { progress });
+        }
 
-        console.log("Progress =", progress);
+        try {
+            sessionStorage.removeItem(`issa_my_courses_${studentId}`);
+            sessionStorage.removeItem(`issa_course_${studentId}_${lessonData.courseId}`);
+        } catch (_) {}
 
-        progressPercent.textContent = `${progress}%`;
-        progressBar.style.width = `${progress}%`;
+        if (progressPercent) progressPercent.textContent = `${progress}%`;
+        if (progressBar) progressBar.style.width = `${progress}%`;
 
-        lessonStatus.innerHTML = `
-            <i class="fa-solid fa-circle-check"></i>
-            <div>
-                <small>Lesson Status</small>
-                <strong>Completed</strong>
-            </div>
-        `;
+        if (lessonStatus) {
+            lessonStatus.innerHTML = `
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <small>Lesson Status</small>
+                    <strong>Completed</strong>
+                </div>
+            `;
+            lessonStatus.classList.remove("status-warning");
+            lessonStatus.classList.add("status-success");
+        }
+        if (lessonStatusText) lessonStatusText.textContent = "Completed";
 
-        lessonStatus.classList.remove("status-warning");
-        lessonStatus.classList.add("status-success");
-        lessonStatusText.textContent = "Completed";
-
-        nextLesson.disabled = false;
+        if (nextLesson) nextLesson.disabled = false;
 
         updateNextLessonButton();
 
         showToast("Lesson automatically marked as completed.");
-
     } catch (error) {
         console.error(error);
         showToast("Unable to complete lesson.", "error");
@@ -603,25 +568,28 @@ const progress = totalLessonCount > 0
    LOGOUT
    ========================================================================== */
 
-logoutBtn.addEventListener("click", async event => {
-    event.preventDefault();
-    await signOut(auth);
-    location.href = "login.html";
-});
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", async event => {
+        event.preventDefault();
+        await signOut(auth);
+        location.href = "login.html";
+    });
+}
 
 /* ==========================================================================
    LOADER & TOAST HELPERS
    ========================================================================== */
 
 function showLoader() {
-    loader.classList.remove("hidden");
+    if (loader) loader.classList.remove("hidden");
 }
 
 function hideLoader() {
-    loader.classList.add("hidden");
+    if (loader) loader.classList.add("hidden");
 }
 
 function showToast(message, type = "success") {
+    if (!toastContainer) return;
     const toast = document.createElement("div");
     toast.className = `toast ${type}`;
     toast.textContent = message;
