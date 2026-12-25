@@ -516,10 +516,25 @@ async function loadModules(canWatchAnyLesson = false) {
         if (exam.moduleId) examsByModule[exam.moduleId] = exam;
     });
 
+    let highestPassedOrder = 0;
+    moduleSnapshot.docs.forEach(moduleDoc => {
+        const mod = moduleDoc.data();
+        const modExam = examsByModule[moduleDoc.id];
+        if (modExam && passedExamIds.has(modExam.id)) {
+            const ord = Number(mod.order) || 0;
+            if (ord > highestPassedOrder) highestPassedOrder = ord;
+        }
+    });
+
+    const effectiveUnlockedOrder = Math.max(unlockedOrder, highestPassedOrder + 1);
+
     let totalLessonsCount = 0;
     let modulesHTML = "";
     let previousModulesCompleted = true;
     let nextLearningTarget = null;
+    let lastCompletedLesson = null;
+    let firstUnlockedLesson = null;
+    let firstCourseLesson = null;
 
     if (continueLearningCard) continueLearningCard.style.display = "none";
 
@@ -528,7 +543,7 @@ async function loadModules(canWatchAnyLesson = false) {
         const thisModuleNeedsExam = isModuleExamRequired(module);
 
         const locked = moduleExamRequired
-            ? module.order > unlockedOrder
+            ? (Number(module.order) || 0) > effectiveUnlockedOrder
             : !previousModulesCompleted;
 
         const moduleLessons = lessonsByModule[moduleDoc.id] || [];
@@ -549,6 +564,13 @@ async function loadModules(canWatchAnyLesson = false) {
 
         if (locked && !canWatchAnyLesson) {
             moduleLessons.forEach(lesson => {
+                if (!firstCourseLesson) {
+                    firstCourseLesson = {
+                        url: `lesson.html?id=${lesson.id}`,
+                        title: completedLessons.size === 0 ? "Start Learning" : "Continue Learning",
+                        subtitle: `Up next: ${lesson.title}`
+                    };
+                }
                 lessonsHTML += `
                     <a href="#" class="lesson-item locked">
                         <div class="lesson-info"><i class="fa-solid fa-lock"></i><span>${lesson.title}</span></div>
@@ -570,6 +592,30 @@ async function loadModules(canWatchAnyLesson = false) {
                     !canWatchAnyLesson &&
                     index > 0 &&
                     !completedLessons.has(moduleLessons[index - 1].id);
+
+                if (!firstCourseLesson) {
+                    firstCourseLesson = {
+                        url: `lesson.html?id=${lesson.id}`,
+                        title: completedLessons.size === 0 ? "Start Learning" : "Continue Learning",
+                        subtitle: `Up next: ${lesson.title}`
+                    };
+                }
+
+                if (!lessonLocked && !firstUnlockedLesson) {
+                    firstUnlockedLesson = {
+                        url: `lesson.html?id=${lesson.id}`,
+                        title: "Continue Learning",
+                        subtitle: `Last opened / available: ${lesson.title}`
+                    };
+                }
+
+                if (completedLessons.has(lesson.id)) {
+                    lastCompletedLesson = {
+                        url: `lesson.html?id=${lesson.id}`,
+                        title: "Continue Learning",
+                        subtitle: `Last completed: ${lesson.title}`
+                    };
+                }
 
                 if (!nextLearningTarget && !lessonLocked && !completedLessons.has(lesson.id)) {
                     nextLearningTarget = {
@@ -712,6 +758,10 @@ async function loadModules(canWatchAnyLesson = false) {
         }
     }
 
+    if (!nextLearningTarget) {
+        nextLearningTarget = lastCompletedLesson || firstUnlockedLesson || firstCourseLesson;
+    }
+
     if (
         nextLearningTarget &&
         continueLearningCard &&
@@ -797,7 +847,9 @@ async function loadFinalExam(
         attemptDoc => attemptDoc.data().examId === finalExamDoc.id
     );
 
-    if (finalAttemptDoc) {
+    const canTakeOrShowFinal = modulesCompleted || isFinalExamAdminUnlocked;
+
+    if (finalAttemptDoc && canTakeOrShowFinal) {
         const attempt = finalAttemptDoc.data();
         finalExamContainer.innerHTML = `
             <div class="assessment-card passed">
@@ -815,7 +867,7 @@ async function loadFinalExam(
         return;
     }
 
-    if (modulesCompleted || isFinalExamAdminUnlocked) {
+    if (canTakeOrShowFinal) {
         finalExamContainer.innerHTML = `
             <div class="assessment-card">
                 <div class="assessment-icon"><i class="fa-solid fa-graduation-cap"></i></div>
