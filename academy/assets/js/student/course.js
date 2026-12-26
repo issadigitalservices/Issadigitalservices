@@ -542,12 +542,14 @@ async function loadModules(canWatchAnyLesson = false) {
         const module = moduleDoc.data();
         const thisModuleNeedsExam = isModuleExamRequired(module);
 
-        const locked = moduleExamRequired
-            ? (Number(module.order) || 0) > effectiveUnlockedOrder
-            : !previousModulesCompleted;
-
         const moduleLessons = lessonsByModule[moduleDoc.id] || [];
         const exam = thisModuleNeedsExam ? examsByModule[moduleDoc.id] : null;
+
+        const hasCompletedInModule = moduleLessons.some(lesson => completedLessons.has(lesson.id));
+
+        const locked = moduleExamRequired
+            ? (Number(module.order) || 0) > effectiveUnlockedOrder
+            : (!previousModulesCompleted && !hasCompletedInModule);
 
         const moduleCompleted =
             moduleLessons.length > 0 &&
@@ -590,6 +592,7 @@ async function loadModules(canWatchAnyLesson = false) {
             moduleLessons.forEach((lesson, index) => {
                 const lessonLocked =
                     !canWatchAnyLesson &&
+                    !completedLessons.has(lesson.id) &&
                     index > 0 &&
                     !completedLessons.has(moduleLessons[index - 1].id);
 

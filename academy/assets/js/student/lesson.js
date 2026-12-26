@@ -304,7 +304,9 @@ document.title = `${lesson.title || "Lesson"} | ${resolvedCourseTitle} | ISSA Ac
     /* ================= RESOLVE DIRECT OR BUNDLE ENROLLMENT ================= */
     const completedLessonIds = new Set();
     allProgressSnapshot.forEach(docSnap => {
-        completedLessonIds.add(docSnap.data().lessonId);
+        if (docSnap.data().completed === true) {
+            completedLessonIds.add(docSnap.data().lessonId);
+        }
     });
 
     let activeEnrollment = null;
