@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+  <link rel="manifest" href="/manifest.json">
   <link rel="canonical" href="https://www.issadigitalservices.com/" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YGEEY0QX0Y"></script>
@@ -1231,5 +1233,14 @@
       }
     });
   </script>
+
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+</script>
+
 </body>
 </html>

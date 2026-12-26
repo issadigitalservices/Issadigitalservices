@@ -1,0 +1,25 @@
+{
+  "name": "ISSA Digital Services & Academy",
+  "short_name": "ISSA Academy",
+  "description": "Microsoft Office with AI courses, ATS CV writing, website development, and mobile app development.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1736",
+  "theme_color": "#1e293b",
+  "icons": [
+    {
+      "src": "/academy/assets/images/Issa-Logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/academy/assets/images/Issa-Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
